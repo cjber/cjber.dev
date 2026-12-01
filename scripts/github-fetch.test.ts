@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { githubFetch } from './github-fetch'
+import { githubFetch, githubJson } from './github-fetch'
 
 const quiet = { sleep: async () => {} }
 const respond = (status: number) => new Response(String(status), { status })
@@ -48,5 +48,31 @@ test('does not retry a 4xx', async () => {
   const { fetchImpl, calls } = sequence(respond(404))
   const res = await githubFetch('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1] })
   assert.equal(res.status, 404)
+  assert.equal(calls.length, 1)
+})
+
+test('githubJson retries a 200 with an empty body, as GitHub sent for the calendar query', async () => {
+  const { fetchImpl, calls } = sequence(new Response('', { status: 200 }), new Response('{"a":1}', { status: 200 }))
+  const { data } = await githubJson<{ a: number }>('https://x', undefined, { ...quiet, fetchImpl, delays: [1] })
+  assert.deepEqual(data, { a: 1 })
+  assert.equal(calls.length, 2)
+})
+
+test('githubJson retries a truncated body and a 5xx', async () => {
+  const { fetchImpl, calls } = sequence(new Response('{"a":', { status: 200 }), respond(502), new Response('{"a":1}', { status: 200 }))
+  const { data } = await githubJson<{ a: number }>('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1] })
+  assert.deepEqual(data, { a: 1 })
+  assert.equal(calls.length, 3)
+})
+
+test('githubJson throws once the delays run out on an empty body', async () => {
+  const { fetchImpl, calls } = sequence(new Response('', { status: 200 }), new Response('', { status: 200 }))
+  await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl, delays: [1] }), /empty body/)
+  assert.equal(calls.length, 2)
+})
+
+test('githubJson does not retry a 4xx', async () => {
+  const { fetchImpl, calls } = sequence(respond(401))
+  await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1] }), /GitHub 401/)
   assert.equal(calls.length, 1)
 })
