@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { EXTRA_REPOSITORIES } from '../lib/projects'
-import { githubFetch } from './github-fetch'
+import { githubJson } from './github-fetch'
 import { config } from 'dotenv'
 
 config({ path: '.env.local' })
@@ -15,9 +15,7 @@ const headers = {
 }
 
 async function get<T>(path: string): Promise<T> {
-  const response = await githubFetch(`https://api.github.com${path}`, { headers })
-  if (!response.ok) throw new Error(`GitHub ${response.status}: ${path}`)
-  return response.json() as Promise<T>
+  return (await githubJson<T>(`https://api.github.com${path}`, { headers })).data
 }
 
 type Repository = {

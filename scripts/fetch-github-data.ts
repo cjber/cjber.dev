@@ -1,6 +1,6 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { githubFetch } from './github-fetch'
+import { githubJson } from './github-fetch'
 import { config as loadEnv } from 'dotenv'
 
 loadEnv({ path: '.env.local' })
@@ -65,10 +65,8 @@ async function ghPaginate<T>(url: string): Promise<T[]> {
   const out: T[] = []
   let next: string | null = url
   while (next) {
-    const res: Response = await githubFetch(next, { headers: baseHeaders })
-    if (!res.ok) throw new Error(`GitHub ${res.status} ${next}`)
-    const page = (await res.json()) as T[]
-    out.push(...page)
+    const res: { data: T[]; headers: Headers } = await githubJson<T[]>(next, { headers: baseHeaders })
+    out.push(...res.data)
     const link: string | null = res.headers.get('link')
     next = link ? parseNext(link) : null
   }
@@ -84,13 +82,11 @@ function parseNext(link: string): string | null {
 }
 
 async function graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
-  const res = await githubFetch('https://api.github.com/graphql', {
+  const { data: json } = await githubJson<{ data?: T; errors?: Array<{ message: string }> }>('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...baseHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   })
-  if (!res.ok) throw new Error(`GraphQL ${res.status}: ${await res.text()}`)
-  const json = (await res.json()) as { data?: T; errors?: Array<{ message: string }> }
   if (json.errors?.length) throw new Error(`GraphQL errors: ${json.errors.map((e) => e.message).join('; ')}`)
   return json.data as T
 }
@@ -334,13 +330,11 @@ async function fetchCalendar() {
       }
     }
   `
-  const res = await githubFetch('https://api.github.com/graphql', {
+  const { data: json } = await githubJson<GraphQLCalendar>('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...baseHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables: { login: USERNAME } }),
   })
-  if (!res.ok) throw new Error(`GraphQL ${res.status}: ${await res.text()}`)
-  const json = (await res.json()) as GraphQLCalendar
   const cal = json.data.user.contributionsCollection.contributionCalendar
   return {
     totalContributions: cal.totalContributions,
