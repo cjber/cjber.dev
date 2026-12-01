@@ -1,8 +1,7 @@
 // GitHub's API returns 502s, drops connections and sometimes closes a 200
 // before the body arrives, for minutes at a time. Retry those with a growing
-// backoff (GitHub's guidance for 5xx), and pass every other response, or the
-// last failure once the delays run out, back so the caller decides what an
-// error means.
+// backoff (GitHub's guidance for 5xx) and throw the last failure once the
+// delays run out.
 export const RETRY_DELAYS_MS = [5_000, 15_000, 45_000, 90_000, 180_000]
 
 class NonRetryable extends Error {}
@@ -36,43 +35,31 @@ async function retrying<T>(
   }
 }
 
-export function githubFetch(url: string, init?: RequestInit, deps: Deps = {}): Promise<Response> {
-  const { fetchImpl = fetch } = deps
-  return retrying<Response>(
-    url,
-    async () => {
-      const response = await fetchImpl(url, init)
-      return response.status < 500 ? { value: response } : { retry: `GitHub ${response.status}`, last: () => response }
-    },
-    deps,
-  )
-}
-
 // A successful response whose body is empty or cut short is a transient GitHub
 // failure, not data: read the body inside the retry so it is fetched again.
-// Non-5xx error statuses are not retried and throw with the body for context.
+// Other 4xx statuses are not retried and throw with the body for context.
 export function githubJson<T>(
   url: string,
   init?: RequestInit,
   deps: Deps = {},
 ): Promise<{ data: T; headers: Headers }> {
   const { fetchImpl = fetch } = deps
+  const exhausted = (reason: string) => () => {
+    throw new Error(`${reason} for ${url}`)
+  }
   return retrying<{ data: T; headers: Headers }>(
     url,
     async () => {
       const response = await fetchImpl(url, init)
+      if (response.status >= 500) return { retry: `GitHub ${response.status}`, last: exhausted(`GitHub ${response.status}`) }
+      if (!response.ok) throw new NonRetryable(`GitHub ${response.status} ${url}: ${await response.text()}`)
       const text = await response.text()
-      if (response.status >= 500) {
-        return {
-          retry: `GitHub ${response.status}`,
-          last: () => {
-            throw new Error(`GitHub ${response.status} ${url}: ${text}`)
-          },
-        }
+      if (text === '') return { retry: `GitHub ${response.status} with an empty body`, last: exhausted(`GitHub ${response.status} with an empty body`) }
+      try {
+        return { value: { data: JSON.parse(text) as T, headers: response.headers } }
+      } catch {
+        return { retry: `GitHub ${response.status} with a truncated body`, last: exhausted(`GitHub ${response.status} with a truncated body`) }
       }
-      if (!response.ok) throw new NonRetryable(`GitHub ${response.status} ${url}: ${text}`)
-      if (text === '') return { retry: `GitHub ${response.status} with an empty body`, last: () => { throw new Error(`GitHub ${response.status} ${url}: empty body`) } }
-      return { value: { data: JSON.parse(text) as T, headers: response.headers } }
     },
     deps,
   )
