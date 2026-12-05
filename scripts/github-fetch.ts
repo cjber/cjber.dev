@@ -6,7 +6,8 @@
 // A spent rate limit is different: the token's buckets are shared with every
 // other client of the account, so exhaustion is normal, and retrying on a
 // backoff cannot help. Wait until the reset GitHub reports, or fail at once
-// when that reset is past the job's deadline.
+// when that reset is past the job's deadline. Primary limits reset within the
+// hour, so the refresh workflow's deadline is set past one hour.
 export const RETRY_DELAYS_MS = [5_000, 15_000, 45_000, 90_000, 180_000]
 
 class NonRetryable extends Error {}
