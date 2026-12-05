@@ -4,7 +4,7 @@ name: Refresh GitHub snapshot
 # matches them, and opens a pull request with the change and sets GitHub auto-merge,
 # which squash-merges it once CI passes. The merge triggers the Cloudflare deploy.
 #
-# main requires signed commits, a pull request and the CI check, so the
+# main requires signed commits, a pull request and all required checks, so the
 # snapshot commit goes through the GitHub API (which signs it). GH_PAT is a token with `repo` scope: it reads commits in
 # private repos and, unlike GITHUB_TOKEN, opens pull requests that trigger CI.
 #
