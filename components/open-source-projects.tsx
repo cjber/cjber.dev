@@ -28,7 +28,6 @@ function RepositoryRow({ repository }: { repository: Repository }) {
           <a href={repository.url} target="_blank" rel="noopener noreferrer" className="font-mono text-base hover:text-primary transition-colors break-words">
             {title}
           </a>
-          {repository.fork && <span className="font-mono text-xs text-muted-foreground">Fork</span>}
         </div>
         {repository.description && <p className="font-mono text-sm text-muted-foreground mt-1 leading-relaxed break-words">{repository.description}</p>}
       </div>

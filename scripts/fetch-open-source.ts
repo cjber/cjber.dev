@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { EXTRA_REPOSITORIES } from '../lib/projects'
 import { githubJson } from './github-fetch'
+import { isPublicProject, type Repository } from './open-source-repos'
 import { config } from 'dotenv'
 
 config({ path: '.env.local' })
@@ -18,27 +19,18 @@ async function get<T>(path: string): Promise<T> {
   return (await githubJson<T>(`https://api.github.com${path}`, { headers })).data
 }
 
-type Repository = {
-  full_name: string
-  html_url: string
-  description: string | null
-  archived: boolean
-  fork: boolean
-  private: boolean
-}
-
 async function main() {
   const repositories: Repository[] = []
   for (let page = 1; ; page++) {
     const batch = await get<Repository[]>(`/users/${encodeURIComponent(username)}/repos?type=owner&sort=full_name&per_page=100&page=${page}`)
-    repositories.push(...batch.filter(repo => !repo.private))
+    repositories.push(...batch.filter(isPublicProject))
     if (batch.length < 100) break
   }
 
   for (const fullName of EXTRA_REPOSITORIES) {
     if (repositories.some(repo => repo.full_name === fullName)) continue
     const repo = await get<Repository>(`/repos/${fullName}`)
-    if (!repo.private) repositories.push(repo)
+    if (isPublicProject(repo)) repositories.push(repo)
   }
   repositories.sort((a, b) => a.full_name.localeCompare(b.full_name))
 
@@ -50,7 +42,6 @@ async function main() {
       url: repo.html_url,
       description: repo.description,
       archived: repo.archived,
-      fork: repo.fork,
     })),
   }
   writeFileSync(resolve('lib/open-source.json'), JSON.stringify(snapshot, null, 2) + '\n')

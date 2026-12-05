@@ -10,7 +10,6 @@ export const EXCLUDED = [
   'field-guide-forever',
   'forever-core',
   'hoard-forever',
-  'MagiskOnWSA',
   'kiln',
 ]
 
