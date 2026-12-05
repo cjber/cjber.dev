@@ -1,8 +1,8 @@
 name: Refresh GitHub snapshot
 
 # Fetches fresh activity and public-project snapshots, checks the site still
-# matches them, and queues a pull request with the change in Mergepatrol,
-# which merges it once CI passes. The merge triggers the Cloudflare deploy.
+# matches them, and opens a pull request with the change and sets GitHub auto-merge,
+# which squash-merges it once CI passes. The merge triggers the Cloudflare deploy.
 #
 # main requires signed commits, a pull request and the CI check, so the
 # snapshot commit goes through the GitHub API (which signs it). GH_PAT is a token with `repo` scope: it reads commits in
@@ -116,10 +116,10 @@ jobs:
             | gh api graphql --input - >/dev/null
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Queue the pull request
+      - name: Open the pull request and enable auto-merge
         if: steps.commit.outputs.changed == 'true'
         run: |
           gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -qx OPEN \
             || gh pr create --head "$BRANCH" --title 'data: refresh GitHub snapshot' \
                  --body 'Daily snapshot refresh from the "Refresh GitHub snapshot" workflow.'
-          gh pr edit "$BRANCH" --add-label mergepatrol
+          gh pr merge "$BRANCH" --auto --squash
