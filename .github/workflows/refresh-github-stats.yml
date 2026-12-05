@@ -32,7 +32,7 @@ permissions: {}
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 80
     permissions:
       contents: read
     env:
@@ -42,9 +42,13 @@ jobs:
       - name: Set the fetch deadline
         run: |
           # A spent GitHub rate limit is waited out only while its reset fits
-          # before this deadline: 22 of the job's 30 minutes, counted from the
-          # job start, which leaves the rest for the commit steps.
-          echo "FETCH_DEADLINE_EPOCH=$(( $(date +%s) + 22 * 60 ))" >> "$GITHUB_ENV"
+          # before this deadline. Primary limits (REST and GraphQL) reset
+          # hourly, and another client of the shared account can spend the
+          # bucket just before this job starts, so the deadline is 65 minutes
+          # from the job start: past the hour, with the rest of the job's 80
+          # minutes left for the commit steps. Waiting costs nothing on a
+          # public repository.
+          echo "FETCH_DEADLINE_EPOCH=$(( $(date +%s) + 65 * 60 ))" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
