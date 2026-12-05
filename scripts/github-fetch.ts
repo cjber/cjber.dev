@@ -52,12 +52,16 @@ const isRateLimitStatus = (response: Response) =>
   (response.status === 403 || response.status === 429) &&
   (response.headers.has('retry-after') || response.headers.get('x-ratelimit-remaining') === '0')
 
-// GraphQL reports a spent limit as a 200 whose errors carry type RATE_LIMITED.
-function graphqlRateLimited(body: unknown): boolean {
-  const errors = (body as { errors?: unknown } | null)?.errors
-  return (
-    Array.isArray(errors) &&
-    errors.some((e: { type?: string; message?: string }) => e?.type === 'RATE_LIMITED' || /rate limit/i.test(e?.message ?? ''))
+// GraphQL reports a spent limit as a 200 whose errors carry type RATE_LIMITED
+// or RATE_LIMIT, or code graphql_rate_limit; the response also has
+// x-ratelimit-remaining: 0, which marks errors in a response with no data as
+// the limit (a partial result that used the last point is not one).
+function graphqlRateLimited(body: unknown, headers: Headers): boolean {
+  const { errors, data } = (body ?? {}) as { errors?: unknown; data?: unknown }
+  if (!Array.isArray(errors) || errors.length === 0) return false
+  if (headers.get('x-ratelimit-remaining') === '0' && data == null) return true
+  return errors.some(
+    (e: { type?: string; code?: string } | null) => e?.type === 'RATE_LIMITED' || e?.type === 'RATE_LIMIT' || e?.code === 'graphql_rate_limit',
   )
 }
 
@@ -138,7 +142,7 @@ function fetchOnce<T>(
       } catch {
         return { retry: `GitHub ${response.status} with a truncated body`, last: exhausted(`GitHub ${response.status} with a truncated body`) }
       }
-      if (graphqlRateLimited(data)) {
+      if (graphqlRateLimited(data, response.headers)) {
         throw new RateLimited(`GitHub GraphQL rate limit for ${url}`, resetWaitMs(response.headers, now()))
       }
       return { value: { data, headers: response.headers } }

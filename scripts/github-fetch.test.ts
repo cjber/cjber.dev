@@ -69,8 +69,8 @@ test('githubJson throws once the delays run out on an empty or truncated body', 
 
 const rateLimited = (status: number, headers: Record<string, string>) =>
   new Response('{"message":"API rate limit exceeded"}', { status, headers })
-const graphqlLimited = (headers: Record<string, string>) =>
-  new Response('{"errors":[{"type":"RATE_LIMITED","message":"API rate limit already exceeded for user ID 1."}]}', {
+const graphqlLimited = (headers: Record<string, string>, error: Record<string, string> = { type: 'RATE_LIMITED' }) =>
+  new Response(JSON.stringify({ errors: [{ ...error, message: 'API rate limit already exceeded for user ID 1.' }] }), {
     status: 200,
     headers,
   })
@@ -87,6 +87,38 @@ test('waits until x-ratelimit-reset on a GraphQL RATE_LIMITED 200, then retries'
   assert.deepEqual(data, { ok: true })
   assert.equal(calls.length, 2)
   assert.deepEqual(slept, [101_000])
+})
+
+test('detects the observed GraphQL limit by type, code or the spent header, never by message', async () => {
+  const observed = { type: 'RATE_LIMIT', code: 'graphql_rate_limit' }
+  for (const [limited, headers] of [
+    [graphqlLimited({ 'x-ratelimit-reset': '1100' }, observed), 'RATE_LIMIT'],
+    [graphqlLimited({ 'x-ratelimit-reset': '1100' }, { code: 'graphql_rate_limit' }), 'code'],
+    [graphqlLimited({ 'x-ratelimit-reset': '1100', 'x-ratelimit-remaining': '0' }, { type: 'OTHER' }), 'header'],
+  ] as const) {
+    const { fetchImpl, calls } = sequence(limited, ok())
+    const slept: number[] = []
+    await githubJson('https://x', undefined, { fetchImpl, sleep: async (ms) => void slept.push(ms), now: () => 1_000_000, deadlineMs: 2_000_000 })
+    assert.equal(calls.length, 2, headers)
+    assert.deepEqual(slept, [101_000], headers)
+  }
+})
+
+test('a partial GraphQL result that used the last point is returned as data', async () => {
+  const partial = new Response(JSON.stringify({ data: { repository: null }, errors: [{ type: 'NOT_FOUND', message: 'gone' }] }), {
+    status: 200,
+    headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1100' },
+  })
+  const { fetchImpl, calls } = sequence(partial)
+  await githubJson('https://x', undefined, { ...quiet, fetchImpl, deadlineMs: null })
+  assert.equal(calls.length, 1)
+})
+
+test('a GraphQL error whose message only mentions a rate limit is returned as data', async () => {
+  const { fetchImpl, calls } = sequence(graphqlLimited({ 'x-ratelimit-remaining': '4000' }, { type: 'OTHER' }))
+  const { data } = await githubJson('https://x', undefined, { ...quiet, fetchImpl, deadlineMs: null })
+  assert.equal(calls.length, 1)
+  assert.ok((data as { errors: unknown[] }).errors.length)
 })
 
 test('waits retry-after on a REST 403 or 429 with the limit spent', async () => {
