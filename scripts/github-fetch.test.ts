@@ -104,6 +104,16 @@ test('detects the observed GraphQL limit by type, code or the spent header, neve
   }
 })
 
+test('a partial GraphQL result that used the last point is returned as data', async () => {
+  const partial = new Response(JSON.stringify({ data: { repository: null }, errors: [{ type: 'NOT_FOUND', message: 'gone' }] }), {
+    status: 200,
+    headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1100' },
+  })
+  const { fetchImpl, calls } = sequence(partial)
+  await githubJson('https://x', undefined, { ...quiet, fetchImpl, deadlineMs: null })
+  assert.equal(calls.length, 1)
+})
+
 test('a GraphQL error whose message only mentions a rate limit is returned as data', async () => {
   const { fetchImpl, calls } = sequence(graphqlLimited({ 'x-ratelimit-remaining': '4000' }, { type: 'OTHER' }))
   const { data } = await githubJson('https://x', undefined, { ...quiet, fetchImpl, deadlineMs: null })
