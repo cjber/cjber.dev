@@ -67,6 +67,52 @@ test('githubJson throws once the delays run out on an empty or truncated body', 
   await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl: cut.fetchImpl, delays: [1] }), /truncated body for https:\/\/x/)
 })
 
+const rateLimited = (status: number, headers: Record<string, string>) =>
+  new Response('{"message":"API rate limit exceeded"}', { status, headers })
+const graphqlLimited = (headers: Record<string, string>) =>
+  new Response('{"errors":[{"type":"RATE_LIMITED","message":"API rate limit already exceeded for user ID 1."}]}', {
+    status: 200,
+    headers,
+  })
+
+test('waits until x-ratelimit-reset on a GraphQL RATE_LIMITED 200, then retries', async () => {
+  const { fetchImpl, calls } = sequence(graphqlLimited({ 'x-ratelimit-reset': '1100' }), ok())
+  const slept: number[] = []
+  const { data } = await githubJson('https://x', undefined, {
+    fetchImpl,
+    sleep: async (ms) => void slept.push(ms),
+    now: () => 1_000_000,
+    deadlineMs: 2_000_000,
+  })
+  assert.deepEqual(data, { ok: true })
+  assert.equal(calls.length, 2)
+  assert.deepEqual(slept, [101_000])
+})
+
+test('waits retry-after on a REST 403 or 429 with the limit spent', async () => {
+  const { fetchImpl } = sequence(rateLimited(403, { 'x-ratelimit-remaining': '0', 'retry-after': '30' }), rateLimited(429, { 'retry-after': '5' }), ok())
+  const slept: number[] = []
+  await githubJson('https://x', undefined, { fetchImpl, sleep: async (ms) => void slept.push(ms), now: () => 0, deadlineMs: null })
+  assert.deepEqual(slept, [31_000, 6_000])
+})
+
+test('fails fast when the reset is past the deadline', async () => {
+  const { fetchImpl, calls } = sequence(rateLimited(403, { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '4000' }))
+  const slept: number[] = []
+  await assert.rejects(
+    githubJson('https://x', undefined, { fetchImpl, sleep: async (ms) => void slept.push(ms), now: () => 1_000_000, deadlineMs: 1_500_000 }),
+    /past the job deadline/,
+  )
+  assert.equal(calls.length, 1)
+  assert.deepEqual(slept, [])
+})
+
+test('a 403 without a spent limit is not a rate limit', async () => {
+  const { fetchImpl, calls } = sequence(rateLimited(403, { 'x-ratelimit-remaining': '12' }))
+  await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl, deadlineMs: null }), /GitHub 403/)
+  assert.equal(calls.length, 1)
+})
+
 test('githubJson does not retry a 4xx', async () => {
   const { fetchImpl, calls } = sequence(respond(401))
   await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1] }), /GitHub 401/)

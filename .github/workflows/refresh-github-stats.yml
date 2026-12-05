@@ -55,6 +55,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           GITHUB_USERNAME: cjber
         run: |
+          # A spent GitHub rate limit is waited out only while its reset fits
+          # before this step has to finish: 22 of the job's 30 minutes, which
+          # leaves the rest for checkout, install and the commit steps.
+          FETCH_DEADLINE_EPOCH=$(( $(date +%s) + 22 * 60 ))
+          export FETCH_DEADLINE_EPOCH
           npm run fetch-data
           npm run fetch-open-source
 
