@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T20:35:08.858Z",
+  "generatedAt": "2026-12-08T19:10:32.870Z",
   "weeks": [
     {
       "date": "2019-08-04",
@@ -727,8 +727,8 @@
       "deletions": 1734,
       "net": 171583,
       "dotfiles": 58,
-      "dapr_modules": 164517,
       "tweet-classification": 5594,
+      "dapr_modules": 164517,
       "georelations": 1414
     },
     {
@@ -745,8 +745,8 @@
       "additions": 60176,
       "deletions": 1465,
       "net": 58711,
-      "dapr_modules": -558,
       "gds_modules": 59960,
+      "dapr_modules": -558,
       "georelations": -691
     },
     {
@@ -1379,8 +1379,8 @@
       "ukroutes": -99,
       "semantic-catalogue": 866,
       "semantic-catalogue-demo": 5083,
-      "ukpoi": 25,
-      "thesis": 61
+      "thesis": 61,
+      "ukpoi": 25
     },
     {
       "date": "2024-06-23",
@@ -2071,8 +2071,8 @@
       "net": 8604,
       "nebula-web": 26,
       "nebula": 6740,
-      "nebula-mobile": 40,
       "nebula-docs": 1659,
+      "nebula-mobile": 40,
       "dotfiles": 139
     },
     {
@@ -2101,8 +2101,8 @@
       "deletions": 32907,
       "net": -12592,
       "nebula-web": 859,
-      "nebula-desktop": 41,
       "nebula": -13539,
+      "nebula-desktop": 41,
       "nebula-mobile": 47
     },
     {
@@ -2123,8 +2123,8 @@
       "deletions": 14319,
       "net": 17147,
       "nebula-web": 944,
-      "nebula-desktop": 880,
       "nebula": 15307,
+      "nebula-desktop": 880,
       "dotfiles": 16
     },
     {
@@ -2162,8 +2162,8 @@
       "deletions": 22490,
       "net": 25381,
       "nebula-web": 703,
-      "nebula-desktop": -63,
       "nebula": 23403,
+      "nebula-desktop": -63,
       "nebula-mobile": 185,
       "dotfiles": 1153
     },
@@ -2178,8 +2178,8 @@
       "nebula": -41754,
       "nebula-mobile": 876,
       "oxide": 1616,
-      "hyprview": 558,
-      "footprint-explorer": 5661
+      "footprint-explorer": 5661,
+      "hyprview": 558
     },
     {
       "date": "2026-05-24",
@@ -2188,8 +2188,8 @@
       "deletions": 66653,
       "net": 37715,
       "nebula-web": 2250,
-      "nebula-desktop": 38,
       "nebula": 28612,
+      "nebula-desktop": 38,
       "nebula-mobile": 2012,
       "nebula-metabase": 4803
     },
@@ -2224,11 +2224,11 @@
       "deletions": 60054,
       "net": 55879,
       "nebula-web": 5124,
-      "nebula-desktop": 4002,
       "nebula": -1575,
+      "nebula-desktop": 4002,
       "nebula-mobile": 6216,
       "nebula-metabase": 201,
-      "fastbrowse-evals": 41911
+      "parallax-old": 41911
     },
     {
       "date": "2026-06-21",
@@ -2237,12 +2237,12 @@
       "deletions": 36373,
       "net": 54899,
       "nebula-web": 8033,
-      "nebula-desktop": 27325,
       "nebula": 10684,
+      "nebula-desktop": 27325,
       "nebula-mobile": 7765,
       "dotfiles": -258,
       "wowaddon": 252,
-      "fastbrowse-evals": 1098
+      "parallax-old": 1098
     },
     {
       "date": "2026-06-28",
@@ -2251,10 +2251,10 @@
       "deletions": 53962,
       "net": 40024,
       "nebula-web": 1615,
-      "nebula-desktop": 1705,
       "nebula": 10172,
+      "nebula-desktop": 1705,
       "nebula-mobile": 1499,
-      "fastbrowse-evals": 25033
+      "parallax-old": 25033
     },
     {
       "date": "2026-07-05",
@@ -2263,12 +2263,12 @@
       "deletions": 37958,
       "net": 18375,
       "nebula-web": 14,
-      "nebula-desktop": -327,
       "nebula": -5594,
+      "nebula-desktop": -327,
       "nebula-mobile": -14,
       "dotfiles": 1371,
       "oxide": 0,
-      "fastbrowse-evals": 22925
+      "parallax-old": 22925
     },
     {
       "date": "2026-07-12",
@@ -2277,11 +2277,11 @@
       "deletions": 49749,
       "net": 56624,
       "nebula-web": 9545,
-      "nebula-desktop": 12630,
       "nebula": 23487,
+      "nebula-desktop": 12630,
       "nebula-mobile": 7413,
       "dotfiles": 1362,
-      "fastbrowse-evals": 2187
+      "parallax-old": 2187
     },
     {
       "date": "2026-07-19",
@@ -2290,13 +2290,13 @@
       "deletions": 102636,
       "net": -29675,
       "nebula-web": -32490,
-      "nebula-desktop": 1997,
       "nebula": -9030,
+      "nebula-desktop": 1997,
       "nebula-mobile": 1274,
       "dotfiles": 912,
       "nebula-metabase": 241,
       "nebula-ai-skill": 383,
-      "fastbrowse-evals": 7038
+      "parallax-old": 7038
     },
     {
       "date": "2026-07-26",
@@ -2305,11 +2305,11 @@
       "deletions": 109868,
       "net": 36679,
       "nebula-web": 1640,
-      "nebula-desktop": 7265,
       "nebula": 26927,
+      "nebula-desktop": 7265,
       "nebula-mobile": 7552,
       "dotfiles": 368,
-      "fastbrowse-evals": -7073
+      "parallax-old": -7073
     },
     {
       "date": "2026-08-02",
@@ -2318,12 +2318,12 @@
       "deletions": 32907,
       "net": 79799,
       "nebula-web": 5133,
-      "nebula-desktop": 4625,
       "nebula": 41742,
+      "nebula-desktop": 4625,
       "nebula-mobile": 21323,
       "dotfiles": 55,
       "nebula-metabase": 821,
-      "fastbrowse-evals": 6100
+      "parallax-old": 6100
     },
     {
       "date": "2026-08-09",
@@ -2332,11 +2332,11 @@
       "deletions": 45578,
       "net": 42168,
       "nebula-web": -441,
-      "nebula-desktop": 66,
       "nebula": 50371,
+      "nebula-desktop": 66,
       "nebula-mobile": -506,
       "dotfiles": 403,
-      "fastbrowse-evals": -7725
+      "parallax-old": -7725
     },
     {
       "date": "2026-08-16",
@@ -2345,11 +2345,11 @@
       "deletions": 43521,
       "net": 58453,
       "nebula-web": 1445,
-      "nebula-desktop": 14183,
       "nebula": 35880,
+      "nebula-desktop": 14183,
       "nebula-mobile": 1092,
       "dotfiles": 189,
-      "fastbrowse-evals": 5664
+      "parallax-old": 5664
     },
     {
       "date": "2026-08-23",
@@ -2359,7 +2359,7 @@
       "net": 37640,
       "nebula": 17447,
       "dotfiles": 220,
-      "fastbrowse-evals": 19973
+      "parallax-old": 19973
     },
     {
       "date": "2026-08-30",
@@ -2368,11 +2368,11 @@
       "deletions": 66586,
       "net": 7048,
       "nebula-web": -1718,
-      "nebula-desktop": 140,
       "nebula": 7703,
+      "nebula-desktop": 140,
       "nebula-mobile": -10,
       "dotfiles": 5,
-      "fastbrowse-evals": 928
+      "parallax-old": 928
     },
     {
       "date": "2026-09-06",
@@ -2381,11 +2381,11 @@
       "deletions": 46961,
       "net": 119221,
       "nebula-web": 7909,
-      "nebula-desktop": 9577,
       "nebula": 30616,
+      "nebula-desktop": 9577,
       "nebula-mobile": 9838,
       "dotfiles": 399,
-      "fastbrowse-evals": 846,
+      "parallax-old": 846,
       "wow-raid-spectacle": 60036
     },
     {
@@ -2396,14 +2396,14 @@
       "net": 77604,
       "cjber.dev": 7251,
       "nebula-web": 1035,
-      "nebula-desktop": 4777,
       "nebula": 33877,
+      "nebula-desktop": 4777,
       "nebula-mobile": 1065,
-      "fastbrowse": 19815,
       "dotfiles": 269,
+      "fastbrowse": 19815,
       "nebula-metabase": 1172,
       "fastbrowse-site": 888,
-      "fastbrowse-evals": 7082,
+      "parallax-old": 7082,
       "jev-ultrafast": 373
     },
     {
@@ -2413,23 +2413,23 @@
       "deletions": 161003,
       "net": 309482,
       "cjber.dev": -4247,
-      "nebula-desktop": 5225,
-      "nebula": 37878,
       "shortest-path-forever": 55576,
+      "nebula": 37878,
       "nebula-docs": 124,
-      "adventure-guide-forever": 49631,
-      "fastbrowse": 22088,
-      "dotfiles": 245,
-      "legacy-forever": 28854,
+      "nebula-desktop": 5225,
       "tweaks-forever": 19853,
       "skillup-forever": 24178,
+      "adventure-guide-forever": 49631,
+      "legacy-forever": 28854,
+      "dotfiles": 245,
       "wowaddon": 7529,
+      "fastbrowse": 22088,
       "nebula-metabase": 398,
       "nebula-ai-skill": 2384,
       "fastbrowse-site": 2737,
       ".github": 225,
       "cjber": 13,
-      "fastbrowse-evals": 3018,
+      "parallax-old": 3018,
       "sift": 26213,
       "open-poker-bot": 14198,
       "work-orders-forever": 13362
@@ -2442,28 +2442,28 @@
       "net": 250343,
       "cjber.dev": 700,
       "nebula-web": 141,
-      "nebula-desktop": 10848,
-      "nebula": 56335,
-      "nebula-mobile": 4408,
       "shortest-path-forever": 14770,
-      "nebula-docs": 10,
-      "skills": 5826,
-      "adventure-guide-forever": 26542,
+      "nebula": 56335,
       "gantry": -22,
-      "bugpatrol": 3250,
-      "kiln": 14126,
-      "fastbrowse": 20164,
-      "dotfiles": 67,
-      "legacy-forever": 10231,
+      "nebula-docs": 10,
+      "nebula-desktop": 10848,
       "tweaks-forever": 13783,
       "skillup-forever": 11576,
+      "adventure-guide-forever": 26542,
+      "nebula-mobile": 4408,
+      "skills": 5826,
+      "legacy-forever": 10231,
+      "dotfiles": 67,
       "wowaddon": 3,
+      "kiln": 14126,
+      "fastbrowse": 20164,
       "nebula-metabase": 555,
-      "fastbrowse-site": 79,
+      "bugpatrol": 3250,
       "fastbrowse-hosted": 0,
+      "fastbrowse-site": 79,
       ".github": 6,
       "cjber": 11,
-      "fastbrowse-evals": 35825,
+      "parallax-old": 35825,
       "sift": 1035,
       "open-poker-bot": 3094,
       "work-orders-forever": 16980
@@ -2476,28 +2476,28 @@
       "net": 218227,
       "cjber.dev": 444,
       "nebula-web": 10,
-      "nebula-desktop": 18520,
-      "nebula": 81818,
-      "nebula-mobile": 7331,
       "shortest-path-forever": 11318,
-      "nebula-docs": 1879,
-      "skills": 2692,
-      "adventure-guide-forever": 12509,
+      "nebula": 81818,
       "gantry": 0,
-      "bugpatrol": 9,
-      "kiln": 300,
-      "fastbrowse": 13799,
-      "dotfiles": 823,
-      "legacy-forever": 2671,
+      "nebula-docs": 1879,
+      "nebula-desktop": 18520,
       "tweaks-forever": 5627,
       "skillup-forever": 11847,
+      "adventure-guide-forever": 12509,
+      "nebula-mobile": 7331,
+      "skills": 2692,
+      "legacy-forever": 2671,
+      "dotfiles": 823,
       "berragan.co.uk": 1758,
       "wowaddon": -5,
+      "kiln": 300,
+      "fastbrowse": 13799,
       "nebula-metabase": -2,
+      "bugpatrol": 9,
       "nebula-ai-skill": 400,
-      "fastbrowse-site": 12995,
       "fastbrowse-hosted": 3395,
-      "fastbrowse-evals": 27388,
+      "fastbrowse-site": 12995,
+      "parallax-old": 27388,
       "jev-ultrafast": 1,
       "sift": 700,
       "work-orders-forever": 0
@@ -2508,20 +2508,20 @@
       "additions": 107794,
       "deletions": 22984,
       "net": 84810,
-      "nebula": 3781,
-      "nebula-mobile": 124,
       "shortest-path-forever": 16468,
-      "skills": 2552,
-      "adventure-guide-forever": 9017,
-      "fastbrowse": 11868,
-      "legacy-forever": 6600,
+      "nebula": 3781,
       "tweaks-forever": 11520,
       "skillup-forever": 12839,
+      "adventure-guide-forever": 9017,
+      "nebula-mobile": 124,
+      "skills": 2552,
+      "legacy-forever": 6600,
       "wowaddon": 151,
-      "fastbrowse-site": 1099,
+      "fastbrowse": 11868,
       "fastbrowse-hosted": 4154,
+      "fastbrowse-site": 1099,
       "cjber": 0,
-      "fastbrowse-evals": 3262,
+      "parallax-old": 3262,
       "sift": 1375
     },
     {
@@ -2530,20 +2530,20 @@
       "additions": 153780,
       "deletions": 46226,
       "net": 107554,
-      "nebula": 66,
-      "nebula-mobile": 331,
       "shortest-path-forever": 2704,
-      "skills": -5315,
-      "adventure-guide-forever": 2656,
-      "fastbrowse": 11917,
-      "legacy-forever": 2335,
+      "nebula": 66,
       "tweaks-forever": 2102,
       "skillup-forever": 3509,
-      "field-guide-forever": 41120,
+      "adventure-guide-forever": 2656,
+      "nebula-mobile": 331,
+      "skills": -5315,
       "forever-core": 27899,
-      "fastbrowse-site": 11412,
+      "field-guide-forever": 41120,
+      "legacy-forever": 2335,
+      "fastbrowse": 11917,
       "fastbrowse-hosted": 858,
-      "fastbrowse-evals": 137,
+      "fastbrowse-site": 11412,
+      "parallax-old": 137,
       "atlas-forever": 2526,
       "hoard-forever": 3297
     },
@@ -2555,28 +2555,28 @@
       "net": -901731,
       "cjber.dev": 35,
       "nebula-web": 150,
-      "nebula-desktop": 3620,
-      "nebula": -940937,
-      "nebula-mobile": 6239,
       "shortest-path-forever": 804,
-      "skills": 151,
-      "commissions-forever": 22867,
-      "adventure-guide-forever": 1489,
+      "nebula": -940937,
       "gantry": 199,
-      "mayhem-fm": 21025,
-      "fastbrowse": -66932,
-      "dotfiles": -1719,
-      "legacy-forever": 750,
+      "commissions-forever": 22867,
+      "nebula-desktop": 3620,
       "tweaks-forever": 864,
       "skillup-forever": 802,
-      "wowaddon": 0,
-      "field-guide-forever": -449,
+      "adventure-guide-forever": 1489,
+      "nebula-mobile": 6239,
+      "skills": 151,
       "forever-core": 6251,
-      "fastbrowse-site": 18872,
+      "field-guide-forever": -449,
+      "legacy-forever": 750,
+      "dotfiles": -1719,
+      "wowaddon": 0,
+      "fastbrowse": -66932,
+      "mayhem-fm": 21025,
       "fastbrowse-hosted": 7141,
+      "fastbrowse-site": 18872,
       ".github": 4,
       "oxide": 9,
-      "fastbrowse-evals": 3502,
+      "parallax-old": 3502,
       "atlas-forever": 6874,
       "sift": 318,
       "hoard-forever": 6340
@@ -2587,51 +2587,51 @@
       "additions": 1029172,
       "deletions": 619922,
       "net": 409250,
+      "nebula-blog": 0,
       "cjber.dev": 355,
       "nebula-web": 197,
-      "nebula-desktop": 132057,
-      "nebula": 21374,
-      "nebula-mobile": 3211,
       "shortest-path-forever": 14890,
-      "nebula-blog": 0,
-      "warden-web": 0,
-      "zerosprey42-binds": 12131,
-      "mergeloop": 326,
-      "skills": 1803,
-      "commissions-forever": 30139,
-      "adventure-guide-forever": 20008,
+      "nebula": 21374,
       "gantry": 0,
-      "bugpatrol": 15950,
-      "mayhem-fm": 9385,
-      "keeper": 10166,
-      "kiln": 13356,
-      "fastbrowse": -10257,
-      "dotfiles": -609,
-      "sloppatrol": 1166,
-      "legacy-forever": 12031,
+      "mergeloop": 326,
+      "commissions-forever": 30139,
+      "nebula-desktop": 132057,
+      "zerosprey42-binds": 12131,
       "tweaks-forever": 19093,
       "skillup-forever": 20302,
-      "speedpatrol": 964,
+      "adventure-guide-forever": 20008,
+      "nebula-mobile": 3211,
+      "skills": 1803,
+      "forever-core": 25518,
+      "field-guide-forever": 38967,
+      "legacy-forever": 12031,
+      "dotfiles": -609,
+      "forever-dev": 456,
       "berragan.co.uk": -117,
       "wowaddon": 5949,
-      "field-guide-forever": 38967,
-      "forever-core": 25518,
+      "kiln": 13356,
+      "warden-web": 0,
+      "sloppatrol": 1166,
+      "speedpatrol": 964,
       "wow.cjber.dev": 1028,
+      "fastbrowse": -10257,
+      "bugpatrol": 15950,
+      "keeper": 10166,
+      "mayhem-fm": 9385,
       "tally": 6081,
-      "forever-dev": 456,
       "shrike": 24085,
       "nebula-ai-skill": -370,
-      "fastbrowse-site": 4487,
       "fastbrowse-hosted": 7402,
+      "fastbrowse-site": 4487,
       "cursebreaker": 112,
-      "dogfood-bun-cli": 308,
       "oxide": 11,
+      "dogfood-bun-cli": 308,
       "dogfood-review-cc-pyreview": 57,
       "parallax-private": 54339,
-      "fastbrowse-evals": -89306,
+      "parallax-old": -89306,
       "atlas-forever": 0,
-      "sift": -196,
       "wow-raid-spectacle": 53,
+      "sift": -196,
       "hoard-forever": 2348
     },
     {
@@ -2642,40 +2642,40 @@
       "net": 613528,
       "cjber.dev": 165,
       "nebula-web": 39,
-      "nebula-desktop": 13098,
-      "nebula": 12549,
-      "parallax": 61526,
-      "nebula-mobile": -739,
       "shortest-path-forever": 44605,
-      "zerosprey42-binds": 103,
-      "mergeloop": 31,
-      "skills": 5385,
-      "commissions-forever": 10593,
-      "adventure-guide-forever": 26697,
+      "nebula": 12549,
       "gantry": 68,
-      "bugpatrol": 54,
-      "keeper": 511,
-      "kiln": 3886,
-      "fastbrowse": 16768,
-      "dotfiles": 321,
-      "macro-assist-forever": 143735,
-      "legacy-forever": 23524,
+      "mergeloop": 31,
+      "parallax": 61526,
+      "commissions-forever": 10593,
+      "nebula-desktop": 13098,
+      "zerosprey42-binds": 103,
       "tweaks-forever": 33711,
       "skillup-forever": 40419,
-      "speedpatrol": 32,
-      "kiln-forever": 1336,
-      "wowaddon": 1914,
-      "field-guide-forever": 28287,
+      "adventure-guide-forever": 26697,
+      "nebula-mobile": -739,
+      "skills": 5385,
+      "macro-assist-forever": 143735,
       "forever-core": 75200,
-      "wow.cjber.dev": 1606,
-      "tally": 1516,
-      "nebula-metabase": -40,
+      "field-guide-forever": 28287,
+      "legacy-forever": 23524,
+      "dotfiles": 321,
       "forever-dev": 12801,
       "deskpilot": 17264,
+      "wowaddon": 1914,
+      "kiln": 3886,
+      "speedpatrol": 32,
+      "wow.cjber.dev": 1606,
+      "fastbrowse": 16768,
+      "nebula-metabase": -40,
+      "bugpatrol": 54,
+      "kiln-forever": 1336,
+      "keeper": 511,
+      "tally": 1516,
       "shrike": -5,
       "nebula-ai-skill": 486,
-      "fastbrowse-site": 18834,
       "fastbrowse-hosted": 11783,
+      "fastbrowse-site": 18834,
       "oxide": 62,
       "cjber": 9,
       "mergepatrol-fork-lab": 45,
@@ -2689,53 +2689,53 @@
       "net": 791287,
       "cjber.dev": 241,
       "nebula-web": 990,
-      "nebula-desktop": -1169,
-      "nebula": 32467,
-      "parallax": 8599,
-      "nebula-mobile": 1560,
       "shortest-path-forever": 70240,
-      "zerosprey42-binds": 114,
+      "nebula": 32467,
       "nebula-docs": -822,
       "mergeloop": 1250,
-      "skills": 4911,
+      "parallax": 8599,
       "commissions-forever": 8723,
-      "adventure-guide-forever": 14361,
-      "bugpatrol": 2319,
-      "mayhem-fm": 124,
-      "keeper": 550,
-      "kiln": 12254,
-      "fastbrowse": 20146,
-      "dotfiles": 1225,
-      "sloppatrol": 891,
+      "nebula-desktop": -1169,
       "tradewind-forever": 79948,
-      "gathering-guide-forever": 67376,
-      "macro-assist-forever": 10425,
-      "legacy-forever": 8646,
+      "zerosprey42-binds": 114,
       "tweaks-forever": 10120,
       "skillup-forever": 36351,
-      "speedpatrol": 3467,
-      "berragan.co.uk": -176,
+      "adventure-guide-forever": 14361,
+      "nebula-mobile": 1560,
+      "gathering-guide-forever": 67376,
       "ledger-forever": 71968,
-      "kiln-forever": 200,
-      "wowaddon": 634,
-      "field-guide-forever": 9312,
+      "skills": 4911,
+      "macro-assist-forever": 10425,
       "forever-core": 20815,
-      "homebrew-nebula": 17,
-      "wow.cjber.dev": 46,
-      "tally": 579,
-      "nebula-metabase": 136,
+      "field-guide-forever": 9312,
+      "legacy-forever": 8646,
+      "dotfiles": 1225,
       "forever-dev": 25682,
       "deskpilot": 9747,
+      "berragan.co.uk": -176,
+      "kindlewood": 194815,
+      "wowaddon": 634,
+      "kiln": 12254,
+      "sloppatrol": 891,
+      "speedpatrol": 3467,
+      "wow.cjber.dev": 46,
+      "fastbrowse": 20146,
+      "homebrew-nebula": 17,
+      "nebula-metabase": 136,
+      "bugpatrol": 2319,
+      "kiln-forever": 200,
+      "keeper": 550,
+      "mayhem-fm": 124,
       "pick-dont-generate": 33764,
+      "tally": 579,
       "shrike": 33,
       "nebula-ai-skill": 96,
-      "kindlewood": 194815,
-      "fastbrowse-site": 16876,
       "fastbrowse-hosted": 11222,
+      "fastbrowse-site": 16876,
       ".github": 206,
+      "oxide": 34,
       "dogfood-bun-cli": 2,
-      "paas": -28,
-      "oxide": 34
+      "paas": -28
     },
     {
       "date": "2026-11-22",
@@ -2745,205 +2745,204 @@
       "net": 7903,
       "cjber.dev": 152,
       "nebula-web": 875,
-      "nebula-desktop": -67804,
-      "nebula": 23038,
-      "parallax": 7410,
-      "nebula-mobile": -4151,
       "shortest-path-forever": 21742,
+      "nebula": 23038,
       "nebula-docs": 105,
       "mergeloop": 455,
-      "skills": 2680,
+      "parallax": 7410,
       "commissions-forever": 1510,
-      "adventure-guide-forever": 8853,
-      "cua": 65,
-      "bugpatrol": 378,
-      "keeper": 964,
-      "kiln": 3326,
-      "fastbrowse": -17740,
-      "dotfiles": 256,
+      "nebula-desktop": -67804,
       "tradewind-forever": 1915,
-      "gathering-guide-forever": 8269,
-      "macro-assist-forever": 1801,
-      "legacy-forever": 2954,
       "tweaks-forever": 2144,
       "skillup-forever": -6875,
+      "adventure-guide-forever": 8853,
+      "nebula-mobile": -4151,
+      "gathering-guide-forever": 8269,
       "ledger-forever": 2086,
-      "kiln-forever": -134,
-      "wowaddon": 379,
-      "field-guide-forever": 2019,
+      "skills": 2680,
+      "macro-assist-forever": 1801,
       "forever-core": -593,
-      "wow.cjber.dev": 179,
-      "tally": 10,
+      "field-guide-forever": 2019,
+      "legacy-forever": 2954,
+      "dotfiles": 256,
+      "cua": 65,
       "forever-dev": 4991,
       "deskpilot": 601,
+      "wowaddon": 379,
+      "kiln": 3326,
+      "wow.cjber.dev": 179,
+      "fastbrowse": -17740,
+      "bugpatrol": 378,
+      "kiln-forever": -134,
+      "keeper": 964,
       "pick-dont-generate": 201,
+      "tally": 10,
       "shrike": 4,
       "nebula-ai-skill": 126,
-      "fastbrowse-site": 1163,
-      "fastbrowse-hosted": 4549
+      "fastbrowse-hosted": 4549,
+      "fastbrowse-site": 1163
     },
     {
       "date": "2026-11-29",
       "weekTimestamp": 1795910400,
-      "additions": 444861,
-      "deletions": 514374,
-      "net": -69513,
+      "additions": 386386,
+      "deletions": 456480,
+      "net": -70094,
       "cjber.dev": -29,
       "nebula-web": -12160,
-      "nebula-desktop": 32513,
-      "nebula": -157907,
-      "parallax": 2270,
-      "nebula-mobile": 2656,
       "shortest-path-forever": 6721,
-      "sweep-state": 581,
+      "nebula": -157907,
+      "gantry": 294,
       "nebula-docs": 4,
       "mergeloop": 4515,
-      "skills": 2234,
+      "parallax": 2270,
       "commissions-forever": 190,
-      "adventure-guide-forever": 1490,
-      "cua": 195,
-      "gantry": 294,
-      "bugpatrol": 136,
-      "keeper": 1278,
-      "kiln": 3479,
-      "fastbrowse": -2494,
-      "dotfiles": 1115,
-      "sloppatrol": 0,
+      "nebula-desktop": 32513,
       "tradewind-forever": 148,
-      "gathering-guide-forever": 31176,
-      "macro-assist-forever": 624,
-      "legacy-forever": 1182,
       "tweaks-forever": 291,
       "skillup-forever": 6424,
-      "speedpatrol": 0,
+      "adventure-guide-forever": 1490,
+      "nebula-mobile": 2656,
+      "gathering-guide-forever": 31176,
       "ledger-forever": 166,
-      "kiln-forever": 29,
-      "wowaddon": 26,
-      "field-guide-forever": 229,
+      "skills": 2234,
+      "macro-assist-forever": 624,
       "forever-core": 2444,
-      "wow.cjber.dev": 35,
-      "tally": 244,
-      "nebula-metabase": 203,
+      "field-guide-forever": 229,
+      "legacy-forever": 1182,
+      "dotfiles": 1115,
+      "cua": 195,
       "forever-dev": 1366,
       "deskpilot": 74,
-      "nebula-ai-skill": 150,
       "kindlewood": -1791,
-      "fastbrowse-site": 160,
-      "fastbrowse-hosted": 226
+      "wowaddon": 26,
+      "kiln": 3479,
+      "sloppatrol": 0,
+      "speedpatrol": 0,
+      "wow.cjber.dev": 35,
+      "fastbrowse": -2494,
+      "nebula-metabase": 203,
+      "bugpatrol": 136,
+      "kiln-forever": 29,
+      "keeper": 1278,
+      "tally": 244,
+      "nebula-ai-skill": 150,
+      "fastbrowse-hosted": 226,
+      "fastbrowse-site": 160
     },
     {
       "date": "2026-12-06",
       "weekTimestamp": 1796515200,
-      "additions": 291846,
-      "deletions": 277342,
-      "net": 14504,
-      "cjber.dev": 3,
-      "nebula-web": 29,
-      "nebula-desktop": 864,
-      "nebula": 13101,
-      "damage-forecast-forever": 2,
-      "parallax": 60,
-      "nebula-mobile": 3361,
-      "shortest-path-forever": 1163,
-      "sweep-state": -9416,
-      "nebula-blog": -2,
-      "mergeloop": 733,
-      "skills": 1137,
-      "commissions-forever": 516,
-      "adventure-guide-forever": 608,
+      "additions": 439460,
+      "deletions": 384589,
+      "net": 54871,
+      "nebula-blog": -3,
+      "cjber.dev": 17,
+      "nebula-web": -495,
+      "shortest-path-forever": 1779,
+      "nebula": 29370,
       "gantry": -116,
-      "bugpatrol": 1051,
-      "keeper": 567,
-      "kiln": 1618,
-      "fastbrowse": -7383,
-      "dotfiles": 3,
-      "tradewind-forever": 463,
-      "gathering-guide-forever": 518,
-      "macro-assist-forever": 1245,
-      "legacy-forever": 473,
-      "tweaks-forever": 627,
-      "skillup-forever": 637,
-      "ledger-forever": 495,
-      "kiln-forever": 53,
+      "mergeloop": 733,
+      "parallax": 1785,
+      "commissions-forever": 516,
+      "nebula-desktop": 11777,
+      "sweep-state": -1271,
+      "tradewind-forever": 494,
+      "tweaks-forever": 658,
+      "skillup-forever": 668,
+      "adventure-guide-forever": 945,
+      "nebula-mobile": 3349,
+      "gathering-guide-forever": 556,
+      "ledger-forever": 526,
+      "skills": 2046,
+      "macro-assist-forever": 1362,
+      "forever-core": 1024,
+      "field-guide-forever": 930,
+      "legacy-forever": 504,
+      "dotfiles": 6,
+      "forever-dev": 362,
       "wowaddon": 2,
-      "field-guide-forever": 899,
-      "forever-core": 961,
+      "kiln": 1618,
+      "damage-forecast-forever": 1436,
       "wow.cjber.dev": 5,
-      "forever-dev": 227
+      "fastbrowse": -7383,
+      "bugpatrol": 1051,
+      "kiln-forever": 53,
+      "keeper": 567
     }
   ],
   "repoNames": [
+    "nebula-blog",
     "cjber.dev",
     "nebula-web",
-    "nebula-desktop",
-    "nebula",
-    "damage-forecast-forever",
-    "parallax",
-    "nebula-mobile",
     "shortest-path-forever",
-    "sweep-state",
-    "nebula-blog",
-    "warden-web",
-    "zerosprey42-binds",
+    "nebula",
+    "gantry",
     "nebula-docs",
     "mergeloop",
-    "skills",
+    "parallax",
     "commissions-forever",
-    "adventure-guide-forever",
-    "cua",
-    "gantry",
-    "bugpatrol",
-    "mayhem-fm",
-    "keeper",
-    "kiln",
-    "fastbrowse",
-    "dotfiles",
-    "sloppatrol",
+    "nebula-desktop",
+    "sweep-state",
     "tradewind-forever",
-    "gathering-guide-forever",
-    "macro-assist-forever",
-    "legacy-forever",
+    "zerosprey42-binds",
     "tweaks-forever",
     "skillup-forever",
-    "speedpatrol",
-    "berragan.co.uk",
+    "adventure-guide-forever",
+    "nebula-mobile",
+    "gathering-guide-forever",
     "ledger-forever",
-    "kiln-forever",
-    "wowaddon",
-    "field-guide-forever",
+    "skills",
+    "macro-assist-forever",
     "forever-core",
-    "homebrew-nebula",
-    "wow.cjber.dev",
-    "tally",
-    "nebula-metabase",
+    "field-guide-forever",
+    "legacy-forever",
+    "dotfiles",
+    "cua",
     "forever-dev",
     "deskpilot",
+    "berragan.co.uk",
+    "kindlewood",
+    "wowaddon",
+    "kiln",
+    "warden-web",
+    "sloppatrol",
+    "damage-forecast-forever",
+    "speedpatrol",
+    "wow.cjber.dev",
+    "fastbrowse",
+    "homebrew-nebula",
+    "nebula-metabase",
+    "bugpatrol",
+    "kiln-forever",
+    "keeper",
+    "mayhem-fm",
     "pick-dont-generate",
+    "tally",
     "shrike",
     "nebula-ai-skill",
-    "kindlewood",
-    "fastbrowse-site",
     "fastbrowse-hosted",
-    ".github",
+    "fastbrowse-site",
     "cursebreaker",
+    ".github",
+    "oxide",
     "dogfood-bun-cli",
     "paas",
-    "oxide",
     "cjber",
-    "mergepatrol-fork-lab",
     "dogfood-review-cc-pyreview",
+    "mergepatrol-fork-lab",
     "parallax-private",
-    "fastbrowse-evals",
-    "atlas-forever",
+    "parallax-old",
     "jev-ultrafast",
-    "sift",
+    "atlas-forever",
     "wow-raid-spectacle",
+    "sift",
     "hoard-forever",
-    "hyprview",
     "footprint-explorer",
+    "hyprview",
     "open-poker-bot",
-    "work-orders-forever",
     "abm_liv",
+    "work-orders-forever",
     "ukcrawl",
     "ndvi",
     "reddit-footprint",
@@ -2952,30 +2951,30 @@
     "semantic-catalogue",
     "planning-ai",
     "semantic-catalogue-demo",
-    "reddit-connectivity",
+    "thesis",
     "access-to-everything",
+    "reddit-connectivity",
     "reddit-model",
     "ukpoi",
-    "thesis",
     "overture-uk",
     "cdrc-semantic-search",
-    "ger-wiki",
     "gds",
-    "dapr_modules",
+    "ger-wiki",
     "gds_modules",
-    "uolrmarkdown",
     "tweet-classification",
+    "dapr_modules",
+    "uolrmarkdown",
     "georelations",
     "dissertation",
     "reddit-geoext",
     "ward-lifetimes",
     "cjrmd"
   ],
-  "totalAdditions": 10705074,
-  "totalDeletions": 7056426,
-  "totalNet": 3648648,
+  "totalAdditions": 10794213,
+  "totalDeletions": 7105779,
+  "totalNet": 3688434,
   "calendar": {
-    "totalContributions": 46358,
+    "totalContributions": 51465,
     "weeks": [
       {
         "firstDay": "2025-12-07",
@@ -2997,17 +2996,17 @@
           },
           {
             "date": "2025-12-10",
-            "count": 5,
+            "count": 3,
             "level": 1
           },
           {
             "date": "2025-12-11",
-            "count": 7,
+            "count": 5,
             "level": 1
           },
           {
             "date": "2025-12-12",
-            "count": 12,
+            "count": 9,
             "level": 1
           },
           {
@@ -3027,12 +3026,12 @@
           },
           {
             "date": "2025-12-15",
-            "count": 15,
+            "count": 12,
             "level": 1
           },
           {
             "date": "2025-12-16",
-            "count": 11,
+            "count": 7,
             "level": 1
           },
           {
@@ -3042,12 +3041,12 @@
           },
           {
             "date": "2025-12-18",
-            "count": 12,
+            "count": 10,
             "level": 1
           },
           {
             "date": "2025-12-19",
-            "count": 11,
+            "count": 7,
             "level": 1
           },
           {
@@ -3067,12 +3066,12 @@
           },
           {
             "date": "2025-12-22",
-            "count": 11,
+            "count": 8,
             "level": 1
           },
           {
             "date": "2025-12-23",
-            "count": 8,
+            "count": 6,
             "level": 1
           },
           {
@@ -3107,7 +3106,7 @@
           },
           {
             "date": "2025-12-29",
-            "count": 2,
+            "count": 1,
             "level": 1
           },
           {
@@ -3117,17 +3116,17 @@
           },
           {
             "date": "2025-12-31",
-            "count": 9,
+            "count": 6,
             "level": 1
           },
           {
             "date": "2026-01-01",
-            "count": 8,
+            "count": 5,
             "level": 1
           },
           {
             "date": "2026-01-02",
-            "count": 16,
+            "count": 12,
             "level": 1
           },
           {
@@ -3142,22 +3141,22 @@
         "days": [
           {
             "date": "2026-01-04",
-            "count": 8,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-01-05",
-            "count": 10,
+            "count": 6,
             "level": 1
           },
           {
             "date": "2026-01-06",
-            "count": 4,
+            "count": 3,
             "level": 1
           },
           {
             "date": "2026-01-07",
-            "count": 14,
+            "count": 13,
             "level": 1
           },
           {
@@ -3167,12 +3166,12 @@
           },
           {
             "date": "2026-01-09",
-            "count": 8,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-01-10",
-            "count": 5,
+            "count": 3,
             "level": 1
           }
         ]
@@ -3182,32 +3181,32 @@
         "days": [
           {
             "date": "2026-01-11",
-            "count": 9,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-01-12",
-            "count": 15,
+            "count": 12,
             "level": 1
           },
           {
             "date": "2026-01-13",
-            "count": 22,
+            "count": 20,
             "level": 1
           },
           {
             "date": "2026-01-14",
-            "count": 4,
+            "count": 3,
             "level": 1
           },
           {
             "date": "2026-01-15",
-            "count": 25,
+            "count": 24,
             "level": 1
           },
           {
             "date": "2026-01-16",
-            "count": 18,
+            "count": 16,
             "level": 1
           },
           {
@@ -3222,32 +3221,32 @@
         "days": [
           {
             "date": "2026-01-18",
-            "count": 8,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-01-19",
-            "count": 28,
-            "level": 1
-          },
-          {
-            "date": "2026-01-20",
-            "count": 17,
-            "level": 1
-          },
-          {
-            "date": "2026-01-21",
-            "count": 15,
-            "level": 1
-          },
-          {
-            "date": "2026-01-22",
             "count": 26,
             "level": 1
           },
           {
-            "date": "2026-01-23",
+            "date": "2026-01-20",
+            "count": 16,
+            "level": 1
+          },
+          {
+            "date": "2026-01-21",
             "count": 14,
+            "level": 1
+          },
+          {
+            "date": "2026-01-22",
+            "count": 21,
+            "level": 1
+          },
+          {
+            "date": "2026-01-23",
+            "count": 13,
             "level": 1
           },
           {
@@ -3267,22 +3266,22 @@
           },
           {
             "date": "2026-01-26",
-            "count": 21,
+            "count": 17,
             "level": 1
           },
           {
             "date": "2026-01-27",
-            "count": 8,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-01-28",
-            "count": 14,
+            "count": 11,
             "level": 1
           },
           {
             "date": "2026-01-29",
-            "count": 15,
+            "count": 13,
             "level": 1
           },
           {
@@ -3307,27 +3306,27 @@
           },
           {
             "date": "2026-02-02",
-            "count": 20,
+            "count": 17,
             "level": 1
           },
           {
             "date": "2026-02-03",
-            "count": 6,
+            "count": 4,
             "level": 1
           },
           {
             "date": "2026-02-04",
-            "count": 5,
+            "count": 4,
             "level": 1
           },
           {
             "date": "2026-02-05",
-            "count": 22,
+            "count": 19,
             "level": 1
           },
           {
             "date": "2026-02-06",
-            "count": 18,
+            "count": 17,
             "level": 1
           },
           {
@@ -3352,22 +3351,22 @@
           },
           {
             "date": "2026-02-10",
-            "count": 9,
+            "count": 8,
             "level": 1
           },
           {
             "date": "2026-02-11",
-            "count": 21,
+            "count": 20,
             "level": 1
           },
           {
             "date": "2026-02-12",
-            "count": 47,
+            "count": 45,
             "level": 1
           },
           {
             "date": "2026-02-13",
-            "count": 30,
+            "count": 29,
             "level": 1
           },
           {
@@ -3387,17 +3386,17 @@
           },
           {
             "date": "2026-02-16",
-            "count": 60,
+            "count": 58,
             "level": 1
           },
           {
             "date": "2026-02-17",
-            "count": 39,
+            "count": 37,
             "level": 1
           },
           {
             "date": "2026-02-18",
-            "count": 25,
+            "count": 22,
             "level": 1
           },
           {
@@ -3427,12 +3426,12 @@
           },
           {
             "date": "2026-02-23",
-            "count": 17,
+            "count": 16,
             "level": 1
           },
           {
             "date": "2026-02-24",
-            "count": 17,
+            "count": 16,
             "level": 1
           },
           {
@@ -3447,7 +3446,7 @@
           },
           {
             "date": "2026-02-27",
-            "count": 25,
+            "count": 23,
             "level": 1
           },
           {
@@ -3467,12 +3466,12 @@
           },
           {
             "date": "2026-03-02",
-            "count": 34,
+            "count": 33,
             "level": 1
           },
           {
             "date": "2026-03-03",
-            "count": 60,
+            "count": 59,
             "level": 1
           },
           {
@@ -3487,7 +3486,7 @@
           },
           {
             "date": "2026-03-06",
-            "count": 30,
+            "count": 29,
             "level": 1
           },
           {
@@ -3507,7 +3506,7 @@
           },
           {
             "date": "2026-03-09",
-            "count": 49,
+            "count": 47,
             "level": 1
           },
           {
@@ -3522,12 +3521,12 @@
           },
           {
             "date": "2026-03-12",
-            "count": 41,
+            "count": 39,
             "level": 1
           },
           {
             "date": "2026-03-13",
-            "count": 17,
+            "count": 12,
             "level": 1
           },
           {
@@ -3562,12 +3561,12 @@
           },
           {
             "date": "2026-03-19",
-            "count": 13,
+            "count": 11,
             "level": 1
           },
           {
             "date": "2026-03-20",
-            "count": 35,
+            "count": 33,
             "level": 1
           },
           {
@@ -3587,7 +3586,7 @@
           },
           {
             "date": "2026-03-23",
-            "count": 28,
+            "count": 27,
             "level": 1
           },
           {
@@ -3627,7 +3626,7 @@
           },
           {
             "date": "2026-03-30",
-            "count": 21,
+            "count": 20,
             "level": 1
           },
           {
@@ -3642,12 +3641,12 @@
           },
           {
             "date": "2026-04-02",
-            "count": 53,
+            "count": 52,
             "level": 1
           },
           {
             "date": "2026-04-03",
-            "count": 38,
+            "count": 36,
             "level": 1
           },
           {
@@ -3667,7 +3666,7 @@
           },
           {
             "date": "2026-04-06",
-            "count": 26,
+            "count": 25,
             "level": 1
           },
           {
@@ -3677,17 +3676,17 @@
           },
           {
             "date": "2026-04-08",
-            "count": 28,
+            "count": 25,
             "level": 1
           },
           {
             "date": "2026-04-09",
-            "count": 29,
+            "count": 27,
             "level": 1
           },
           {
             "date": "2026-04-10",
-            "count": 24,
+            "count": 21,
             "level": 1
           },
           {
@@ -3707,32 +3706,32 @@
           },
           {
             "date": "2026-04-13",
-            "count": 42,
+            "count": 41,
             "level": 1
           },
           {
             "date": "2026-04-14",
-            "count": 30,
-            "level": 1
-          },
-          {
-            "date": "2026-04-15",
-            "count": 23,
-            "level": 1
-          },
-          {
-            "date": "2026-04-16",
-            "count": 30,
-            "level": 1
-          },
-          {
-            "date": "2026-04-17",
             "count": 28,
             "level": 1
           },
           {
+            "date": "2026-04-15",
+            "count": 20,
+            "level": 1
+          },
+          {
+            "date": "2026-04-16",
+            "count": 27,
+            "level": 1
+          },
+          {
+            "date": "2026-04-17",
+            "count": 27,
+            "level": 1
+          },
+          {
             "date": "2026-04-18",
-            "count": 6,
+            "count": 5,
             "level": 1
           }
         ]
@@ -3752,12 +3751,12 @@
           },
           {
             "date": "2026-04-21",
-            "count": 16,
+            "count": 14,
             "level": 1
           },
           {
             "date": "2026-04-22",
-            "count": 21,
+            "count": 14,
             "level": 1
           },
           {
@@ -3767,7 +3766,7 @@
           },
           {
             "date": "2026-04-24",
-            "count": 7,
+            "count": 6,
             "level": 1
           },
           {
@@ -3782,12 +3781,12 @@
         "days": [
           {
             "date": "2026-04-26",
-            "count": 13,
+            "count": 11,
             "level": 1
           },
           {
             "date": "2026-04-27",
-            "count": 18,
+            "count": 15,
             "level": 1
           },
           {
@@ -3797,17 +3796,17 @@
           },
           {
             "date": "2026-04-29",
-            "count": 47,
+            "count": 42,
             "level": 1
           },
           {
             "date": "2026-04-30",
-            "count": 52,
+            "count": 49,
             "level": 1
           },
           {
             "date": "2026-05-01",
-            "count": 43,
+            "count": 39,
             "level": 1
           },
           {
@@ -3827,7 +3826,7 @@
           },
           {
             "date": "2026-05-04",
-            "count": 9,
+            "count": 8,
             "level": 1
           },
           {
@@ -3867,32 +3866,32 @@
           },
           {
             "date": "2026-05-11",
-            "count": 66,
+            "count": 63,
             "level": 1
           },
           {
             "date": "2026-05-12",
-            "count": 84,
+            "count": 82,
             "level": 1
           },
           {
             "date": "2026-05-13",
-            "count": 81,
+            "count": 79,
             "level": 1
           },
           {
             "date": "2026-05-14",
-            "count": 44,
+            "count": 41,
             "level": 1
           },
           {
             "date": "2026-05-15",
-            "count": 47,
+            "count": 45,
             "level": 1
           },
           {
             "date": "2026-05-16",
-            "count": 30,
+            "count": 29,
             "level": 1
           }
         ]
@@ -3902,7 +3901,7 @@
         "days": [
           {
             "date": "2026-05-17",
-            "count": 85,
+            "count": 71,
             "level": 1
           },
           {
@@ -3912,27 +3911,27 @@
           },
           {
             "date": "2026-05-19",
-            "count": 85,
+            "count": 84,
             "level": 1
           },
           {
             "date": "2026-05-20",
-            "count": 53,
+            "count": 49,
             "level": 1
           },
           {
             "date": "2026-05-21",
-            "count": 25,
+            "count": 23,
             "level": 1
           },
           {
             "date": "2026-05-22",
-            "count": 63,
+            "count": 59,
             "level": 1
           },
           {
             "date": "2026-05-23",
-            "count": 47,
+            "count": 42,
             "level": 1
           }
         ]
@@ -3942,32 +3941,32 @@
         "days": [
           {
             "date": "2026-05-24",
-            "count": 41,
+            "count": 39,
             "level": 1
           },
           {
             "date": "2026-05-25",
-            "count": 11,
+            "count": 10,
             "level": 1
           },
           {
             "date": "2026-05-26",
-            "count": 44,
+            "count": 43,
             "level": 1
           },
           {
             "date": "2026-05-27",
-            "count": 46,
+            "count": 45,
             "level": 1
           },
           {
             "date": "2026-05-28",
-            "count": 70,
+            "count": 66,
             "level": 1
           },
           {
             "date": "2026-05-29",
-            "count": 81,
+            "count": 76,
             "level": 1
           },
           {
@@ -3992,22 +3991,22 @@
           },
           {
             "date": "2026-06-02",
-            "count": 62,
+            "count": 54,
             "level": 1
           },
           {
             "date": "2026-06-03",
-            "count": 66,
+            "count": 61,
             "level": 1
           },
           {
             "date": "2026-06-04",
-            "count": 49,
+            "count": 46,
             "level": 1
           },
           {
             "date": "2026-06-05",
-            "count": 70,
+            "count": 63,
             "level": 1
           },
           {
@@ -4027,32 +4026,32 @@
           },
           {
             "date": "2026-06-08",
-            "count": 75,
+            "count": 70,
             "level": 1
           },
           {
             "date": "2026-06-09",
-            "count": 77,
+            "count": 74,
             "level": 1
           },
           {
             "date": "2026-06-10",
-            "count": 54,
+            "count": 52,
             "level": 1
           },
           {
             "date": "2026-06-11",
-            "count": 44,
+            "count": 40,
             "level": 1
           },
           {
             "date": "2026-06-12",
-            "count": 8,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-06-13",
-            "count": 48,
+            "count": 45,
             "level": 1
           }
         ]
@@ -4062,37 +4061,37 @@
         "days": [
           {
             "date": "2026-06-14",
-            "count": 21,
+            "count": 19,
             "level": 1
           },
           {
             "date": "2026-06-15",
-            "count": 39,
+            "count": 38,
             "level": 1
           },
           {
             "date": "2026-06-16",
-            "count": 116,
+            "count": 104,
             "level": 1
           },
           {
             "date": "2026-06-17",
-            "count": 109,
+            "count": 100,
             "level": 1
           },
           {
             "date": "2026-06-18",
-            "count": 178,
+            "count": 154,
             "level": 1
           },
           {
             "date": "2026-06-19",
-            "count": 143,
+            "count": 130,
             "level": 1
           },
           {
             "date": "2026-06-20",
-            "count": 25,
+            "count": 21,
             "level": 1
           }
         ]
@@ -4102,32 +4101,32 @@
         "days": [
           {
             "date": "2026-06-21",
-            "count": 76,
+            "count": 69,
             "level": 1
           },
           {
             "date": "2026-06-22",
-            "count": 131,
+            "count": 121,
             "level": 1
           },
           {
             "date": "2026-06-23",
-            "count": 109,
+            "count": 103,
             "level": 1
           },
           {
             "date": "2026-06-24",
-            "count": 50,
+            "count": 47,
             "level": 1
           },
           {
             "date": "2026-06-25",
-            "count": 97,
+            "count": 94,
             "level": 1
           },
           {
             "date": "2026-06-26",
-            "count": 118,
+            "count": 115,
             "level": 1
           },
           {
@@ -4142,7 +4141,7 @@
         "days": [
           {
             "date": "2026-06-28",
-            "count": 3,
+            "count": 2,
             "level": 1
           },
           {
@@ -4152,7 +4151,7 @@
           },
           {
             "date": "2026-06-30",
-            "count": 8,
+            "count": 5,
             "level": 1
           },
           {
@@ -4162,12 +4161,12 @@
           },
           {
             "date": "2026-07-02",
-            "count": 80,
+            "count": 75,
             "level": 1
           },
           {
             "date": "2026-07-03",
-            "count": 103,
+            "count": 91,
             "level": 1
           },
           {
@@ -4187,32 +4186,32 @@
           },
           {
             "date": "2026-07-06",
-            "count": 41,
+            "count": 39,
             "level": 1
           },
           {
             "date": "2026-07-07",
-            "count": 28,
+            "count": 27,
             "level": 1
           },
           {
             "date": "2026-07-08",
-            "count": 31,
+            "count": 28,
             "level": 1
           },
           {
             "date": "2026-07-09",
-            "count": 51,
+            "count": 48,
             "level": 1
           },
           {
             "date": "2026-07-10",
-            "count": 37,
+            "count": 31,
             "level": 1
           },
           {
             "date": "2026-07-11",
-            "count": 7,
+            "count": 5,
             "level": 1
           }
         ]
@@ -4222,32 +4221,32 @@
         "days": [
           {
             "date": "2026-07-12",
-            "count": 9,
+            "count": 7,
             "level": 1
           },
           {
             "date": "2026-07-13",
-            "count": 65,
+            "count": 59,
             "level": 1
           },
           {
             "date": "2026-07-14",
-            "count": 95,
+            "count": 84,
             "level": 1
           },
           {
             "date": "2026-07-15",
-            "count": 37,
+            "count": 31,
             "level": 1
           },
           {
             "date": "2026-07-16",
-            "count": 68,
+            "count": 63,
             "level": 1
           },
           {
             "date": "2026-07-17",
-            "count": 13,
+            "count": 12,
             "level": 1
           },
           {
@@ -4267,27 +4266,27 @@
           },
           {
             "date": "2026-07-20",
-            "count": 89,
+            "count": 81,
             "level": 1
           },
           {
             "date": "2026-07-21",
-            "count": 131,
+            "count": 122,
             "level": 1
           },
           {
             "date": "2026-07-22",
-            "count": 189,
+            "count": 182,
             "level": 1
           },
           {
             "date": "2026-07-23",
-            "count": 57,
+            "count": 52,
             "level": 1
           },
           {
             "date": "2026-07-24",
-            "count": 80,
+            "count": 75,
             "level": 1
           },
           {
@@ -4302,37 +4301,37 @@
         "days": [
           {
             "date": "2026-07-26",
-            "count": 3,
+            "count": 2,
             "level": 1
           },
           {
             "date": "2026-07-27",
-            "count": 201,
+            "count": 156,
             "level": 1
           },
           {
             "date": "2026-07-28",
-            "count": 69,
+            "count": 50,
             "level": 1
           },
           {
             "date": "2026-07-29",
-            "count": 36,
+            "count": 18,
             "level": 1
           },
           {
             "date": "2026-07-30",
-            "count": 64,
+            "count": 43,
             "level": 1
           },
           {
             "date": "2026-07-31",
-            "count": 103,
+            "count": 59,
             "level": 1
           },
           {
             "date": "2026-08-01",
-            "count": 31,
+            "count": 20,
             "level": 1
           }
         ]
@@ -4342,37 +4341,37 @@
         "days": [
           {
             "date": "2026-08-02",
-            "count": 39,
+            "count": 34,
             "level": 1
           },
           {
             "date": "2026-08-03",
-            "count": 147,
+            "count": 90,
             "level": 1
           },
           {
             "date": "2026-08-04",
-            "count": 102,
+            "count": 61,
             "level": 1
           },
           {
             "date": "2026-08-05",
-            "count": 69,
+            "count": 42,
             "level": 1
           },
           {
             "date": "2026-08-06",
-            "count": 49,
+            "count": 23,
             "level": 1
           },
           {
             "date": "2026-08-07",
-            "count": 62,
+            "count": 33,
             "level": 1
           },
           {
             "date": "2026-08-08",
-            "count": 3,
+            "count": 2,
             "level": 1
           }
         ]
@@ -4382,38 +4381,38 @@
         "days": [
           {
             "date": "2026-08-09",
-            "count": 52,
+            "count": 30,
             "level": 1
           },
           {
             "date": "2026-08-10",
-            "count": 98,
+            "count": 63,
             "level": 1
           },
           {
             "date": "2026-08-11",
-            "count": 169,
+            "count": 117,
             "level": 1
           },
           {
             "date": "2026-08-12",
-            "count": 88,
+            "count": 55,
             "level": 1
           },
           {
             "date": "2026-08-13",
-            "count": 100,
+            "count": 68,
             "level": 1
           },
           {
             "date": "2026-08-14",
-            "count": 26,
+            "count": 11,
             "level": 1
           },
           {
             "date": "2026-08-15",
-            "count": 1,
-            "level": 1
+            "count": 0,
+            "level": 0
           }
         ]
       },
@@ -4422,37 +4421,37 @@
         "days": [
           {
             "date": "2026-08-16",
-            "count": 2,
+            "count": 1,
             "level": 1
           },
           {
             "date": "2026-08-17",
-            "count": 122,
+            "count": 82,
             "level": 1
           },
           {
             "date": "2026-08-18",
-            "count": 64,
+            "count": 44,
             "level": 1
           },
           {
             "date": "2026-08-19",
-            "count": 87,
+            "count": 57,
             "level": 1
           },
           {
             "date": "2026-08-20",
-            "count": 150,
+            "count": 113,
             "level": 1
           },
           {
             "date": "2026-08-21",
-            "count": 114,
+            "count": 88,
             "level": 1
           },
           {
             "date": "2026-08-22",
-            "count": 29,
+            "count": 21,
             "level": 1
           }
         ]
@@ -4462,32 +4461,32 @@
         "days": [
           {
             "date": "2026-08-23",
-            "count": 28,
+            "count": 21,
             "level": 1
           },
           {
             "date": "2026-08-24",
-            "count": 110,
+            "count": 79,
             "level": 1
           },
           {
             "date": "2026-08-25",
-            "count": 39,
+            "count": 29,
             "level": 1
           },
           {
             "date": "2026-08-26",
-            "count": 63,
+            "count": 36,
             "level": 1
           },
           {
             "date": "2026-08-27",
-            "count": 49,
+            "count": 30,
             "level": 1
           },
           {
             "date": "2026-08-28",
-            "count": 27,
+            "count": 19,
             "level": 1
           },
           {
@@ -4507,32 +4506,32 @@
           },
           {
             "date": "2026-08-31",
-            "count": 1,
-            "level": 1
+            "count": 0,
+            "level": 0
           },
           {
             "date": "2026-09-01",
-            "count": 35,
+            "count": 26,
             "level": 1
           },
           {
             "date": "2026-09-02",
-            "count": 114,
+            "count": 87,
             "level": 1
           },
           {
             "date": "2026-09-03",
-            "count": 109,
+            "count": 85,
             "level": 1
           },
           {
             "date": "2026-09-04",
-            "count": 48,
+            "count": 40,
             "level": 1
           },
           {
             "date": "2026-09-05",
-            "count": 10,
+            "count": 8,
             "level": 1
           }
         ]
@@ -4542,38 +4541,38 @@
         "days": [
           {
             "date": "2026-09-06",
-            "count": 4,
+            "count": 3,
             "level": 1
           },
           {
             "date": "2026-09-07",
-            "count": 98,
+            "count": 81,
             "level": 1
           },
           {
             "date": "2026-09-08",
-            "count": 74,
+            "count": 52,
             "level": 1
           },
           {
             "date": "2026-09-09",
-            "count": 44,
+            "count": 30,
             "level": 1
           },
           {
             "date": "2026-09-10",
-            "count": 91,
+            "count": 66,
             "level": 1
           },
           {
             "date": "2026-09-11",
-            "count": 40,
+            "count": 25,
             "level": 1
           },
           {
             "date": "2026-09-12",
-            "count": 1,
-            "level": 1
+            "count": 0,
+            "level": 0
           }
         ]
       },
@@ -4582,37 +4581,37 @@
         "days": [
           {
             "date": "2026-09-13",
-            "count": 27,
+            "count": 20,
             "level": 1
           },
           {
             "date": "2026-09-14",
-            "count": 89,
+            "count": 64,
             "level": 1
           },
           {
             "date": "2026-09-15",
-            "count": 98,
+            "count": 73,
             "level": 1
           },
           {
             "date": "2026-09-16",
-            "count": 69,
+            "count": 43,
             "level": 1
           },
           {
             "date": "2026-09-17",
-            "count": 191,
+            "count": 163,
             "level": 1
           },
           {
             "date": "2026-09-18",
-            "count": 126,
+            "count": 151,
             "level": 1
           },
           {
             "date": "2026-09-19",
-            "count": 9,
+            "count": 11,
             "level": 1
           }
         ]
@@ -4622,37 +4621,37 @@
         "days": [
           {
             "date": "2026-09-20",
-            "count": 50,
+            "count": 75,
             "level": 1
           },
           {
             "date": "2026-09-21",
-            "count": 122,
+            "count": 120,
             "level": 1
           },
           {
             "date": "2026-09-22",
-            "count": 127,
+            "count": 133,
             "level": 1
           },
           {
             "date": "2026-09-23",
-            "count": 311,
-            "level": 2
+            "count": 321,
+            "level": 1
           },
           {
             "date": "2026-09-24",
-            "count": 214,
+            "count": 183,
             "level": 1
           },
           {
             "date": "2026-09-25",
-            "count": 270,
-            "level": 2
+            "count": 276,
+            "level": 1
           },
           {
             "date": "2026-09-26",
-            "count": 33,
+            "count": 37,
             "level": 1
           }
         ]
@@ -4662,37 +4661,37 @@
         "days": [
           {
             "date": "2026-09-27",
-            "count": 89,
+            "count": 95,
             "level": 1
           },
           {
             "date": "2026-09-28",
-            "count": 176,
+            "count": 165,
             "level": 1
           },
           {
             "date": "2026-09-29",
-            "count": 109,
+            "count": 96,
             "level": 1
           },
           {
             "date": "2026-09-30",
-            "count": 128,
+            "count": 125,
             "level": 1
           },
           {
             "date": "2026-10-01",
-            "count": 62,
+            "count": 64,
             "level": 1
           },
           {
             "date": "2026-10-02",
-            "count": 154,
+            "count": 145,
             "level": 1
           },
           {
             "date": "2026-10-03",
-            "count": 165,
+            "count": 151,
             "level": 1
           }
         ]
@@ -4702,37 +4701,37 @@
         "days": [
           {
             "date": "2026-10-04",
-            "count": 81,
+            "count": 86,
             "level": 1
           },
           {
             "date": "2026-10-05",
-            "count": 136,
+            "count": 130,
             "level": 1
           },
           {
             "date": "2026-10-06",
-            "count": 136,
+            "count": 125,
             "level": 1
           },
           {
             "date": "2026-10-07",
-            "count": 117,
+            "count": 123,
             "level": 1
           },
           {
             "date": "2026-10-08",
-            "count": 149,
+            "count": 128,
             "level": 1
           },
           {
             "date": "2026-10-09",
-            "count": 171,
+            "count": 165,
             "level": 1
           },
           {
             "date": "2026-10-10",
-            "count": 50,
+            "count": 39,
             "level": 1
           }
         ]
@@ -4742,37 +4741,37 @@
         "days": [
           {
             "date": "2026-10-11",
-            "count": 33,
+            "count": 15,
             "level": 1
           },
           {
             "date": "2026-10-12",
-            "count": 34,
+            "count": 17,
             "level": 1
           },
           {
             "date": "2026-10-13",
-            "count": 48,
+            "count": 61,
             "level": 1
           },
           {
             "date": "2026-10-14",
-            "count": 25,
+            "count": 31,
             "level": 1
           },
           {
             "date": "2026-10-15",
-            "count": 187,
+            "count": 201,
             "level": 1
           },
           {
             "date": "2026-10-16",
-            "count": 227,
+            "count": 264,
             "level": 1
           },
           {
             "date": "2026-10-17",
-            "count": 81,
+            "count": 88,
             "level": 1
           }
         ]
@@ -4782,37 +4781,37 @@
         "days": [
           {
             "date": "2026-10-18",
-            "count": 43,
+            "count": 46,
             "level": 1
           },
           {
             "date": "2026-10-19",
-            "count": 47,
+            "count": 62,
             "level": 1
           },
           {
             "date": "2026-10-20",
-            "count": 66,
+            "count": 81,
             "level": 1
           },
           {
             "date": "2026-10-21",
-            "count": 76,
+            "count": 98,
             "level": 1
           },
           {
             "date": "2026-10-22",
-            "count": 47,
+            "count": 61,
             "level": 1
           },
           {
             "date": "2026-10-23",
-            "count": 54,
+            "count": 63,
             "level": 1
           },
           {
             "date": "2026-10-24",
-            "count": 87,
+            "count": 97,
             "level": 1
           }
         ]
@@ -4822,37 +4821,37 @@
         "days": [
           {
             "date": "2026-10-25",
-            "count": 52,
+            "count": 40,
             "level": 1
           },
           {
             "date": "2026-10-26",
-            "count": 240,
+            "count": 254,
             "level": 1
           },
           {
             "date": "2026-10-27",
-            "count": 314,
-            "level": 2
+            "count": 272,
+            "level": 1
           },
           {
             "date": "2026-10-28",
-            "count": 151,
+            "count": 153,
             "level": 1
           },
           {
             "date": "2026-10-29",
-            "count": 110,
+            "count": 127,
             "level": 1
           },
           {
             "date": "2026-10-30",
-            "count": 280,
-            "level": 2
+            "count": 278,
+            "level": 1
           },
           {
             "date": "2026-10-31",
-            "count": 16,
+            "count": 11,
             "level": 1
           }
         ]
@@ -4862,38 +4861,38 @@
         "days": [
           {
             "date": "2026-11-01",
-            "count": 103,
+            "count": 111,
             "level": 1
           },
           {
             "date": "2026-11-02",
-            "count": 589,
-            "level": 3
+            "count": 575,
+            "level": 1
           },
           {
             "date": "2026-11-03",
-            "count": 719,
-            "level": 3
+            "count": 748,
+            "level": 1
           },
           {
             "date": "2026-11-04",
-            "count": 834,
-            "level": 4
+            "count": 845,
+            "level": 1
           },
           {
             "date": "2026-11-05",
-            "count": 673,
-            "level": 3
+            "count": 698,
+            "level": 1
           },
           {
             "date": "2026-11-06",
-            "count": 465,
-            "level": 2
+            "count": 525,
+            "level": 1
           },
           {
             "date": "2026-11-07",
-            "count": 305,
-            "level": 2
+            "count": 381,
+            "level": 1
           }
         ]
       },
@@ -4902,37 +4901,37 @@
         "days": [
           {
             "date": "2026-11-08",
-            "count": 539,
-            "level": 3
+            "count": 648,
+            "level": 1
           },
           {
             "date": "2026-11-09",
-            "count": 670,
-            "level": 3
+            "count": 778,
+            "level": 1
           },
           {
             "date": "2026-11-10",
-            "count": 1031,
-            "level": 4
+            "count": 1141,
+            "level": 2
           },
           {
             "date": "2026-11-11",
-            "count": 849,
-            "level": 4
+            "count": 1006,
+            "level": 1
           },
           {
             "date": "2026-11-12",
-            "count": 536,
-            "level": 3
+            "count": 600,
+            "level": 1
           },
           {
             "date": "2026-11-13",
-            "count": 771,
-            "level": 3
+            "count": 855,
+            "level": 1
           },
           {
             "date": "2026-11-14",
-            "count": 227,
+            "count": 273,
             "level": 1
           }
         ]
@@ -4942,38 +4941,38 @@
         "days": [
           {
             "date": "2026-11-15",
-            "count": 304,
-            "level": 2
+            "count": 283,
+            "level": 1
           },
           {
             "date": "2026-11-16",
-            "count": 1028,
-            "level": 4
+            "count": 971,
+            "level": 1
           },
           {
             "date": "2026-11-17",
-            "count": 983,
-            "level": 4
+            "count": 1080,
+            "level": 2
           },
           {
             "date": "2026-11-18",
-            "count": 799,
-            "level": 4
+            "count": 782,
+            "level": 1
           },
           {
             "date": "2026-11-19",
-            "count": 413,
-            "level": 2
+            "count": 490,
+            "level": 1
           },
           {
             "date": "2026-11-20",
-            "count": 862,
-            "level": 4
+            "count": 961,
+            "level": 1
           },
           {
             "date": "2026-11-21",
-            "count": 484,
-            "level": 2
+            "count": 631,
+            "level": 1
           }
         ]
       },
@@ -4982,37 +4981,37 @@
         "days": [
           {
             "date": "2026-11-22",
-            "count": 453,
-            "level": 2
+            "count": 511,
+            "level": 1
           },
           {
             "date": "2026-11-23",
-            "count": 404,
-            "level": 2
+            "count": 466,
+            "level": 1
           },
           {
             "date": "2026-11-24",
-            "count": 234,
+            "count": 239,
             "level": 1
           },
           {
             "date": "2026-11-25",
-            "count": 303,
-            "level": 2
+            "count": 314,
+            "level": 1
           },
           {
             "date": "2026-11-26",
-            "count": 571,
-            "level": 3
+            "count": 573,
+            "level": 1
           },
           {
             "date": "2026-11-27",
-            "count": 410,
-            "level": 2
+            "count": 394,
+            "level": 1
           },
           {
             "date": "2026-11-28",
-            "count": 130,
+            "count": 144,
             "level": 1
           }
         ]
@@ -5022,37 +5021,37 @@
         "days": [
           {
             "date": "2026-11-29",
-            "count": 130,
+            "count": 137,
             "level": 1
           },
           {
             "date": "2026-11-30",
-            "count": 369,
-            "level": 2
+            "count": 354,
+            "level": 1
           },
           {
             "date": "2026-12-01",
-            "count": 339,
-            "level": 2
+            "count": 278,
+            "level": 1
           },
           {
             "date": "2026-12-02",
-            "count": 435,
-            "level": 2
+            "count": 468,
+            "level": 1
           },
           {
             "date": "2026-12-03",
-            "count": 319,
-            "level": 2
+            "count": 341,
+            "level": 1
           },
           {
             "date": "2026-12-04",
-            "count": 632,
-            "level": 3
+            "count": 676,
+            "level": 1
           },
           {
             "date": "2026-12-05",
-            "count": 4793,
+            "count": 4830,
             "level": 4
           }
         ]
@@ -5062,12 +5061,17 @@
         "days": [
           {
             "date": "2026-12-06",
-            "count": 4945,
+            "count": 4993,
             "level": 4
           },
           {
             "date": "2026-12-07",
-            "count": 3007,
+            "count": 4121,
+            "level": 4
+          },
+          {
+            "date": "2026-12-08",
+            "count": 4030,
             "level": 4
           }
         ]
