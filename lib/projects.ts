@@ -16,7 +16,9 @@ export const EXCLUDED = [
 // Product names for repositories whose slug is not the name to show.
 export const PROJECT_NAMES: Record<string, string> = {
   'adventure-guide-forever': 'Adventure Guide Forever',
+  'chat-forever': 'Chat Forever',
   'gathering-guide-forever': 'Gathering Guide Forever',
+  'hud-forever': 'HUD Forever',
   'ledger-forever': 'Ledger Forever',
   'tradewind-forever': 'Tradewind Forever',
   'legacy-forever': 'Legacy Forever',
@@ -38,7 +40,9 @@ export const GROUPS = [
     name: 'WoW addons',
     projects: [
       'adventure-guide-forever',
+      'chat-forever',
       'gathering-guide-forever',
+      'hud-forever',
       'kiln-forever',
       'ledger-forever',
       'legacy-forever',

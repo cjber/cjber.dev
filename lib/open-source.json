@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:39:25.379Z",
+  "generatedAt": "2026-12-14T04:33:04.759Z",
   "username": "cjber",
   "repositories": [
     {
@@ -43,6 +43,12 @@
       "url": "https://github.com/cjber/cdrc-semantic-search",
       "description": "The CDRC Semantic Search System is a project designed to enhance the search capabilities of the Centre for Consumer Data Research (CDRC) data catalogue.",
       "archived": true
+    },
+    {
+      "name": "cjber/chat-forever",
+      "url": "https://github.com/cjber/chat-forever",
+      "description": "Chat options for WoW: Forever: short channel names, class colours, item icons, whisper tabs and chat history",
+      "archived": false
     },
     {
       "name": "cjber/cjber",
@@ -127,6 +133,12 @@
       "url": "https://github.com/cjber/hoard-forever",
       "description": "Retired, no longer maintained: use Baganator instead. Was an inventory search addon for WoW: Forever.",
       "archived": true
+    },
+    {
+      "name": "cjber/hud-forever",
+      "url": "https://github.com/cjber/hud-forever",
+      "description": "A combat HUD for WoW: Forever: a range strip for your attacks and a warning before you pull threat off the tank.",
+      "archived": false
     },
     {
       "name": "cjber/hyprview",
