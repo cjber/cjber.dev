@@ -1,11 +1,15 @@
 import snapshot from '@/lib/open-source.json'
 import icons from '@/lib/project-icons.json'
-import { EXCLUDED, GROUPS, PROJECT_NAMES, RESEARCH_GROUP } from '@/lib/projects'
+import { EXCLUDED, GROUPS, OTHER_GROUP, PROJECT_NAMES, RESEARCH_GROUP } from '@/lib/projects'
 
 type Repository = (typeof snapshot.repositories)[number]
 
 const excluded = new Set(EXCLUDED)
-const groups = [...GROUPS, { name: RESEARCH_GROUP, projects: [] as string[] }]
+const groups = [
+  ...GROUPS,
+  { name: OTHER_GROUP, projects: [] as string[] },
+  { name: RESEARCH_GROUP, projects: [] as string[] },
+]
 
 function RepositoryRow({ repository }: { repository: Repository }) {
   const name = repository.name.split('/')[1]
@@ -45,8 +49,11 @@ export function OpenSourceProjects() {
       {groups.map(group => {
         const members = repositories.filter(repository => {
           const name = repository.name.split('/')[1]
-          return group.projects.length ? group.projects.includes(name) : !categorized.has(name)
+          if (group.projects.length) return group.projects.includes(name)
+          if (categorized.has(name)) return false
+          return group.name === RESEARCH_GROUP ? repository.archived : !repository.archived
         }).sort((a, b) => a.name.localeCompare(b.name))
+        if (members.length === 0) return null
         const active = members.filter(repository => !repository.archived)
         const archived = members.filter(repository => repository.archived)
         return (
