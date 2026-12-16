@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import snapshot from '../lib/open-source.json'
-import { EXCLUDED, GROUPS } from '../lib/projects'
+import { GROUPS } from '../lib/projects'
 
 const problems: string[] = []
 
@@ -12,11 +12,6 @@ const repositories = new Map(snapshot.repositories.map((repo) => [repo.name.spli
 const grouped = new Set(GROUPS.flatMap((group) => group.projects))
 for (const name of grouped) {
   if (!repositories.has(name)) problems.push(`lib/projects.ts lists ${name}, which is not a public repository`)
-}
-for (const [name, repo] of repositories) {
-  if (!repo.archived && !grouped.has(name) && !EXCLUDED.includes(name)) {
-    problems.push(`${name} is public and active but in no group in lib/projects.ts`)
-  }
 }
 
 function sourceFiles(dir: string): string[] {

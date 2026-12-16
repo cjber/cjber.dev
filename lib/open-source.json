@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:39:25.379Z",
+  "generatedAt": "2026-12-16T20:13:28.907Z",
   "username": "cjber",
   "repositories": [
     {
@@ -27,9 +27,21 @@
       "archived": true
     },
     {
+      "name": "cjber/activation-paint",
+      "url": "https://github.com/cjber/activation-paint",
+      "description": "tModLoader mod for Terraria: Activation Paint flips how blocks look active or inactive without changing their real state",
+      "archived": false
+    },
+    {
       "name": "cjber/adventure-guide-forever",
       "url": "https://github.com/cjber/adventure-guide-forever",
       "description": "WoW: Forever addon: where to go next, for your level, on the world map.",
+      "archived": false
+    },
+    {
+      "name": "cjber/at-the-dungeon-forever",
+      "url": "https://github.com/cjber/at-the-dungeon-forever",
+      "description": "Shows only Group Finder listings whose players are at the dungeon or in its zone.",
       "archived": false
     },
     {
@@ -39,10 +51,52 @@
       "archived": true
     },
     {
+      "name": "cjber/bagquestsweep",
+      "url": "https://github.com/cjber/bagquestsweep",
+      "description": "Finds quest items in your bags that are left over from quests you are no longer on",
+      "archived": false
+    },
+    {
+      "name": "cjber/before-day-one",
+      "url": "https://github.com/cjber/before-day-one",
+      "description": "Prepare a frozen Minecraft world before starting Survival with Fabric 1.20.1.",
+      "archived": false
+    },
+    {
+      "name": "cjber/boss-practice-modded",
+      "url": "https://github.com/cjber/boss-practice-modded",
+      "description": "tModLoader mod: spawn and phase-jump any boss, vanilla or modded, from a searchable in-game menu",
+      "archived": false
+    },
+    {
+      "name": "cjber/buff-gratuity",
+      "url": "https://github.com/cjber/buff-gratuity",
+      "description": "Offer three configurable tips after a buff in World of Warcraft Retail.",
+      "archived": false
+    },
+    {
+      "name": "cjber/carrionwake",
+      "url": "https://github.com/cjber/carrionwake",
+      "description": "Harvest fallen Minecraft animals before their corpses rise as feral zombies.",
+      "archived": false
+    },
+    {
+      "name": "cjber/cave-curtain",
+      "url": "https://github.com/cjber/cave-curtain",
+      "description": "Hide the sky behind missing chunks in Minecraft caves.",
+      "archived": false
+    },
+    {
       "name": "cjber/cdrc-semantic-search",
       "url": "https://github.com/cjber/cdrc-semantic-search",
       "description": "The CDRC Semantic Search System is a project designed to enhance the search capabilities of the Centre for Consumer Data Research (CDRC) data catalogue.",
       "archived": true
+    },
+    {
+      "name": "cjber/chest-name-on-open",
+      "url": "https://github.com/cjber/chest-name-on-open",
+      "description": "Stardew Valley SMAPI mod: name your chests and see the name every time you open one",
+      "archived": false
     },
     {
       "name": "cjber/cjber",
@@ -63,9 +117,51 @@
       "archived": true
     },
     {
+      "name": "cjber/class-zenith-weapons",
+      "url": "https://github.com/cjber/class-zenith-weapons",
+      "description": "tModLoader mod adding a Zenith-style endgame weapon for each damage class: melee, ranged, magic and summon.",
+      "archived": false
+    },
+    {
+      "name": "cjber/classic-structure-swap",
+      "url": "https://github.com/cjber/classic-structure-swap",
+      "description": "Replace modern Minecraft structures with classic layout equivalents.",
+      "archived": false
+    },
+    {
+      "name": "cjber/clearsight-glasses",
+      "url": "https://github.com/cjber/clearsight-glasses",
+      "description": "Minecraft glasses that clear blindness in a Trinkets slot and let operators set sight distance per player.",
+      "archived": false
+    },
+    {
+      "name": "cjber/co-op-wedding-guests",
+      "url": "https://github.com/cjber/co-op-wedding-guests",
+      "description": "Stardew Valley SMAPI mod: co-op friends attend your wedding as guests",
+      "archived": false
+    },
+    {
       "name": "cjber/commissions-forever",
       "url": "https://github.com/cjber/commissions-forever",
       "description": "Tracks repeatable Classic turn-ins and the materials in your bags, for WoW: Forever",
+      "archived": false
+    },
+    {
+      "name": "cjber/community-center-autopetter",
+      "url": "https://github.com/cjber/community-center-autopetter",
+      "description": "Stardew Valley SMAPI mod: buy the Auto-Petter from Marnie after completing the Community Center, no Joja membership needed.",
+      "archived": false
+    },
+    {
+      "name": "cjber/craftclipboard",
+      "url": "https://github.com/cjber/craftclipboard",
+      "description": "Share crafting tasks, claims and a reagent shopping list across World of Warcraft Retail characters.",
+      "archived": false
+    },
+    {
+      "name": "cjber/cursor-opacity-toggle",
+      "url": "https://github.com/cjber/cursor-opacity-toggle",
+      "description": "Client-side tModLoader mod that fades the mouse cursor between opaque, translucent and near-transparent and toggles a held-item icon next to the cursor.",
       "archived": false
     },
     {
@@ -81,9 +177,57 @@
       "archived": true
     },
     {
+      "name": "cjber/duskward",
+      "url": "https://github.com/cjber/duskward",
+      "description": "Fabric mod for Minecraft 1.20.1: a dimension that is peaceful by day and grows more dangerous with every night you stay.",
+      "archived": false
+    },
+    {
+      "name": "cjber/dynamic-economy",
+      "url": "https://github.com/cjber/dynamic-economy",
+      "description": "Stardew Valley SMAPI mod: supply and demand pricing, seasonal prices, daily market trends and shortage-limited shop stock",
+      "archived": false
+    },
+    {
+      "name": "cjber/echo-weapons",
+      "url": "https://github.com/cjber/echo-weapons",
+      "description": "tModLoader mod: shimmer boss-drop weapons into cosmetic, functionally identical echo versions and back.",
+      "archived": false
+    },
+    {
+      "name": "cjber/enemy-minion-conversion",
+      "url": "https://github.com/cjber/enemy-minion-conversion",
+      "description": "Terraria tModLoader mod that lets ordinary enemies fight for you as minions",
+      "archived": false
+    },
+    {
+      "name": "cjber/enemy-pathfinding",
+      "url": "https://github.com/cjber/enemy-pathfinding",
+      "description": "tModLoader mod that gives hostile ground enemies stuck-detection and A* tile pathfinding so they route around obstacles to reach the player.",
+      "archived": false
+    },
+    {
+      "name": "cjber/eyeball-bosses",
+      "url": "https://github.com/cjber/eyeball-bosses",
+      "description": "tModLoader mod for Terraria adding new eyeball bosses and an eye pet from the Wall of Flesh",
+      "archived": false
+    },
+    {
+      "name": "cjber/faster-tea-bush-growth",
+      "url": "https://github.com/cjber/faster-tea-bush-growth",
+      "description": "SMAPI mod for Stardew Valley that speeds up tea sapling and bush growth.",
+      "archived": false
+    },
+    {
       "name": "cjber/field-guide-forever",
       "url": "https://github.com/cjber/field-guide-forever",
       "description": "A cosmetic creature catalogue for WoW: Forever: track kills and the bronze, silver, gold and shiny spawns you meet zone by zone",
+      "archived": false
+    },
+    {
+      "name": "cjber/flying-truffle-pigs",
+      "url": "https://github.com/cjber/flying-truffle-pigs",
+      "description": "Stardew Valley SMAPI mod: a cursed pig grows wings, flies away and returns each night with white truffles and fish",
       "archived": false
     },
     {
@@ -123,16 +267,76 @@
       "archived": true
     },
     {
+      "name": "cjber/ghost-block-wand",
+      "url": "https://github.com/cjber/ghost-block-wand",
+      "description": "tModLoader mod for Terraria: a wand that turns nearby blocks into temporary semi-transparent passable ghost blocks so the Clentaminator can purify them without leaving holes",
+      "archived": false
+    },
+    {
+      "name": "cjber/goblin-tinkerer-prefixes",
+      "url": "https://github.com/cjber/goblin-tinkerer-prefixes",
+      "description": "Client-side tModLoader mod that scales the prefixes the Goblin Tinkerer can roll with world and boss progression tiers.",
+      "archived": false
+    },
+    {
+      "name": "cjber/gravekeeper-npc",
+      "url": "https://github.com/cjber/gravekeeper-npc",
+      "description": "Terraria tModLoader mod: a Gravekeeper town NPC who sells the loot of enemies you have slain",
+      "archived": false
+    },
+    {
+      "name": "cjber/greater-stink-potion",
+      "url": "https://github.com/cjber/greater-stink-potion",
+      "description": "tModLoader mod for Terraria: a Greater Stink Potion and stackable Stinky buff duration",
+      "archived": false
+    },
+    {
+      "name": "cjber/ground-aoe-forever",
+      "url": "https://github.com/cjber/ground-aoe-forever",
+      "description": "Cast ground-targeted AoE spells from one key, aiming with the camera and restoring your view.",
+      "archived": false
+    },
+    {
+      "name": "cjber/harder-fishing",
+      "url": "https://github.com/cjber/harder-fishing",
+      "description": "Stardew Valley SMAPI mod: slower bites, higher fishing level requirements and tougher rare fish",
+      "archived": false
+    },
+    {
+      "name": "cjber/hearth-and-comfort",
+      "url": "https://github.com/cjber/hearth-and-comfort",
+      "description": "Fabric mod for Minecraft 26.4: Valheim-style comfort and the Rested buff",
+      "archived": false
+    },
+    {
       "name": "cjber/hoard-forever",
       "url": "https://github.com/cjber/hoard-forever",
       "description": "Retired, no longer maintained: use Baganator instead. Was an inventory search addon for WoW: Forever.",
       "archived": true
     },
     {
+      "name": "cjber/hud-forever",
+      "url": "https://github.com/cjber/hud-forever",
+      "description": "A combat HUD for WoW: Forever: a range strip for your attacks and a warning before you pull threat off the tank.",
+      "archived": false
+    },
+    {
       "name": "cjber/hyprview",
       "url": "https://github.com/cjber/hyprview",
       "description": "Float-grid workspace overview for Hyprland 0.55+",
       "archived": true
+    },
+    {
+      "name": "cjber/industrial-farm-buildings",
+      "url": "https://github.com/cjber/industrial-farm-buildings",
+      "description": "Stardew Valley mod adding industrial-style farm buildings: a warehouse, a factory, a storage tank and a smokestack",
+      "archived": false
+    },
+    {
+      "name": "cjber/journal-retirees",
+      "url": "https://github.com/cjber/journal-retirees",
+      "description": "See which mounts and pets are retired in the World of Warcraft Retail collection journals.",
+      "archived": false
     },
     {
       "name": "cjber/keeper",
@@ -159,9 +363,39 @@
       "archived": false
     },
     {
+      "name": "cjber/legacy-console-interface",
+      "url": "https://github.com/cjber/legacy-console-interface",
+      "description": "tModLoader mod for Terraria: recreates the Xbox 360 legacy console interface",
+      "archived": false
+    },
+    {
       "name": "cjber/legacy-forever",
       "url": "https://github.com/cjber/legacy-forever",
       "description": "WoW: Forever addon: your unfinished Legacy challenges on the world map, with live progress in the objective tracker.",
+      "archived": false
+    },
+    {
+      "name": "cjber/lightning-rod-block",
+      "url": "https://github.com/cjber/lightning-rod-block",
+      "description": "tModLoader mod for Terraria: a placeable Lightning Rod furniture piece that attracts lightning strikes and can be wire-triggered",
+      "archived": false
+    },
+    {
+      "name": "cjber/lock-facing-direction",
+      "url": "https://github.com/cjber/lock-facing-direction",
+      "description": "Lock the farmer's facing direction while walking in Stardew Valley, so you can place machines and tend trellis crops without turning.",
+      "archived": false
+    },
+    {
+      "name": "cjber/lock-pvp-server",
+      "url": "https://github.com/cjber/lock-pvp-server",
+      "description": "tModLoader mod: a server option that locks PvP on or off for every player",
+      "archived": false
+    },
+    {
+      "name": "cjber/lucky-horseshoe-accessories",
+      "url": "https://github.com/cjber/lucky-horseshoe-accessories",
+      "description": "tModLoader mod: let any accessory grant the Lucky Horseshoe's luck and fall immunity, by config or Mod.Call",
       "archived": false
     },
     {
@@ -171,10 +405,52 @@
       "archived": false
     },
     {
+      "name": "cjber/macro-shelf",
+      "url": "https://github.com/cjber/macro-shelf",
+      "description": "Search player-submitted World of Warcraft macros and put them on your action bars.",
+      "archived": false
+    },
+    {
+      "name": "cjber/master-ninja-gear-iframe",
+      "url": "https://github.com/cjber/master-ninja-gear-iframe",
+      "description": "Terraria tModLoader mod that gives the Master Ninja Gear dash brief invincibility frames.",
+      "archived": false
+    },
+    {
+      "name": "cjber/mythic-villages",
+      "url": "https://github.com/cjber/mythic-villages",
+      "description": "Cultural villages with mythic creatures, trades and items for Minecraft on Fabric",
+      "archived": false
+    },
+    {
+      "name": "cjber/natter-forever",
+      "url": "https://github.com/cjber/natter-forever",
+      "description": "Chat options for WoW: Forever: short channel names, class colours, item icons, whisper tabs and chat history",
+      "archived": false
+    },
+    {
       "name": "cjber/ndvi",
       "url": "https://github.com/cjber/ndvi",
       "description": "This project processes Sentinel data to calculate vegetation indices and compile statistics for Local Super Output Areas (LSOAs). ",
       "archived": true
+    },
+    {
+      "name": "cjber/non-stealth-ranger-armor",
+      "url": "https://github.com/cjber/non-stealth-ranger-armor",
+      "description": "tModLoader mod adding an end-game ranger armor set with ranged damage bonuses and no stealth effects",
+      "archived": false
+    },
+    {
+      "name": "cjber/npc-meetup",
+      "url": "https://github.com/cjber/npc-meetup",
+      "description": "Stardew Valley SMAPI mod: ask a villager to meet you at a chosen place, day and time",
+      "archived": false
+    },
+    {
+      "name": "cjber/obsolete-mod-scanner",
+      "url": "https://github.com/cjber/obsolete-mod-scanner",
+      "description": "Stardew Valley SMAPI mod that finds obsolete, replaced, duplicate, broken and unused mods and moves them out of your Mods folder",
+      "archived": false
     },
     {
       "name": "cjber/overture-uk",
@@ -186,6 +462,48 @@
       "name": "cjber/oxide",
       "url": "https://github.com/cjber/oxide",
       "description": "Dark colour scheme with rust-orange, teal, and peach accents",
+      "archived": false
+    },
+    {
+      "name": "cjber/particle-effects-toggle",
+      "url": "https://github.com/cjber/particle-effects-toggle",
+      "description": "Client-side tModLoader mod that toggles Terraria dust, gore and particle effects to cut lag during boss fights.",
+      "archived": false
+    },
+    {
+      "name": "cjber/peon.gg",
+      "url": "https://github.com/cjber/peon.gg",
+      "description": "peon.gg: players request World of Warcraft addons and vote, and AI agents build them",
+      "archived": false
+    },
+    {
+      "name": "cjber/phaseghost",
+      "url": "https://github.com/cjber/phaseghost",
+      "description": "A Fabric ghost mob for Minecraft 1.21.1 that phases through blocks and plays harmless pranks based on its mood.",
+      "archived": false
+    },
+    {
+      "name": "cjber/player-above-sensor-resize",
+      "url": "https://github.com/cjber/player-above-sensor-resize",
+      "description": "Hammer the Terraria Player Above Logic Sensor to resize its detection area, and add a Player Near Logic Sensor with square 1x1 to 9x9 areas.",
+      "archived": false
+    },
+    {
+      "name": "cjber/portrait-only",
+      "url": "https://github.com/cjber/portrait-only",
+      "description": "Hide the health and power bars on your World of Warcraft Retail player frame.",
+      "archived": false
+    },
+    {
+      "name": "cjber/preserve-ammo-effects",
+      "url": "https://github.com/cjber/preserve-ammo-effects",
+      "description": "tModLoader mod for Terraria that preserves arrow and bullet effects when converting bows and guns fire them.",
+      "archived": false
+    },
+    {
+      "name": "cjber/recipe-scout-forever",
+      "url": "https://github.com/cjber/recipe-scout-forever",
+      "description": "Nearby profession recipe sources and waypoints for World of Warcraft: Forever.",
       "archived": false
     },
     {
@@ -205,6 +523,54 @@
       "url": "https://github.com/cjber/reddit-model",
       "description": null,
       "archived": true
+    },
+    {
+      "name": "cjber/regional-resources",
+      "url": "https://github.com/cjber/regional-resources",
+      "description": "Fabric mod for Minecraft 1.21.1 that locks ores and wild crops to seeded chunk regions.",
+      "archived": false
+    },
+    {
+      "name": "cjber/remove-fog",
+      "url": "https://github.com/cjber/remove-fog",
+      "description": "Client-side tModLoader mod that disables Terraria's surface fog overlay (rain mist and graveyard fog) with a config toggle.",
+      "archived": false
+    },
+    {
+      "name": "cjber/remove-puppyfish-kittyfish",
+      "url": "https://github.com/cjber/remove-puppyfish-kittyfish",
+      "description": "Stardew Valley SMAPI mod that removes Stardew Valley Expanded's Puppyfish and Kittyfish from fishing, ponds, shops and recipes",
+      "archived": false
+    },
+    {
+      "name": "cjber/restaurant-orders",
+      "url": "https://github.com/cjber/restaurant-orders",
+      "description": "Stardew Valley mod: Rosa the restaurant chef gives daily dish orders to cook and deliver for gold and friendship.",
+      "archived": false
+    },
+    {
+      "name": "cjber/retrostructures",
+      "url": "https://github.com/cjber/retrostructures",
+      "description": "Retroactively place newly installed mod structures into already generated Minecraft chunks",
+      "archived": false
+    },
+    {
+      "name": "cjber/rude-dialogue-choices",
+      "url": "https://github.com/cjber/rude-dialogue-choices",
+      "description": "Stardew Valley SMAPI mod: answer villagers politely, dismissively or rudely, with friendship effects.",
+      "archived": false
+    },
+    {
+      "name": "cjber/scheduled-reminders",
+      "url": "https://github.com/cjber/scheduled-reminders",
+      "description": "Stardew Valley SMAPI mod: custom text reminders that pop up on a chosen in-game date and can repeat every few days.",
+      "archived": false
+    },
+    {
+      "name": "cjber/seasonal-silo-textures",
+      "url": "https://github.com/cjber/seasonal-silo-textures",
+      "description": "Stardew Valley SMAPI mod that recolours silos, stone walkways, mushroom logs and the Mystic Tree to match each season",
+      "archived": false
     },
     {
       "name": "cjber/semantic-catalogue",
@@ -231,15 +597,63 @@
       "archived": false
     },
     {
+      "name": "cjber/soapy-boots",
+      "url": "https://github.com/cjber/soapy-boots",
+      "description": "tModLoader mod for Terraria: Soapy Boots accessories that accelerate gradually to a high top speed and slide when stopping",
+      "archived": false
+    },
+    {
+      "name": "cjber/spec-renamer",
+      "url": "https://github.com/cjber/spec-renamer",
+      "description": "WoW addon: give your character's specializations your own names in the game's UI",
+      "archived": false
+    },
+    {
+      "name": "cjber/stillborough",
+      "url": "https://github.com/cjber/stillborough",
+      "description": "Empty cities, abandoned farms, machetes and hatchets for Minecraft on Fabric.",
+      "archived": false
+    },
+    {
       "name": "cjber/thesis",
       "url": "https://github.com/cjber/thesis",
       "description": "PhD Thesis at the University of Liverpool. Built using Quarto Thesis template: nmfs-opensci/quarto-thesis",
       "archived": true
     },
     {
+      "name": "cjber/tile-grid-opacity",
+      "url": "https://github.com/cjber/tile-grid-opacity",
+      "description": "tModLoader mod for Terraria: a slider to adjust the tile grid opacity so it is less intrusive",
+      "archived": false
+    },
+    {
+      "name": "cjber/tilt-shift-god-rays",
+      "url": "https://github.com/cjber/tilt-shift-god-rays",
+      "description": "Stardew Valley SMAPI mod: procedural tilt-shift, god rays, water shimmer and 3-D perspective screen effects",
+      "archived": false
+    },
+    {
+      "name": "cjber/tnt-witness",
+      "url": "https://github.com/cjber/tnt-witness",
+      "description": "Names the player behind TNT and TNT minecart deaths in Minecraft.",
+      "archived": false
+    },
+    {
       "name": "cjber/tradewind-forever",
       "url": "https://github.com/cjber/tradewind-forever",
       "description": "Crafting profit list across all your WoW: Forever characters",
+      "archived": false
+    },
+    {
+      "name": "cjber/trail-bearing",
+      "url": "https://github.com/cjber/trail-bearing",
+      "description": "A Fabric compass for Minecraft that gives rough directions to structures and biomes.",
+      "archived": false
+    },
+    {
+      "name": "cjber/trick-or-treat-candy-hunt",
+      "url": "https://github.com/cjber/trick-or-treat-candy-hunt",
+      "description": "A Stardew Valley mod that adds a Spirit's Eve trick-or-treat candy hunt event in Pelican Town.",
       "archived": false
     },
     {
@@ -253,6 +667,12 @@
       "url": "https://github.com/cjber/tweet-classification",
       "description": "Classification of Tweets relating to flooding events.",
       "archived": true
+    },
+    {
+      "name": "cjber/ui-search-bar",
+      "url": "https://github.com/cjber/ui-search-bar",
+      "description": "Client-side tModLoader mod that adds a search bar to Terraria's Resource Packs screen",
+      "archived": false
     },
     {
       "name": "cjber/ukcrawl",
@@ -273,10 +693,28 @@
       "archived": true
     },
     {
+      "name": "cjber/unit-layout-forever",
+      "url": "https://github.com/cjber/unit-layout-forever",
+      "description": "Keeps the game's unit frames in a compact, non-overlapping layout for WoW: Forever.",
+      "archived": false
+    },
+    {
       "name": "cjber/uolrmarkdown",
       "url": "https://github.com/cjber/uolrmarkdown",
       "description": null,
       "archived": true
+    },
+    {
+      "name": "cjber/walnut-room-missions",
+      "url": "https://github.com/cjber/walnut-room-missions",
+      "description": "Stardew Valley SMAPI mod: new Mr. Qi missions and stronger rewards in the Walnut Room",
+      "archived": false
+    },
+    {
+      "name": "cjber/world-seed-display",
+      "url": "https://github.com/cjber/world-seed-display",
+      "description": "Stardew Valley SMAPI mod that shows your world seed and advanced game options in game",
+      "archived": false
     },
     {
       "name": "cjber/wow.cjber.dev",
@@ -294,6 +732,12 @@
       "name": "cjber/zerosprey42-binds",
       "url": "https://github.com/cjber/zerosprey42-binds",
       "description": "Plan WoW: Forever keybinds, levels and macros for the Zerosprey42",
+      "archived": false
+    },
+    {
+      "name": "cjber/zombie-golems",
+      "url": "https://github.com/cjber/zombie-golems",
+      "description": "Fabric mod for Minecraft 1.21.1: zombie villagers spawn zombie golems, plus an Infected Core that cuts hostile spawns",
       "archived": false
     }
   ]
