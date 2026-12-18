@@ -1,7 +1,5 @@
-import type { Claim, ClaimStatus } from '../../lib/ev/types'
+import { CLAIM_STATUSES, type Claim, type ClaimStatus } from '../../lib/ev/types'
 import type { ClaimInput } from './api'
-
-export const CLAIM_STATUSES: readonly ClaimStatus[] = ['planned', 'playing', 'withdrawn', 'busted', 'voided']
 
 const MAX_MONEY = 1_000_000
 const FIELDS = new Set(['offerId', 'operator', 'claimedAt', 'deposit', 'bonus', 'cashout', 'status', 'notes'])
@@ -65,7 +63,7 @@ export function parseClaim(body: unknown, base?: Claim): Parsed {
     }
   }
   if (input.status !== undefined) {
-    if (!CLAIM_STATUSES.includes(input.status as ClaimStatus)) {
+    if (!(CLAIM_STATUSES as readonly unknown[]).includes(input.status)) {
       return { ok: false, error: `status must be one of ${CLAIM_STATUSES.join(', ')}` }
     }
     value.status = input.status as ClaimStatus

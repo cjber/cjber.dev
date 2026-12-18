@@ -1,3 +1,4 @@
+import type { ScanError } from '../../../functions/_lib/api'
 import type { EvResult, Offer } from '../../../lib/ev/types'
 
 // D1 caps bound parameters per statement and statements per batch; offers per source are few.
@@ -8,7 +9,6 @@ export interface ScoredOffer {
   ev: EvResult | null
 }
 
-/** Content hashes per source, so an unchanged page skips the AI call. Not in the shared migrations: only the scanner reads it. */
 export async function startScan(db: D1Database, startedAt: string): Promise<number> {
   const row = await db.prepare('INSERT INTO scans (started_at) VALUES (?) RETURNING id').bind(startedAt).first<{ id: number }>()
   if (!row) throw new Error('could not record scan start')
@@ -18,7 +18,7 @@ export async function startScan(db: D1Database, startedAt: string): Promise<numb
 export async function finishScan(
   db: D1Database,
   id: number,
-  summary: { finishedAt: string; sources: number; offers: number; errors: { source: string; error: string }[] },
+  summary: { finishedAt: string; sources: number; offers: number; errors: ScanError[] },
 ): Promise<void> {
   await db
     .prepare('UPDATE scans SET finished_at = ?, sources = ?, offers = ?, errors = ? WHERE id = ?')
@@ -26,6 +26,7 @@ export async function finishScan(
     .run()
 }
 
+/** Content hashes per source, so an unchanged page skips the AI call. */
 export async function storedHash(db: D1Database, source: string): Promise<string | null> {
   const row = await db.prepare('SELECT content_hash FROM scan_sources WHERE name = ?').bind(source).first<{ content_hash: string }>()
   return row?.content_hash ?? null

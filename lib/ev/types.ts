@@ -103,7 +103,8 @@ export interface EvResult {
   notes: string[]
 }
 
-export type ClaimStatus = 'planned' | 'playing' | 'withdrawn' | 'busted' | 'voided'
+export const CLAIM_STATUSES = ['planned', 'playing', 'withdrawn', 'busted', 'voided'] as const
+export type ClaimStatus = (typeof CLAIM_STATUSES)[number]
 
 export interface Claim {
   id: string

@@ -50,26 +50,25 @@ async function scanSource(env: Env, source: Source): Promise<SourceResult> {
   const now = new Date().toISOString()
   const hash = await sha256(`${EXTRACTOR_VERSION}\n${promo.text}\n${terms?.text ?? ''}`)
 
-  if ((await storedHash(env.EV_DB, source.name)) === hash) {
-    const scored = (await activeOffers(env.EV_DB, source.name)).map(score)
-    await replaceOperatorOffers(env.EV_DB, source.name, scored, now)
-    await saveHash(env.EV_DB, source.name, hash, now)
-    return { source: source.name, via: promo.via, unchanged: true, offers: scored.length, dropped: [] }
-  }
-
-  const raw = await extractRaw(env.AI, source, promo.text, terms?.text)
-  const sourceText = `${promo.text}\n${terms?.text ?? ''}`
-  const byId = new Map<string, Offer>()
+  const unchanged = (await storedHash(env.EV_DB, source.name)) === hash
   const dropped: string[] = []
-  for (const r of raw) {
-    const v = toOffer(r, source, sourceText, now)
-    if ('dropped' in v) dropped.push(v.dropped)
-    else if ((byId.get(v.offer.id)?.confidence ?? -1) < v.offer.confidence) byId.set(v.offer.id, v.offer)
+  let scored: ScoredOffer[]
+  if (unchanged) {
+    scored = (await activeOffers(env.EV_DB, source.name)).map(score)
+  } else {
+    const raw = await extractRaw(env.AI, source, promo.text, terms?.text)
+    const sourceText = `${promo.text}\n${terms?.text ?? ''}`
+    const byId = new Map<string, Offer>()
+    for (const r of raw) {
+      const v = toOffer(r, source, sourceText, now)
+      if ('dropped' in v) dropped.push(v.dropped)
+      else if ((byId.get(v.offer.id)?.confidence ?? -1) < v.offer.confidence) byId.set(v.offer.id, v.offer)
+    }
+    scored = [...byId.values()].map(score)
   }
-  const scored = [...byId.values()].map(score)
   await replaceOperatorOffers(env.EV_DB, source.name, scored, now)
   await saveHash(env.EV_DB, source.name, hash, now)
-  return { source: source.name, via: promo.via, offers: scored.length, dropped }
+  return { source: source.name, via: promo.via, ...(unchanged && { unchanged }), offers: scored.length, dropped }
 }
 
 async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {

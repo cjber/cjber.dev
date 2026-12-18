@@ -2,12 +2,11 @@
 
 import { useState, type FormEvent } from 'react'
 import type { ClaimInput, LedgerClaim } from '@/functions/_lib/api'
-import type { ClaimStatus } from '@/lib/ev/types'
+import { CLAIM_STATUSES, type ClaimStatus } from '@/lib/ev/types'
 import { api } from './api'
 import { evTone, gbp, when } from './format'
 import { Button, ErrorLine, Field, Stat, inputClass } from './ui'
 
-const STATUSES: ClaimStatus[] = ['planned', 'playing', 'withdrawn', 'busted', 'voided']
 const SETTLED = new Set<ClaimStatus>(['withdrawn', 'busted'])
 /** Planned and voided claims moved no money. */
 const COUNTED = new Set<ClaimStatus>(['playing', 'withdrawn', 'busted'])
@@ -160,7 +159,7 @@ export function Ledger({ claims, draft, onChanged }: { claims: LedgerClaim[]; dr
           {amount('cashout', 'Cashout £')}
           <Field label="Status">
             <select className={inputClass} value={form.status} onChange={set('status')}>
-              {STATUSES.map((s) => (
+              {CLAIM_STATUSES.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>
