@@ -97,6 +97,54 @@ test('non-sticky beats sticky on the same terms', () => {
   assert.ok(nonSticky.ev > sticky.ev, `${nonSticky.ev} vs ${sticky.ev}`)
 })
 
+test('sticky max cashout caps winnings, not the deposit', () => {
+  const r = evaluateOffer({ ...base, maxCashout: 100 }, { slots: SLOTS, deposit: 100, seed: 5 })
+  // capping the whole withdrawal at £100 would make every outcome a loss or break-even
+  assert.ok(r.pProfit > 0.2, String(r.pProfit))
+  assert.ok(r.p90 > 50 && r.p90 <= 100, String(r.p90))
+})
+
+test('a sticky bonus with no wagering is played up to a target, not scored at zero', () => {
+  const r = evaluateOffer({ ...base, wagering: { multiplier: 0, on: 'none' } }, { slots: SLOTS, deposit: 100, seed: 5 })
+  assert.ok(r.ev > 10, String(r.ev))
+  assert.ok(r.recommended.stopRules.some((s) => s.includes('until the balance reaches')))
+})
+
+test('non-sticky wagering starts when the bonus activates and max cashout applies to it', () => {
+  const offer: Offer = { ...base, bonusType: 'non_sticky', wagering: { multiplier: 1, on: 'bonus' } }
+  const r = evaluateOffer(offer, { slots: SLOTS, deposit: 100, seed: 9 })
+  // the bonus is only played once the cash busts, so it is worth well under its face value
+  assert.ok(r.ev > 0 && r.ev < 90, String(r.ev))
+  const capped = evaluateOffer({ ...offer, maxCashout: 20 }, { slots: SLOTS, deposit: 100, seed: 9 })
+  assert.ok(capped.ev < r.ev, `${capped.ev} vs ${r.ev}`)
+})
+
+test('wagering too long for one session at any stake is unplayable, not a bust', () => {
+  const offer: Offer = { ...base, bonusType: 'cash', maxBonus: 500, wagering: { multiplier: 20, on: 'deposit_plus_bonus' }, maxBet: 0.5 }
+  const r = evaluateOffer(offer, { slots: SLOTS, deposit: 500 })
+  assert.equal(r.ev, 0)
+  assert.equal(r.pBust, 0)
+  assert.ok(r.notes.some((n) => n.includes('not realistically playable')), r.notes.join(' '))
+  // a long but feasible plan finishes its wagering in every run
+  const feasible = evaluateOffer({ ...offer, maxBonus: 100, wagering: { multiplier: 20, on: 'bonus' } }, { slots: SLOTS, deposit: 100, sims: 200 })
+  assert.equal(feasible.recommended.stake, 0.5)
+  assert.ok(feasible.pBust < 1)
+})
+
+test('unnamed spins game is scored as a generic slot with a note', () => {
+  const offer: Offer = { ...base, kind: 'free_spins', freeSpins: { count: 20, valuePerSpin: 0.5 }, wagering: { multiplier: 5, on: 'winnings' } }
+  const r = evaluateOffer(offer, { slots: SLOTS, seed: 2 })
+  assert.ok(r.notes.some((n) => n.includes('does not name the spins game')))
+  assert.ok(!r.notes.some((n) => n.includes('Blood Suckers')))
+})
+
+test('the deposit note only shows when the deposit stays withdrawable', () => {
+  const spins: Offer = { ...base, kind: 'free_spins', freeSpins: { count: 50, valuePerSpin: 0.1, game: 'Starburst' }, wagering: { multiplier: 10, on: 'winnings' } }
+  const note = (o: Offer) => evaluateOffer(o, { slots: SLOTS, seed: 4, sims: 200 }).notes.some((n) => n.includes('stays withdrawable'))
+  assert.ok(note(spins))
+  assert.ok(!note({ ...spins, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } }))
+})
+
 test('max bet is respected', () => {
   const r = evaluateOffer({ ...base, maxBet: 0.3 }, { slots: SLOTS })
   assert.ok(r.recommended.stake <= 0.3)

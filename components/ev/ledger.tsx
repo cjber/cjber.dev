@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import type { ClaimInput, LedgerClaim } from '@/functions/_lib/api'
-import { CLAIM_STATUSES, type ClaimStatus } from '@/lib/ev/types'
+import type { ClaimInput } from '@/functions/_lib/api'
+import { CLAIM_STATUSES, type Claim, type ClaimStatus } from '@/lib/ev/types'
 import { api } from './api'
 import { evTone, gbp, when } from './format'
 import { Button, ErrorLine, Field, Stat, inputClass } from './ui'
@@ -13,7 +13,7 @@ const COUNTED = new Set<ClaimStatus>(['playing', 'withdrawn', 'busted'])
 
 export type ClaimDraft = Partial<ClaimInput>
 
-type Form = { offerId: string; operator: string; claimedAt: string; deposit: string; bonus: string; cashout: string; status: ClaimStatus; notes: string }
+type Form = { offerId: string; operator: string; claimedAt: string; deposit: string; bonus: string; cashout: string; status: ClaimStatus; notes: string; expectedEv: string }
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -27,6 +27,7 @@ function toForm(d: ClaimDraft = {}): Form {
     cashout: d.cashout == null ? '' : String(d.cashout),
     status: d.status ?? 'planned',
     notes: d.notes ?? '',
+    expectedEv: d.expectedEv == null ? '' : String(d.expectedEv),
   }
 }
 
@@ -37,6 +38,8 @@ function toInput(f: Form): ClaimInput {
     if (!Number.isFinite(n) || n < 0) throw new Error(`${label} must be a number of 0 or more`)
     return n
   }
+  const expectedEv = f.expectedEv.trim() ? Number(f.expectedEv) : null
+  if (expectedEv !== null && !Number.isFinite(expectedEv)) throw new Error('Expected EV must be a number')
   if (!f.operator.trim()) throw new Error('Operator is required')
   return {
     offerId: f.offerId.trim() || null,
@@ -47,16 +50,17 @@ function toInput(f: Form): ClaimInput {
     cashout: f.cashout.trim() ? money(f.cashout, 'Cashout', 0) : null,
     status: f.status,
     notes: f.notes,
+    expectedEv,
   }
 }
 
-const profit = (c: LedgerClaim) => (c.cashout ?? 0) - c.deposit
+const profit = (c: Claim) => (c.cashout ?? 0) - c.deposit
 
-function totals(claims: LedgerClaim[]) {
+function totals(claims: Claim[]) {
   const counted = claims.filter((c) => COUNTED.has(c.status))
   const settled = counted.filter((c) => SETTLED.has(c.status))
   const scored = settled.filter((c) => c.expectedEv !== null)
-  const sum = (xs: LedgerClaim[], f: (c: LedgerClaim) => number) => xs.reduce((s, c) => s + f(c), 0)
+  const sum = (xs: Claim[], f: (c: Claim) => number) => xs.reduce((s, c) => s + f(c), 0)
   return {
     deposited: sum(counted, (c) => c.deposit),
     cashedOut: sum(counted, (c) => c.cashout ?? 0),
@@ -68,14 +72,14 @@ function totals(claims: LedgerClaim[]) {
   }
 }
 
-function byOperator(claims: LedgerClaim[]) {
-  const groups = new Map<string, LedgerClaim[]>()
+function byOperator(claims: Claim[]) {
+  const groups = new Map<string, Claim[]>()
   for (const c of claims) groups.set(c.operator, [...(groups.get(c.operator) ?? []), c])
   return [...groups].map(([operator, cs]) => ({ operator, claims: cs.length, ...totals(cs) })).sort((a, b) => b.net - a.net)
 }
 
 /** Remount with a new `key` to load a draft into the form. */
-export function Ledger({ claims, draft, onChanged }: { claims: LedgerClaim[]; draft?: ClaimDraft; onChanged: () => Promise<void> }) {
+export function Ledger({ claims, draft, onChanged }: { claims: Claim[]; draft?: ClaimDraft; onChanged: () => Promise<void> }) {
   const [form, setForm] = useState<Form>(() => toForm(draft))
   const [editing, setEditing] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -112,12 +116,12 @@ export function Ledger({ claims, draft, onChanged }: { claims: LedgerClaim[]; dr
     }
   }
 
-  function startEdit(c: LedgerClaim) {
+  function startEdit(c: Claim) {
     setEditing(c.id)
     setForm(toForm(c))
   }
 
-  function remove(c: LedgerClaim) {
+  function remove(c: Claim) {
     if (!confirm(`Delete the ${c.operator} claim?`)) return
     void mutate(() => api(`claims/${encodeURIComponent(c.id)}`, { method: 'DELETE' }))
   }
@@ -164,13 +168,19 @@ export function Ledger({ claims, draft, onChanged }: { claims: LedgerClaim[]; dr
               ))}
             </select>
           </Field>
-          <Field label="Offer id" className="col-span-2">
+          <Field label="Expected EV £">
+            <input className={inputClass} inputMode="decimal" value={form.expectedEv} onChange={set('expectedEv')} placeholder="optional" />
+          </Field>
+          <Field label="Offer id">
             <input className={inputClass} value={form.offerId} onChange={set('offerId')} placeholder="optional" />
           </Field>
           <Field label="Notes" className="col-span-2 sm:col-span-4">
             <input className={inputClass} value={form.notes} onChange={set('notes')} />
           </Field>
         </div>
+        <p className="font-mono text-xs text-muted-foreground">
+          Log claim fills Expected EV with the offer&apos;s EV at its recommended deposit, saved with the claim. Change it if you deposit a different amount.
+        </p>
         <div className="flex gap-2">
           <Button type="submit" disabled={busy}>{editing ? 'Save claim' : 'Add claim'}</Button>
           {editing && (

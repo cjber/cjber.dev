@@ -31,13 +31,8 @@ export interface ScansResponse {
   scans: ScanRow[]
 }
 
-/** A claim with the EV the scanner last gave its offer, when the offer is known. */
-export interface LedgerClaim extends Claim {
-  expectedEv: number | null
-}
-
 export interface ClaimsResponse {
-  claims: LedgerClaim[]
+  claims: Claim[]
 }
 
 export type ClaimInput = Omit<Claim, 'id'>

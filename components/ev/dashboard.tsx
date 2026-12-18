@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { ClaimsResponse, LedgerClaim, OfferRow, OffersResponse, ScanRow, ScansResponse } from '@/functions/_lib/api'
-import type { Offer } from '@/lib/ev/types'
+import type { ClaimsResponse, OfferRow, OffersResponse, ScanRow, ScansResponse } from '@/functions/_lib/api'
+import type { Claim, Offer } from '@/lib/ev/types'
 import { api } from './api'
 import { Calculator } from './calculator'
 import { when } from './format'
@@ -41,7 +41,7 @@ export function EvDashboard() {
     void load<ClaimsResponse>('claims').then(setClaims)
   }, [])
 
-  const ledger: LedgerClaim[] = useMemo(() => claims.data?.claims ?? [], [claims.data])
+  const ledger: Claim[] = useMemo(() => claims.data?.claims ?? [], [claims.data])
   const claimedOperators = useMemo(
     () => new Set(ledger.filter((c) => c.status !== 'voided').map((c) => c.operator.toLowerCase())),
     [ledger],
@@ -54,7 +54,7 @@ export function EvDashboard() {
   const logClaim = ({ offer, ev }: OfferRow) => {
     const deposit = ev?.recommended.deposit ?? offer.minDeposit
     const bonus = offer.matchPercent && offer.kind === 'deposit_match' ? Math.min(deposit * (offer.matchPercent / 100), offer.maxBonus ?? Infinity) : 0
-    setDraft((d) => ({ key: d.key + 1, claim: { offerId: offer.id, operator: offer.operator, deposit, bonus, status: 'planned' } }))
+    setDraft((d) => ({ key: d.key + 1, claim: { offerId: offer.id, operator: offer.operator, deposit, bonus, status: 'planned', expectedEv: ev?.ev ?? null } }))
     scrollTo('ledger')
   }
 

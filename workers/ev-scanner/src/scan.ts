@@ -66,38 +66,47 @@ async function scanSource(env: Env, source: Source): Promise<SourceResult> {
     }
     scored = [...byId.values()].map(score)
   }
+  // An empty extraction is never cached, and when the operator had live offers it is treated
+  // as a failed read, so a model miss or an over-strict check cannot retire real offers.
+  if (!scored.length) {
+    if ((await activeOffers(env.EV_DB, source.name)).length) {
+      throw new Error(`no valid offers extracted; kept the active ones${dropped.length ? `. Dropped: ${dropped.join(' ')}` : ''}`)
+    }
+    return { source: source.name, via: promo.via, offers: 0, dropped }
+  }
   await replaceOperatorOffers(env.EV_DB, source.name, scored, now)
   await saveHash(env.EV_DB, source.name, hash, now)
   return { source: source.name, via: promo.via, ...(unchanged && { unchanged }), offers: scored.length, dropped }
 }
 
-async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const out: R[] = new Array(items.length)
+async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>): Promise<void> {
   let next = 0
   const worker = async () => {
-    while (next < items.length) {
-      const i = next++
-      out[i] = await fn(items[i])
-    }
+    while (next < items.length) await fn(items[next++])
   }
   await Promise.all(Array.from({ length: Math.min(size, items.length) }, worker))
-  return out
 }
 
 /** Scans the given sources (all by default) and records the run in scans. */
 export async function runScan(env: Env, only?: string[]): Promise<{ scanId: number; results: SourceResult[] }> {
   const sources = only?.length ? SOURCES.filter((s) => only.includes(s.name)) : SOURCES
   const scanId = await startScan(env.EV_DB, new Date().toISOString())
-  const results = await pool(sources, CONCURRENCY, (s) =>
-    scanSource(env, s).catch(
-      (e: unknown): SourceResult => ({ source: s.name, offers: 0, dropped: [], error: e instanceof Error ? e.message : String(e) }),
-    ),
-  )
-  await finishScan(env.EV_DB, scanId, {
-    finishedAt: new Date().toISOString(),
-    sources: results.filter((r) => !r.error).length,
-    offers: results.reduce((n, r) => n + r.offers, 0),
-    errors: results.filter((r) => r.error).map((r) => ({ source: r.source, error: r.error as string })),
-  })
+  const results: SourceResult[] = []
+  try {
+    await pool(sources, CONCURRENCY, async (s) => {
+      results.push(
+        await scanSource(env, s).catch(
+          (e: unknown): SourceResult => ({ source: s.name, offers: 0, dropped: [], error: e instanceof Error ? e.message : String(e) }),
+        ),
+      )
+    })
+  } finally {
+    await finishScan(env.EV_DB, scanId, {
+      finishedAt: new Date().toISOString(),
+      sources: results.filter((r) => !r.error).length,
+      offers: results.reduce((n, r) => n + r.offers, 0),
+      errors: results.filter((r) => r.error).map((r) => ({ source: r.source, error: r.error as string })),
+    })
+  }
   return { scanId, results }
 }

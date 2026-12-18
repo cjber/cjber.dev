@@ -2,7 +2,7 @@
 // request needs a Cloudflare Access token for the one allowed user.
 import type { Claim, ClaimStatus, EvResult, Offer } from '../../../lib/ev/types'
 import { verifyAccess, type AccessEnv } from '../../_lib/access'
-import type { ClaimsResponse, LedgerClaim, OffersResponse, ScanRow, ScansResponse } from '../../_lib/api'
+import type { ClaimsResponse, OffersResponse, ScanRow, ScansResponse } from '../../_lib/api'
 import { parseClaim } from '../../_lib/claims'
 import type { D1Database } from '../../_lib/d1'
 
@@ -53,7 +53,7 @@ interface ClaimDbRow {
   cashout: number | null
   status: ClaimStatus
   notes: string
-  expected_ev?: number | null
+  expected_ev: number | null
 }
 
 const toScan = (r: ScanDbRow): ScanRow => ({
@@ -65,7 +65,7 @@ const toScan = (r: ScanDbRow): ScanRow => ({
   errors: JSON.parse(r.errors),
 })
 
-const toClaim = (r: ClaimDbRow): LedgerClaim => ({
+const toClaim = (r: ClaimDbRow): Claim => ({
   id: r.id,
   offerId: r.offer_id,
   operator: r.operator,
@@ -75,10 +75,8 @@ const toClaim = (r: ClaimDbRow): LedgerClaim => ({
   cashout: r.cashout,
   status: r.status,
   notes: r.notes,
-  expectedEv: r.expected_ev ?? null,
+  expectedEv: r.expected_ev,
 })
-
-const CLAIM_SELECT = `SELECT c.*, o.ev_value AS expected_ev FROM claims c LEFT JOIN offers o ON o.id = c.offer_id`
 
 async function readBody(request: Request): Promise<unknown> {
   try {
@@ -111,23 +109,23 @@ async function getScans(db: D1Database): Promise<ScansResponse> {
   return { scans: results.map(toScan) }
 }
 
-async function getClaim(db: D1Database, id: string): Promise<LedgerClaim | null> {
-  const row = await db.prepare(`${CLAIM_SELECT} WHERE c.id = ?`).bind(id).first<ClaimDbRow>()
+async function getClaim(db: D1Database, id: string): Promise<Claim | null> {
+  const row = await db.prepare('SELECT * FROM claims WHERE id = ?').bind(id).first<ClaimDbRow>()
   return row ? toClaim(row) : null
 }
 
 async function writeClaim(db: D1Database, claim: Claim, insert: boolean) {
-  const values = [claim.offerId, claim.operator, claim.claimedAt, claim.deposit, claim.bonus, claim.cashout, claim.status, claim.notes]
+  const values = [claim.offerId, claim.operator, claim.claimedAt, claim.deposit, claim.bonus, claim.cashout, claim.status, claim.notes, claim.expectedEv]
   const sql = insert
-    ? 'INSERT INTO claims (offer_id, operator, claimed_at, deposit, bonus, cashout, status, notes, id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    : 'UPDATE claims SET offer_id = ?, operator = ?, claimed_at = ?, deposit = ?, bonus = ?, cashout = ?, status = ?, notes = ? WHERE id = ?'
+    ? 'INSERT INTO claims (offer_id, operator, claimed_at, deposit, bonus, cashout, status, notes, expected_ev, id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    : 'UPDATE claims SET offer_id = ?, operator = ?, claimed_at = ?, deposit = ?, bonus = ?, cashout = ?, status = ?, notes = ?, expected_ev = ? WHERE id = ?'
   await db.prepare(sql).bind(...values, claim.id).run()
 }
 
 async function claims(request: Request, db: D1Database, id: string | undefined): Promise<Response> {
   if (id === undefined) {
     if (request.method === 'GET') {
-      const { results } = await db.prepare(`${CLAIM_SELECT} ORDER BY c.claimed_at DESC`).all<ClaimDbRow>()
+      const { results } = await db.prepare('SELECT * FROM claims ORDER BY claimed_at DESC').all<ClaimDbRow>()
       return json({ claims: results.map(toClaim) } satisfies ClaimsResponse)
     }
     if (request.method === 'POST') {

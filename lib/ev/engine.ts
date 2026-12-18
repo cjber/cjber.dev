@@ -8,7 +8,8 @@ const MIN_STAKE = 0.1
 const STAKE_GRID = [0.1, 0.2, 0.5, 1, 2, 5]
 /** stakes so small that wagering takes more spins than this (about 14 hours at 6 a minute) are not offered as plans */
 const MAX_PLAN_SPINS = 5000
-/** hard stop for one simulated session, so target play on a rising balance always ends */
+/** most spins one session can take (about 83 hours at 6 a minute): wagering needing more at every allowed stake is unplayable,
+ * and target play with no wagering left stops here, keeping what it holds */
 const MAX_SPINS_PER_RUN = 30000
 /** spins allowed in the final run when sims is not given, so 100 offers score in a few seconds */
 const SPIN_BUDGET = 1_000_000
@@ -20,6 +21,8 @@ const DEFAULT_SIMS = 4000
 /** a person can realistically spend about 3 hours a day on wagering */
 const PLAY_MINUTES_PER_DAY = 180
 const NON_STICKY_TARGETS = [2, 3, 5, Infinity]
+/** sticky bonus with no wagering: withdraw once the amount above the bonus reaches this many deposits */
+const STICKY_FREE_TARGETS = [2, 3, 5]
 const CASHBACK_TARGETS = [1.5, 2, 3, 5]
 /** cashback without a cap is scored at this deposit */
 const UNCAPPED_CASHBACK_DEPOSIT = 100
@@ -120,14 +123,16 @@ interface Run {
   noise: number
 }
 
-/** spin until wagering is done, the balance reaches target, or it can no longer cover a spin */
+/** spin until wagering is done, the balance reaches target, or it can no longer cover a spin; play with no wagering
+ * left also stops at MAX_SPINS_PER_RUN, while finite wagering always ends because every bet is at least min(stake, MIN_STAKE) */
 function play(run: Run, stake: number, target: number, p: Payout, rng: () => number): void {
   let bal = run.balance
   let left = run.left
+  const maxSpins = Number.isFinite(left) ? Infinity : MAX_SPINS_PER_RUN
   let spins = 0
   let staked = 0
   let noise = 0
-  while (left > 0 && bal >= MIN_STAKE && bal < target && spins < MAX_SPINS_PER_RUN) {
+  while (left > 0 && bal >= MIN_STAKE && bal < target && spins < maxSpins) {
     const bet = bal < stake ? bal : stake
     const x = spin(p, rng())
     bal += bet * (x - 1)
@@ -155,7 +160,7 @@ interface Plan {
   deposit: number
   slot: Slot
   stake: number
-  /** non_sticky and cashback: withdraw once the cash balance reaches this */
+  /** non_sticky and cashback: withdraw once the cash balance reaches this; sticky with no wagering: once the amount above the bonus does */
   target: number
 }
 
@@ -197,10 +202,9 @@ function isSpinsOffer(offer: Offer): boolean {
   return offer.kind === 'free_spins' || offer.kind === 'no_wager_spins' || (offer.kind === 'no_deposit' && !!offer.freeSpins)
 }
 
-function spinsGame(offer: Offer, slots: Slot[], eligible: Slot[]): Slot {
+function spinsGame(offer: Offer, slots: Slot[]): Slot {
   const game = offer.freeSpins?.game
-  if (game) return findSlot(game, slots) ?? GENERIC_SLOT
-  return eligible[0] ?? GENERIC_SLOT
+  return (game && findSlot(game, slots)) || GENERIC_SLOT
 }
 
 function buildSim(offer: Offer, plan: Plan, spinSlot: Slot): Sim {
@@ -275,24 +279,35 @@ function buildSim(offer: Offer, plan: Plan, spinSlot: Slot): Sim {
   }
 
   if (offer.bonusType === 'non_sticky') {
+    // cash play does not count toward wagering: the countdown starts when the cash runs out and the bonus activates
     return (rng, out) => {
-      reset(D, T)
+      reset(D, Infinity)
       play(run, stake, target, p, rng)
-      if (run.balance >= target) return finish(out, run.balance - D, false)
-      if (run.left <= 0) return finish(out, run.balance + B - D, false)
+      if (run.balance >= MIN_STAKE) return finish(out, run.balance - D, false)
       run.balance = B
+      run.left = T
       play(run, stake, Infinity, p, rng)
       const done = run.left <= 0
       finish(out, done ? Math.min(run.balance, cap) - D : -D, !done)
     }
   }
 
+  // the cap limits winnings: the deposit is the player's, so up to D + cap can be withdrawn
   const sticky = offer.bonusType === 'sticky'
+  if (sticky && T === 0) {
+    // no wagering, but the bonus is removed at withdrawal: play it until the amount above it reaches the target
+    return (rng, out) => {
+      reset(D + B, Infinity)
+      play(run, stake, target + B, p, rng)
+      if (run.balance - B < MIN_STAKE) return finish(out, -D, true)
+      finish(out, Math.min(run.balance - B, D + cap) - D, false)
+    }
+  }
   return (rng, out) => {
     reset(D + B, T)
     play(run, stake, Infinity, p, rng)
     if (run.left > 0) return finish(out, -D, true)
-    const withdraw = sticky ? Math.min(Math.max(run.balance - B, 0), cap) : Math.min(run.balance, D + cap)
+    const withdraw = Math.min(sticky ? Math.max(run.balance - B, 0) : run.balance, D + cap)
     finish(out, withdraw - D, false)
   }
 }
@@ -373,13 +388,18 @@ function depositRange(offer: Offer): [number, number] {
   return [lo, lo]
 }
 
+/** allowed stakes, ascending, whose wagering fits in one session; empty when even the largest needs more than MAX_SPINS_PER_RUN */
 function stakeGrid(offer: Offer, turnover: number): number[] {
-  const limit = Math.min(offer.maxBet ?? Infinity, UK_SLOT_STAKE_LIMIT)
+  const limit = stakeLimit(offer)
   const grid = STAKE_GRID.filter((s) => s <= limit)
   if (limit < UK_SLOT_STAKE_LIMIT && !grid.includes(limit)) grid.push(limit)
-  if (grid.length === 0) return [limit]
-  const playable = Number.isFinite(turnover) ? grid.filter((s) => turnover / s <= MAX_PLAN_SPINS) : grid
-  return playable.length ? playable : [grid[grid.length - 1]]
+  const feasible = grid.filter((s) => turnover / s <= MAX_SPINS_PER_RUN)
+  const plans = feasible.filter((s) => turnover / s <= MAX_PLAN_SPINS)
+  return plans.length ? plans : feasible.slice(-1)
+}
+
+function stakeLimit(offer: Offer): number {
+  return Math.min(offer.maxBet ?? Infinity, UK_SLOT_STAKE_LIMIT)
 }
 
 /** the highest-RTP games plus the best game of each volatility class, so the search sees the whole variance range */
@@ -428,7 +448,7 @@ function stopRules(offer: Offer, plan: Plan, slotName: string, turnover: number,
   if (isSpinsOffer(offer)) {
     const fs = offer.freeSpins!
     if (offer.kind !== 'no_deposit') rules.push(`Deposit ${gbp(D)} to unlock the spins.`)
-    rules.push(`Play the ${fs.count} spins at ${gbp(fs.valuePerSpin)} on ${spinSlot === GENERIC_SLOT ? fs.game ?? 'the named game' : spinSlot.name}.`)
+    rules.push(`Play the ${fs.count} spins at ${gbp(fs.valuePerSpin)} on ${spinSlot === GENERIC_SLOT ? fs.game ?? 'the game they are credited on' : spinSlot.name}.`)
     if (turnoverFor(offer, D, 1) > 0 && offer.kind !== 'no_wager_spins') {
       rules.push(`Play the winnings on ${how} until ${offer.wagering.multiplier}x the winnings is wagered, then withdraw${capText}.`)
       rules.push('Stop if the bonus balance hits zero.')
@@ -458,6 +478,8 @@ function stopRules(offer: Offer, plan: Plan, slotName: string, turnover: number,
       rules.push(`If cash balance reaches ${gbp(plan.target)} before the bonus activates, withdraw and stop (this forfeits the bonus).`)
     }
     rules.push(`If the cash runs out, keep playing with the bonus ${wager}, then withdraw${capText}.`)
+  } else if (offer.bonusType === 'sticky' && !wager) {
+    rules.push(`Play ${how} until the balance reaches ${gbp(plan.target + B)}, then withdraw everything above the ${gbp(B)} bonus, which is removed at withdrawal${capText}.`)
   } else if (offer.bonusType === 'sticky') {
     rules.push(`Play ${how} ${wager}, then withdraw everything above the ${gbp(B)} bonus, which is removed at withdrawal${capText}.`)
   } else {
@@ -480,9 +502,13 @@ export function evaluateOffer(offer: Offer, opts: EvOptions): EvResult {
         : 'No slot in the table is allowed: scored as a 96% RTP medium-volatility slot.',
     )
   }
-  const spinSlot = spinsGame(offer, opts.slots, eligible)
+  const spinSlot = spinsGame(offer, opts.slots)
   if (isSpinsOffer(offer) && spinSlot === GENERIC_SLOT) {
-    notes.push(`Spins game ${offer.freeSpins?.game ?? '(not named)'} is not in the slot table: assumed 96% RTP.`)
+    notes.push(
+      offer.freeSpins?.game
+        ? `Spins game ${offer.freeSpins.game} is not in the slot table: assumed 96% RTP.`
+        : 'The offer does not name the spins game: scored as a 96% RTP medium-volatility slot, so check which game the spins are on.',
+    )
   }
   if (isSpinsOffer(offer) && !offer.freeSpins?.count) {
     return emptyResult(offer, offer.minDeposit, ['The spin count or value is missing, so the offer cannot be scored.'], [])
@@ -494,7 +520,7 @@ export function evaluateOffer(offer: Offer, opts: EvOptions): EvResult {
   if (offer.kind === 'cashback' && offer.cashback?.max === undefined && opts.deposit === undefined) {
     notes.push(`Cashback has no cap: scored at deposits up to ${gbp(hi)}.`)
   }
-  if (isSpinsOffer(offer) && offer.kind !== 'no_deposit') {
+  if (isSpinsOffer(offer) && offer.kind !== 'no_deposit' && offer.wagering.on !== 'deposit_plus_bonus') {
     notes.push('Assumes the qualifying deposit stays withdrawable; terms that require it to be staked first cost about 4% of it on a 96% slot.')
   }
 
@@ -537,11 +563,25 @@ export function evaluateOffer(offer: Offer, opts: EvOptions): EvResult {
   const targetsFor = (deposit: number): number[] =>
     offer.kind === 'cashback'
       ? CASHBACK_TARGETS.map((t) => t * deposit)
-      : offer.bonusType === 'non_sticky' && offer.kind === 'deposit_match'
-        ? NON_STICKY_TARGETS.map((t) => t * deposit)
-        : [Infinity]
+      : offer.kind !== 'deposit_match'
+        ? [Infinity]
+        : offer.bonusType === 'non_sticky'
+          ? NON_STICKY_TARGETS.map((t) => t * deposit)
+          : offer.bonusType === 'sticky' && turnover === 0
+            ? STICKY_FREE_TARGETS.map((t) => t * deposit)
+            : [Infinity]
 
   const stakes = stakeGrid(offer, turnover)
+  if (!stakes.length) {
+    const limit = stakeLimit(offer)
+    const hours = Math.ceil(turnover / limit / SPINS_PER_MINUTE / 60)
+    return emptyResult(
+      offer,
+      startDeposit,
+      [...notes, `Wagering of ${gbp(turnover)} needs over ${MAX_SPINS_PER_RUN.toLocaleString('en-GB')} spins even at the ${gbp(limit)} max stake (about ${hours} hours of play): not realistically playable.`],
+      ['Skip this offer: its wagering cannot realistically be finished.'],
+    )
+  }
   const maxStake = stakes[stakes.length - 1]
   const simFor = (p: Plan) => buildSim(offer, p, spinSlot)
 

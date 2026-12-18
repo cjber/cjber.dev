@@ -162,7 +162,7 @@ function OfferDetail({
       </details>
       <div className="flex gap-2">
         <Button onClick={() => onCalculate(offer)}>Open in calculator</Button>
-        <Button onClick={() => onLogClaim(row)}>Log claim</Button>
+        <Button onClick={() => onLogClaim(row)} title="Prefills the ledger with this offer and its EV at the recommended deposit">Log claim</Button>
       </div>
     </div>
   )

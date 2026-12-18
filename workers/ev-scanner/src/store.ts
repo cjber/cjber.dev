@@ -48,8 +48,8 @@ export async function activeOffers(db: D1Database, operator: string): Promise<Of
 
 /**
  * Writes one source's offers as active and seen now, then marks the operator's other offers
- * inactive. Only called after the source was read successfully, so a failed fetch never
- * hides offers.
+ * inactive. Only called with a non-empty set from a source read successfully, so a failed
+ * fetch or an empty extraction never hides offers.
  */
 export async function replaceOperatorOffers(db: D1Database, operator: string, scored: ScoredOffer[], now: string): Promise<void> {
   const upsert = db.prepare(

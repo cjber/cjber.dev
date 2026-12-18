@@ -4,6 +4,9 @@ const UA =
 // A promotions page that returns less readable text than this is a JS shell, a consent
 // wall or a bot challenge: real promotion pages checked for the source list all exceed it.
 const MIN_TEXT = 1500
+const FETCH_TIMEOUT_MS = 30000
+// Far above any real promotions page; stops a runaway or endless body exhausting memory.
+const MAX_HTML_BYTES = 5_000_000
 
 const ENTITIES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', pound: '£', euro: '€',
@@ -40,13 +43,35 @@ export function normalise(text: string): string {
     .join('\n')
 }
 
+/** The response body as text, reading at most maxBytes; the fetch signal bounds the time. */
+export async function readCapped(res: Response, maxBytes: number): Promise<string> {
+  if (!res.body) return ''
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let text = ''
+  let bytes = 0
+  try {
+    while (bytes < maxBytes) {
+      const { done, value } = await reader.read()
+      if (done) break
+      const chunk = value.subarray(0, maxBytes - bytes)
+      bytes += chunk.byteLength
+      text += decoder.decode(chunk, { stream: true })
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined)
+  }
+  return text + decoder.decode()
+}
+
 async function plainFetch(url: string): Promise<{ text: string; problem?: string }> {
   const res = await fetch(url, {
     headers: { 'user-agent': UA, 'accept-language': 'en-GB,en;q=0.9', accept: 'text/html,application/xhtml+xml' },
     redirect: 'follow',
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   })
   if (!res.ok) return { text: '', problem: `HTTP ${res.status}` }
-  const text = htmlToText(await res.text())
+  const text = htmlToText(await readCapped(res, MAX_HTML_BYTES))
   return text.length < MIN_TEXT ? { text, problem: `only ${text.length} chars of text` } : { text }
 }
 

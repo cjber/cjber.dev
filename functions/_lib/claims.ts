@@ -2,7 +2,7 @@ import { CLAIM_STATUSES, type Claim, type ClaimStatus } from '../../lib/ev/types
 import type { ClaimInput } from './api'
 
 const MAX_MONEY = 1_000_000
-const FIELDS = new Set(['offerId', 'operator', 'claimedAt', 'deposit', 'bonus', 'cashout', 'status', 'notes'])
+const FIELDS = new Set(['offerId', 'operator', 'claimedAt', 'deposit', 'bonus', 'cashout', 'status', 'notes', 'expectedEv'])
 
 type Parsed = { ok: true; value: ClaimInput } | { ok: false; error: string }
 
@@ -27,8 +27,8 @@ export function parseClaim(body: unknown, base?: Claim): Parsed {
   }
 
   const value: ClaimInput = base
-    ? { offerId: base.offerId, operator: base.operator, claimedAt: base.claimedAt, deposit: base.deposit, bonus: base.bonus, cashout: base.cashout, status: base.status, notes: base.notes }
-    : { offerId: null, operator: '', claimedAt: new Date().toISOString(), deposit: 0, bonus: 0, cashout: null, status: 'planned', notes: '' }
+    ? { offerId: base.offerId, operator: base.operator, claimedAt: base.claimedAt, deposit: base.deposit, bonus: base.bonus, cashout: base.cashout, status: base.status, notes: base.notes, expectedEv: base.expectedEv }
+    : { offerId: null, operator: '', claimedAt: new Date().toISOString(), deposit: 0, bonus: 0, cashout: null, status: 'planned', notes: '', expectedEv: null }
 
   if (input.offerId !== undefined) {
     if (input.offerId !== null && (typeof input.offerId !== 'string' || !input.offerId.trim() || input.offerId.length > 200)) {
@@ -71,6 +71,14 @@ export function parseClaim(body: unknown, base?: Claim): Parsed {
   if (input.notes !== undefined) {
     if (typeof input.notes !== 'string' || input.notes.length > 2000) return { ok: false, error: 'notes must be a string of up to 2000 characters' }
     value.notes = input.notes
+  }
+  if (input.expectedEv !== undefined) {
+    // EV can be negative, so this is not a money() field.
+    const ev = input.expectedEv
+    if (ev !== null && (typeof ev !== 'number' || !Number.isFinite(ev) || Math.abs(ev) > MAX_MONEY)) {
+      return { ok: false, error: `expectedEv must be null or a number from -${MAX_MONEY} to ${MAX_MONEY}` }
+    }
+    value.expectedEv = ev === null ? null : Math.round(ev * 100) / 100
   }
   return { ok: true, value }
 }

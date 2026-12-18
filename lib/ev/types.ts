@@ -116,4 +116,6 @@ export interface Claim {
   cashout: number | null
   status: ClaimStatus
   notes: string
+  /** expected profit in GBP recorded when the claim was logged; null when unknown */
+  expectedEv: number | null
 }

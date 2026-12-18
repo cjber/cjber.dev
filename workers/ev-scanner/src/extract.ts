@@ -3,12 +3,14 @@ import type { Source } from './sources'
 
 export const MODEL = '@cf/openai/gpt-oss-120b'
 /** Bump when the prompt or validation changes, so unchanged pages are extracted again. */
-export const EXTRACTOR_VERSION = 1
+export const EXTRACTOR_VERSION = 2
 
 const KINDS: OfferKind[] = ['deposit_match', 'free_spins', 'no_deposit', 'cashback', 'no_wager_spins']
 const BASES: WageringBase[] = ['bonus', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 const PRODUCTS: Offer['products'] = ['casino', 'betting', 'bingo', 'lottery', 'poker']
+/** Confidence ceiling for an offer scored on an assumed term; the UI flags offers below 0.7. */
+const ASSUMED_TERM_CONFIDENCE = 0.6
 
 /** One offer as the model returns it: flat, every key present, null when the text does not say. */
 export interface RawOffer {
@@ -25,6 +27,7 @@ export interface RawOffer {
   cashbackMax: number | null
   wageringMultiplier: number | null
   wageringOn: string | null
+  noWageringQuote: string | null
   bonusType: string | null
   maxBet: number | null
   maxCashout: number | null
@@ -56,6 +59,7 @@ const OFFER_PROPERTIES = {
   cashbackMax: num,
   wageringMultiplier: num,
   wageringOn: { type: ['string', 'null'], enum: [...BASES, null] },
+  noWageringQuote: str,
   bonusType: { type: ['string', 'null'], enum: [...BONUS_TYPES, null] },
   maxBet: num,
   maxCashout: num,
@@ -90,6 +94,7 @@ Rules:
 - Money is GBP. 10p is 0.1.
 - kind: deposit_match (a % match paid as bonus funds), free_spins (spins after a qualifying deposit, winnings wagered), no_deposit (no deposit needed), cashback (share of losses returned), no_wager_spins (spins whose winnings are paid as cash).
 - wageringMultiplier is the number before the x. wageringOn says what it multiplies: bonus, deposit_plus_bonus, winnings (spin winnings), or none for no wagering (multiplier 0).
+- noWageringQuote: only when the text says the offer has no wagering, quote verbatim the sentence that says so. Otherwise null.
 - bonusType: sticky if the bonus can never be withdrawn, non_sticky if real money is played first and can be withdrawn before the bonus is used, cash if there is no restriction.
 - freeSpinsValue is the value of one spin in GBP. expiryDays is how long the bonus or spins last after being credited.
 - products lists every product the bonus or its wagering spans: casino, betting, bingo, lottery, poker. Return an empty list if the text does not say.
@@ -176,7 +181,7 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
       warn(`${name} ${String(v)} is outside ${min}-${max}; ignored.`)
       return undefined
     }
-    if (v !== 0 && !mentioned(sourceText, v)) {
+    if (!mentioned(sourceText, v)) {
       warn(`${name} ${v} does not appear in the page text; ignored.`)
       return undefined
     }
@@ -193,12 +198,21 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   if (minDeposit === undefined && kind === 'no_deposit') minDeposit = 0
   if (minDeposit === undefined) return drop('minimum deposit not stated')
 
-  let wagering: Offer['wagering'] | undefined
+  // A stated multiplier always wins over a 'none' base or a no-wager kind; no wagering at all
+  // needs the page's own sentence saying so, as a wrong 'none' turns a wagered bonus into cash.
+  const pageText = squash(sourceText)
   const on = BASES.find((b) => b === raw.wageringOn)
-  const multiplier = raw.wageringMultiplier === 0 ? 0 : field('wageringMultiplier', raw.wageringMultiplier, 0, 200)
-  if (on === 'none' || multiplier === 0 || kind === 'no_wager_spins') wagering = { multiplier: 0, on: 'none' }
-  else if (multiplier !== undefined && on) wagering = { multiplier, on }
-  if (!wagering) return drop('wagering not stated')
+  const multiplier = raw.wageringMultiplier === 0 ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
+  let wagering: Offer['wagering']
+  if (multiplier !== undefined) {
+    if (kind === 'no_wager_spins') return drop(`no-wager spins but the page states ${multiplier}x wagering`)
+    if (!on || on === 'none') return drop('wagering base not stated')
+    wagering = { multiplier, on }
+  } else {
+    const quote = squash(raw.noWageringQuote ?? '')
+    if (!quote || !pageText.includes(quote)) return drop('wagering not stated')
+    wagering = { multiplier: 0, on: 'none' }
+  }
 
   const matchPercent = field('matchPercent', raw.matchPercent, 1, 1000)
   const maxBonus = field('maxBonus', raw.maxBonus, 0, 10000)
@@ -227,9 +241,12 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
     )
   }
   let slotWeightingPct = field('slotWeightingPct', raw.slotWeightingPct, 0, 100)
+  let confidenceCap = 1
   if (slotWeightingPct === undefined) {
+    // The engine needs a number; 100% is the most favourable one, so the offer is flagged.
     slotWeightingPct = 100
-    warn('Slot wagering contribution not stated; assumed 100%.')
+    confidenceCap = ASSUMED_TERM_CONFIDENCE
+    warn('Slot wagering contribution not stated; assumed 100%, the most favourable reading, so the EV may be overstated.')
   }
   let products = PRODUCTS.filter((p) => raw.products?.includes(p))
   if (!products.length) {
@@ -240,7 +257,11 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   if (typeof raw.newCustomersOnly !== 'boolean') warn('Eligibility not stated; assumed new customers only.')
 
   const ukgcLicence = raw.ukgcLicence?.replace(/\D/g, '')
-  const rawTerms = (raw.rawTerms ?? '').trim().slice(0, 2000)
+  // Shown as a verbatim quote, so only sentences found in the page are kept.
+  const quoted = (raw.rawTerms ?? '').split(/(?<=[.!?])\s+|\n+/).map(squash).filter(Boolean)
+  const verbatim = quoted.filter((s) => pageText.includes(s))
+  const rawTerms = verbatim.join(' ').slice(0, 2000)
+  if (verbatim.length < quoted.length) warn('Some quoted terms do not appear in the page; left out.')
   if (!rawTerms) warn('No verbatim terms returned.')
   const modelConfidence = isNum(raw.confidence) ? Math.min(1, Math.max(0, raw.confidence)) : 0.5
 
@@ -275,8 +296,13 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
     confidence: 0,
     warnings,
   }
-  offer.confidence = Math.max(0, +(modelConfidence - penalty).toFixed(2))
+  offer.confidence = Math.max(0, +Math.min(confidenceCap, modelConfidence - penalty).toFixed(2))
   return { offer }
+}
+
+/** Whitespace collapsed to single spaces, so a quote matches across the page's line breaks. */
+function squash(s: string): string {
+  return s.replace(/\s+/g, ' ').trim()
 }
 
 function optional<K extends string, V>(key: K, v: V | undefined): Partial<Record<K, V>> {
