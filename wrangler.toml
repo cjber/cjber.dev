@@ -10,5 +10,6 @@ database_id = "c96cb576-1947-43b7-add4-99864697983b"
 migrations_dir = "migrations"
 
 [vars]
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Cloudflare Access app "cjber.dev EV" gates /ev and /api/ev to one account.
+ACCESS_TEAM_DOMAIN = "cjber.cloudflareaccess.com"
+ACCESS_AUD = "aa80d23af85a5fbc335dbfd31169ea047c251ca78dfbe297893d6d58111b5f9e"

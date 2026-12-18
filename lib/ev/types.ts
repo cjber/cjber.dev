@@ -41,6 +41,8 @@ export interface Offer {
   expiryDays?: number
   eligibleGames?: string[]
   excludedGames?: string[]
+  /** products the offer's bonus or wagering spans; UKGC bans incentives across more than one */
+  products: Array<'casino' | 'betting' | 'bingo' | 'lottery' | 'poker'>
   /** share of a slot stake that counts toward wagering, 0-100 */
   slotWeightingPct: number
   /** verbatim key terms the numbers were read from */
@@ -62,6 +64,8 @@ export interface Slot {
   /** standard deviation of one spin's return per unit stake */
   sdPerSpin: number
   maxWinX?: number
+  /** share of spins that pay anything, 0-1, when the provider publishes it */
+  hitFrequency?: number
   source: string
 }
 
