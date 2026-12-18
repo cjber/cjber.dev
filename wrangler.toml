@@ -1,2 +1,14 @@
 name = "cjber-dev"
 pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+# /ev scanner data, shared with workers/ev-scanner. Schema: migrations/.
+[[d1_databases]]
+binding = "EV_DB"
+database_name = "cjber-ev"
+database_id = "c96cb576-1947-43b7-add4-99864697983b"
+migrations_dir = "migrations"
+
+[vars]
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
