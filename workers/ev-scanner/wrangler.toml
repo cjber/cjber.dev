@@ -1,0 +1,37 @@
+name = "ev-scanner"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Scan every 3 hours. The scheduled handler calls this Worker's own fetch handler
+# through SELF so the scan runs under the placement hint below: placement does not
+# apply to scheduled handlers, and UK casino sites block non-UK traffic.
+[triggers]
+crons = ["0 */3 * * *"]
+
+# A scan parses ~55 pages; waiting on fetches and AI does not count towards CPU time.
+[limits]
+cpu_ms = 300000
+
+[placement]
+region = "gcp:europe-west2"
+
+[[services]]
+binding = "SELF"
+service = "ev-scanner"
+
+# Shared with the cjber-dev site. Schema: ../../migrations/.
+[[d1_databases]]
+binding = "EV_DB"
+database_name = "cjber-ev"
+database_id = "c96cb576-1947-43b7-add4-99864697983b"
+
+[ai]
+binding = "AI"
+
+[browser]
+binding = "BROWSER"
+
+[observability]
+enabled = true
+
+# Secret: SCAN_TOKEN (wrangler secret put SCAN_TOKEN), required by POST /run.

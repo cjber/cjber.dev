@@ -1,0 +1,64 @@
+import type { EvResult, Offer } from '../../../lib/ev/types'
+
+// D1 caps bound parameters per statement and statements per batch; offers per source are few.
+const BATCH = 50
+
+export interface ScoredOffer {
+  offer: Offer
+  ev: EvResult | null
+}
+
+/** Content hashes per source, so an unchanged page skips the AI call. Not in the shared migrations: only the scanner reads it. */
+export async function startScan(db: D1Database, startedAt: string): Promise<number> {
+  const row = await db.prepare('INSERT INTO scans (started_at) VALUES (?) RETURNING id').bind(startedAt).first<{ id: number }>()
+  if (!row) throw new Error('could not record scan start')
+  return row.id
+}
+
+export async function finishScan(
+  db: D1Database,
+  id: number,
+  summary: { finishedAt: string; sources: number; offers: number; errors: { source: string; error: string }[] },
+): Promise<void> {
+  await db
+    .prepare('UPDATE scans SET finished_at = ?, sources = ?, offers = ?, errors = ? WHERE id = ?')
+    .bind(summary.finishedAt, summary.sources, summary.offers, JSON.stringify(summary.errors), id)
+    .run()
+}
+
+export async function storedHash(db: D1Database, source: string): Promise<string | null> {
+  const row = await db.prepare('SELECT content_hash FROM scan_sources WHERE name = ?').bind(source).first<{ content_hash: string }>()
+  return row?.content_hash ?? null
+}
+
+export async function saveHash(db: D1Database, source: string, hash: string, now: string): Promise<void> {
+  await db
+    .prepare(
+      'INSERT INTO scan_sources (name, content_hash, checked_at) VALUES (?, ?, ?) ON CONFLICT(name) DO UPDATE SET content_hash = excluded.content_hash, checked_at = excluded.checked_at',
+    )
+    .bind(source, hash, now)
+    .run()
+}
+
+export async function activeOffers(db: D1Database, operator: string): Promise<Offer[]> {
+  const { results } = await db.prepare('SELECT data FROM offers WHERE operator = ? AND active = 1').bind(operator).all<{ data: string }>()
+  return results.map((r) => JSON.parse(r.data) as Offer)
+}
+
+/**
+ * Writes one source's offers as active and seen now, then marks the operator's other offers
+ * inactive. Only called after the source was read successfully, so a failed fetch never
+ * hides offers.
+ */
+export async function replaceOperatorOffers(db: D1Database, operator: string, scored: ScoredOffer[], now: string): Promise<void> {
+  const upsert = db.prepare(
+    `INSERT INTO offers (id, operator, data, ev, ev_value, first_seen, last_seen, active) VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+     ON CONFLICT(id) DO UPDATE SET operator = excluded.operator, data = excluded.data, ev = excluded.ev,
+       ev_value = excluded.ev_value, last_seen = excluded.last_seen, active = 1`,
+  )
+  const statements = scored.map(({ offer, ev }) =>
+    upsert.bind(offer.id, operator, JSON.stringify(offer), ev ? JSON.stringify(ev) : null, ev?.ev ?? null, now, now),
+  )
+  statements.push(db.prepare('UPDATE offers SET active = 0 WHERE operator = ? AND active = 1 AND last_seen < ?').bind(operator, now))
+  for (let i = 0; i < statements.length; i += BATCH) await db.batch(statements.slice(i, i + BATCH))
+}
