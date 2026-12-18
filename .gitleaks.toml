@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+# The Cloudflare Access application AUD tag is a public identifier, not a secret:
+# Access puts it in every login redirect URL, and the API checks tokens against it.
+[[allowlists]]
+description = "Cloudflare Access AUD tag in wrangler.toml"
+paths = ['''^wrangler\.toml$''']
+regexes = ['''aa80d23af85a5fbc335dbfd31169ea047c251ca78dfbe297893d6d58111b5f9e''']
