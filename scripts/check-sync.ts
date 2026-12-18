@@ -34,12 +34,13 @@ const links = new Set(
 // whether the DOI resolves instead of fetching the article.
 const probe = (url: string) => url.replace('https://doi.org/', 'https://doi.org/api/handles/')
 
-// A runner's network drops the odd request ("fetch failed"), so a link only
-// counts as broken after it fails twice. A timeout is not a failure of the
-// link: a slow or runner-throttling host (the Liverpool repository answers in
-// under a second from elsewhere) never says the page is gone, so it is skipped.
+// Only an HTTP answer says a page is gone. A request that never gets one (a
+// dropped connection, a timeout, a host that refuses CI runners, as the
+// Liverpool repository does) says nothing about the link, so after two tries it
+// is reported as a warning and does not fail the job.
+const unreachable: string[] = []
+
 async function checkLink(url: string) {
-  let failure = ''
   for (const attempt of [1, 2]) {
     try {
       const response = await fetch(probe(url), { redirect: 'follow', signal: AbortSignal.timeout(20_000) })
@@ -48,18 +49,13 @@ async function checkLink(url: string) {
       if ([404, 410].includes(response.status) || response.status >= 500) problems.push(`${url} returns ${response.status}`)
       return
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'TimeoutError') {
-        // A timeout after a real failure still leaves that failure standing.
-        if (failure) problems.push(failure)
-        return
-      }
-      failure = `${url} failed: ${String(error)}`
-      if (attempt === 2) problems.push(failure)
+      if (attempt === 2) unreachable.push(`${url} unreachable: ${String(error)}`)
     }
   }
 }
 
 Promise.all([...links].map(checkLink)).then(() => {
+  for (const warning of unreachable) console.warn(`::warning::${warning}`)
   if (problems.length) {
     console.log(problems.map((problem) => `- ${problem}`).join('\n'))
     process.exit(1)
