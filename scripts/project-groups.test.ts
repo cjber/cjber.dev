@@ -34,6 +34,18 @@ test('a project listed twice is reported', () => {
   ])
 })
 
+test('a duplicate missing project reports its missing repository once, even with a display name', () => {
+  assert.deepEqual(
+    projectGroupProblems(
+      repos,
+      [...groups, { name: 'One', projects: ['gone'] }, { name: 'Two', projects: ['gone'] }],
+      { ...names, gone: 'Gone' },
+      [],
+    ),
+    ['lib/projects.ts lists gone more than once', 'lib/projects.ts lists gone, which is not a public repository'],
+  )
+})
+
 test('a project listed in a group and excluded is reported', () => {
   assert.deepEqual(projectGroupProblems(repos, groups, {}, ['keeper']), [
     'lib/projects.ts lists keeper in a group even though it is excluded',
