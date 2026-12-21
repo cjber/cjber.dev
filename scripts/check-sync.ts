@@ -4,15 +4,12 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import snapshot from '../lib/open-source.json'
-import { GROUPS } from '../lib/projects'
+import { EXCLUDED, GROUPS, PROJECT_NAMES } from '../lib/projects'
+import { projectGroupProblems } from './project-groups'
 
-const problems: string[] = []
+const problems: string[] = [...projectGroupProblems(snapshot.repositories, GROUPS, PROJECT_NAMES, EXCLUDED)]
 
 const repositories = new Map(snapshot.repositories.map((repo) => [repo.name.split('/')[1], repo]))
-const grouped = new Set(GROUPS.flatMap((group) => group.projects))
-for (const name of grouped) {
-  if (!repositories.has(name)) problems.push(`lib/projects.ts lists ${name}, which is not a public repository`)
-}
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:27:53.218Z",
+  "generatedAt": "2026-12-21T04:42:38.955Z",
   "username": "cjber",
   "repositories": [
     {
@@ -81,27 +81,9 @@
       "archived": true
     },
     {
-      "name": "cjber/class-zenith-weapons",
-      "url": "https://github.com/cjber/class-zenith-weapons",
-      "description": "tModLoader mod adding a Zenith-style endgame weapon for each damage class: melee, ranged, magic and summon.",
-      "archived": false
-    },
-    {
       "name": "cjber/classic-structure-swap",
       "url": "https://github.com/cjber/classic-structure-swap",
       "description": "Pre-1.14 style villages for modern Minecraft, in five biomes",
-      "archived": false
-    },
-    {
-      "name": "cjber/clearsight-glasses",
-      "url": "https://github.com/cjber/clearsight-glasses",
-      "description": "Minecraft glasses that clear blindness in a Trinkets slot and let operators set sight distance per player.",
-      "archived": false
-    },
-    {
-      "name": "cjber/co-op-wedding-guests",
-      "url": "https://github.com/cjber/co-op-wedding-guests",
-      "description": "Stardew Valley SMAPI mod: co-op friends attend your wedding as guests",
       "archived": false
     },
     {
@@ -129,18 +111,6 @@
       "archived": false
     },
     {
-      "name": "cjber/dynamic-economy",
-      "url": "https://github.com/cjber/dynamic-economy",
-      "description": "Stardew Valley SMAPI mod: supply and demand pricing, seasonal prices, daily market trends and shortage-limited shop stock",
-      "archived": false
-    },
-    {
-      "name": "cjber/echo-weapons",
-      "url": "https://github.com/cjber/echo-weapons",
-      "description": "tModLoader mod: shimmer boss-drop weapons into cosmetic, functionally identical echo versions and back.",
-      "archived": false
-    },
-    {
       "name": "cjber/enemy-minion-conversion",
       "url": "https://github.com/cjber/enemy-minion-conversion",
       "description": "Terraria tModLoader mod that lets ordinary enemies fight for you as minions",
@@ -162,12 +132,6 @@
       "name": "cjber/field-guide-forever",
       "url": "https://github.com/cjber/field-guide-forever",
       "description": "A cosmetic creature catalogue for WoW: Forever: track kills and the bronze, silver, gold and shiny spawns you meet zone by zone",
-      "archived": false
-    },
-    {
-      "name": "cjber/flying-truffle-pigs",
-      "url": "https://github.com/cjber/flying-truffle-pigs",
-      "description": "Stardew Valley SMAPI mod: a cursed pig grows wings, flies away and returns each night with white truffles and fish",
       "archived": false
     },
     {
@@ -210,12 +174,6 @@
       "name": "cjber/gravekeeper-npc",
       "url": "https://github.com/cjber/gravekeeper-npc",
       "description": "Terraria tModLoader mod: a Gravekeeper town NPC who sells the loot of enemies you have slain",
-      "archived": false
-    },
-    {
-      "name": "cjber/ground-aoe-forever",
-      "url": "https://github.com/cjber/ground-aoe-forever",
-      "description": "Cast ground-targeted AoE spells from one key, aiming with the camera and restoring your view.",
       "archived": false
     },
     {
@@ -297,6 +255,12 @@
       "archived": false
     },
     {
+      "name": "cjber/mineheim",
+      "url": "https://github.com/cjber/mineheim",
+      "description": "A Valheim-style survival modpack for Minecraft 26.1.2 on Fabric",
+      "archived": false
+    },
+    {
       "name": "cjber/mythic-villages",
       "url": "https://github.com/cjber/mythic-villages",
       "description": "Cultural villages with mythic creatures, trades and items for Minecraft on Fabric",
@@ -318,12 +282,6 @@
       "name": "cjber/npc-meetup",
       "url": "https://github.com/cjber/npc-meetup",
       "description": "Stardew Valley SMAPI mod: ask a villager to meet you at a chosen place, day and time",
-      "archived": false
-    },
-    {
-      "name": "cjber/obsolete-mod-scanner",
-      "url": "https://github.com/cjber/obsolete-mod-scanner",
-      "description": "Stardew Valley SMAPI mod that finds obsolete, replaced, duplicate, broken and unused mods and moves them out of your Mods folder",
       "archived": false
     },
     {
@@ -357,12 +315,6 @@
       "archived": false
     },
     {
-      "name": "cjber/recipe-scout-forever",
-      "url": "https://github.com/cjber/recipe-scout-forever",
-      "description": "Nearby profession recipe sources and waypoints for World of Warcraft: Forever.",
-      "archived": false
-    },
-    {
       "name": "cjber/reddit-connectivity",
       "url": "https://github.com/cjber/reddit-connectivity",
       "description": "Mapping Cognitive Place Connectivity within the United Kingdom through Online Discussion on Reddit",
@@ -384,12 +336,6 @@
       "name": "cjber/regional-resources",
       "url": "https://github.com/cjber/regional-resources",
       "description": "Fabric mod for Minecraft 1.21.1 that locks ores and wild crops to seeded chunk regions.",
-      "archived": false
-    },
-    {
-      "name": "cjber/restaurant-orders",
-      "url": "https://github.com/cjber/restaurant-orders",
-      "description": "Stardew Valley mod: Rosa the restaurant chef gives daily dish orders to cook and deliver for gold and friendship.",
       "archived": false
     },
     {
@@ -429,15 +375,27 @@
       "archived": false
     },
     {
-      "name": "cjber/soapy-boots",
-      "url": "https://github.com/cjber/soapy-boots",
-      "description": "tModLoader mod for Terraria: Soapy Boots accessories that accelerate gradually to a high top speed and slide when stopping",
-      "archived": false
-    },
-    {
       "name": "cjber/stillborough",
       "url": "https://github.com/cjber/stillborough",
       "description": "Empty cities, abandoned farms, machetes and hatchets for Minecraft on Fabric.",
+      "archived": false
+    },
+    {
+      "name": "cjber/terraria-builders-kit",
+      "url": "https://github.com/cjber/terraria-builders-kit",
+      "description": "Building and wiring tools for Terraria",
+      "archived": false
+    },
+    {
+      "name": "cjber/terraria-qol",
+      "url": "https://github.com/cjber/terraria-qol",
+      "description": "Interface and quality of life options for Terraria in one mod",
+      "archived": false
+    },
+    {
+      "name": "cjber/terraria-tweaks",
+      "url": "https://github.com/cjber/terraria-tweaks",
+      "description": "Small gameplay rule changes for Terraria, each switchable",
       "archived": false
     },
     {
@@ -447,21 +405,9 @@
       "archived": true
     },
     {
-      "name": "cjber/tilt-shift-god-rays",
-      "url": "https://github.com/cjber/tilt-shift-god-rays",
-      "description": "Stardew Valley SMAPI mod: procedural tilt-shift, god rays, water shimmer and 3-D perspective screen effects",
-      "archived": false
-    },
-    {
       "name": "cjber/tradewind-forever",
       "url": "https://github.com/cjber/tradewind-forever",
       "description": "Crafting profit list across all your WoW: Forever characters",
-      "archived": false
-    },
-    {
-      "name": "cjber/trick-or-treat-candy-hunt",
-      "url": "https://github.com/cjber/trick-or-treat-candy-hunt",
-      "description": "A Stardew Valley mod that adds a Spirit's Eve trick-or-treat candy hunt event in Pelican Town.",
       "archived": false
     },
     {
@@ -493,12 +439,6 @@
       "url": "https://github.com/cjber/ukroutes",
       "description": "This project uses networkx to estimate drive times from source nodes to destination nodes on the UK road network.",
       "archived": true
-    },
-    {
-      "name": "cjber/unit-layout-forever",
-      "url": "https://github.com/cjber/unit-layout-forever",
-      "description": "Keeps the game's unit frames in a compact, non-overlapping layout for WoW: Forever.",
-      "archived": false
     },
     {
       "name": "cjber/uolrmarkdown",
