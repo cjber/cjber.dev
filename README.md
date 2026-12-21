@@ -1,6 +1,6 @@
 # cjber.dev
 
-Source for my personal site, [cjber.dev](https://cjber.dev). Next.js, deployed on Cloudflare Workers.
+Source for my personal site, [cjber.dev](https://cjber.dev). Next.js, deployed on Cloudflare Pages.
 
 ```bash
 npm install
