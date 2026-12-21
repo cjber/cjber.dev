@@ -18,15 +18,24 @@ test('a grouped repository missing from the snapshot is reported', () => {
   ])
 })
 
-test('a product name with no group is reported as dead', () => {
+test('a display name for an ungrouped snapshot repository is allowed', () => {
+  assert.deepEqual(projectGroupProblems([...repos, { name: 'cjber/other' }], groups, { ...names, other: 'Other' }, []), [])
+})
+
+test('a product name missing from the snapshot is reported as dead', () => {
   assert.deepEqual(projectGroupProblems(repos, groups, { ...names, stale: 'Stale' }, []), [
-    'lib/projects.ts names stale, which is in no group',
+    'lib/projects.ts names stale, which is not a public repository',
   ])
 })
 
-test('a project listed twice or in a group and excluded is reported', () => {
-  assert.deepEqual(
-    projectGroupProblems(repos, [...groups, { name: 'Again', projects: ['keeper'] }], names, ['keeper']),
-    ['lib/projects.ts lists keeper more than once', 'lib/projects.ts lists keeper in a group even though it is excluded'],
-  )
+test('a project listed twice is reported', () => {
+  assert.deepEqual(projectGroupProblems(repos, [...groups, { name: 'Again', projects: ['keeper'] }], {}, []), [
+    'lib/projects.ts lists keeper more than once',
+  ])
+})
+
+test('a project listed in a group and excluded is reported', () => {
+  assert.deepEqual(projectGroupProblems(repos, groups, {}, ['keeper']), [
+    'lib/projects.ts lists keeper in a group even though it is excluded',
+  ])
 })
