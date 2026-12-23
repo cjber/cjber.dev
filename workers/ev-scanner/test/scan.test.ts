@@ -9,7 +9,7 @@ const terms =
 const page = `<html><body><p>${terms}</p><p>${'Play responsibly. '.repeat(100)}</p></body></html>`
 
 const offer: RawOffer = {
-  title: '100% up to £50', kind: 'deposit_match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
+  title: '100% up to £50', depositRequired: true, reward: 'match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
   freeSpinsCount: null, freeSpinsValue: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
   wageringMultiplier: 10, wageringOn: 'bonus', noWageringQuote: null, bonusType: 'non_sticky', maxBet: 5, maxCashout: null,
   expiryDays: 30, eligibleGames: null, excludedGames: null, products: ['casino'], slotWeightingPct: 100, ukgcLicence: null,
