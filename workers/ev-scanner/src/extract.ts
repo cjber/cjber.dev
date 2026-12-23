@@ -104,7 +104,7 @@ Rules:
 - excludedAs: the group the offer belongs to, null when it is in none. sports_betting; live_casino_table_or_bingo (bonuses for live casino, table games or bingo rather than slots); tournament (poker or slot tournaments); random_prize (prize draws, and free games or wheels where chance decides whether the customer gets the reward or how much of it; a stated number of free spins every qualifying customer gets is not in this group); refer_a_friend (any reward that needs a referral, for the referrer or the friend); in_shop; existing_customers_without_deposit (offers for existing customers that need no deposit decision); outside_great_britain (priced in another currency, or scoped by the page to customers under a licence other than Great Britain's).
 - Spins given without a deposit and spins that need a deposit are separate offers, even when one promotion lists both.
 - depositRequired: true when the customer must deposit, or stake their own money, to receive the reward; false when the text gives the reward without either; null when the text does not say.
-- reward: match (a % of the deposit paid as bonus funds), spins (free spins), money (a fixed amount of bonus funds or cash), cashback (share of losses returned).
+- reward: match (bonus funds worth a % of the deposit, such as 100% up to £25), spins (free spins), money (a fixed amount of bonus funds or cash that is not a % of the deposit), cashback (share of losses returned).
 - minDeposit is the smallest deposit that qualifies. It is null when none is given, when any deposit qualifies, and when depositRequired is false. A minimum the terms set for every deposit bonus applies to each offer that gives none of its own.
 - qualifyingStake is what the customer must stake to receive the reward, in GBP. "Deposit and wager £10 to get 50 spins" or "wager your £10 deposit 1x to receive the spins" is qualifyingStake 10 with no wagering multiplier: wageringMultiplier is only what must be wagered after receiving the reward, before the reward or its winnings can be withdrawn.
 - wageringMultiplier is the number before the x. wageringOn says what it multiplies: deposit (the deposit alone), bonus, deposit_plus_bonus (only when the text says both), winnings (spin winnings), or none for no wagering (multiplier 0). Staking the deposit to unlock the reward is a qualifying condition, not wagering on the reward: when the winnings then carry no wagering, it is 0 and none.
@@ -208,7 +208,8 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   if (!title) return { dropped: 'no title' }
   const drop = (reason: string): Validated => ({ dropped: [`${title}: ${reason}.`, ...warnings].join(' ') })
   if (raw.excludedAs) return drop(`not scored (${raw.excludedAs})`)
-  const reward = REWARDS.find((r) => r === raw.reward)
+  // Bonus funds worth a stated % of the deposit are a match, though the model at times reports them as money.
+  const reward = raw.reward === 'money' && raw.matchPercent ? 'match' : REWARDS.find((r) => r === raw.reward)
   if (!reward) return drop(`unknown reward ${String(raw.reward)}`)
 
   let minDeposit = field('minDeposit', raw.minDeposit, 0, 1000)

@@ -163,6 +163,8 @@ test('an offer in an excluded group is dropped', () => {
 })
 
 test('a fixed bonus for a deposit is dropped', () => {
+  const match = toOffer(raw({ reward: 'money' }), source, text, now)
+  assert.ok('offer' in match && match.offer.kind === 'deposit_match', JSON.stringify(match))
   const v = toOffer(raw({ reward: 'money', matchPercent: null }), source, text, now)
   assert.ok('dropped' in v && v.dropped.includes('not scored'), JSON.stringify(v))
 })
