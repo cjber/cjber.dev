@@ -95,7 +95,7 @@ test('rawTerms keeps only sentences that appear in the page', () => {
 
 test('a stated multiplier is never overridden to no wagering', () => {
   assert.ok('dropped' in toOffer(raw({ wageringOn: 'none' }), source, text, now))
-  const quoted = raw({ wageringOn: 'none', noWageringQuote: 'Spin winnings are paid in cash with no wagering requirements.' })
+  const quoted = raw({ wageringOn: 'none', noWageringQuote: 'spin winnings are paid in cash with no wagering requirements.' })
   assert.ok('dropped' in toOffer(quoted, source, text, now))
 })
 

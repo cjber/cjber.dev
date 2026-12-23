@@ -115,10 +115,10 @@ test('offers that all fail validation count as an empty extraction', async () =>
   assert.equal([...db.offers.values()].filter((o) => o.active).length, 1)
 })
 
-test('an empty extraction with no active offers is not an error and is not hashed', async () => {
+test('an empty extraction with no active offers is an error and is not hashed', async () => {
   aiOffers = []
   const { results } = await runScan(env(), [SOURCE])
-  assert.equal(results[0].error, undefined)
+  assert.match(results[0].error ?? '', /no valid offers extracted/)
   assert.equal(results[0].offers, 0)
   assert.equal(db.hashes.size, 0)
 })

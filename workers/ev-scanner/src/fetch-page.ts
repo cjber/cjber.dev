@@ -1,9 +1,10 @@
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
 
-// A promotions page that returns less readable text than this is a JS shell, a consent
-// wall or a bot challenge: real promotion pages checked for the source list all exceed it.
-const MIN_TEXT = 1500
+// A plain fetch shorter than this may be a JS shell, consent wall or bot challenge, so
+// Browser Run is tried too and the longer text wins. Length never rejects a page.
+const SHORT_TEXT = 1500
+const MAX_SESSIONS = 10
 const FETCH_TIMEOUT_MS = 30000
 // Far above any real promotions page; stops a runaway or endless body exhausting memory.
 const MAX_HTML_BYTES = 5_000_000
@@ -72,24 +73,49 @@ async function plainFetch(url: string): Promise<{ text: string; problem?: string
   })
   if (!res.ok) return { text: '', problem: `HTTP ${res.status}` }
   const text = htmlToText(await readCapped(res, MAX_HTML_BYTES))
-  return text.length < MIN_TEXT ? { text, problem: `only ${text.length} chars of text` } : { text }
+  return text.length < SHORT_TEXT ? { text, problem: `only ${text.length} chars of text` } : { text }
 }
 
+/**
+ * Visible text of a page rendered from Great Britain. Browser Run picks each session's egress
+ * country, and operators serve other countries another market's offers, so a session that is not
+ * in GB is discarded before it visits the operator.
+ */
 async function browserFetch(browser: BrowserRun, url: string): Promise<string> {
   const code = `async ({ page }) => {
-    await page.goto(${JSON.stringify(url)}, { waitUntil: 'networkidle2', timeout: 45000 })
-    return await page.evaluate(() => document.body.innerText)
+    const trace = await page.goto('https://www.cloudflare.com/cdn-cgi/trace', { timeout: 10000 })
+    const country = (await trace.text()).match(/^loc=(.*)$/m)?.[1]
+    if (country !== 'GB') return { country }
+    const res = await page.goto(${JSON.stringify(url)}, { waitUntil: 'networkidle2', timeout: 25000 })
+    if (res && !res.ok()) throw new Error('page returned HTTP ' + res.status())
+    // Offers often render after the network goes quiet: read once the text has held for 3 s.
+    let text = ''
+    let changed = Date.now()
+    const deadline = changed + 20000
+    while (Date.now() < deadline && (!text || Date.now() - changed < 3000)) {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const next = await page.evaluate(() => document.body?.innerText ?? '')
+      if (next !== text) {
+        text = next
+        changed = Date.now()
+      }
+    }
+    return { country, text }
   }`
-  const res = await browser.script(code, { library: 'puppeteer', timeout: 60000, keepAlive: 10000 })
-  const session = res.headers.get('cf-browser-session-id')
-  try {
-    if (!res.ok) throw new Error(`browser HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`)
-    const body = (await res.json()) as { success?: boolean; result?: unknown }
-    if (!body.success || typeof body.result !== 'string') throw new Error('browser script returned no text')
-    return normalise(body.result)
-  } finally {
-    if (session) await browser.closeSession(session).catch(() => undefined)
+  const countries: string[] = []
+  while (countries.length < MAX_SESSIONS) {
+    const res = await browser.script(code, { library: 'puppeteer', timeout: 60000, keepAlive: 10000 })
+    const session = res.headers.get('cf-browser-session-id')
+    try {
+      if (!res.ok) throw new Error(`browser HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`)
+      const { result } = (await res.json()) as { result?: { country?: string; text?: string } }
+      if (result?.country === 'GB') return normalise(result.text ?? '')
+      countries.push(result?.country ?? 'unknown')
+    } finally {
+      if (session) await browser.closeSession(session).catch(() => undefined)
+    }
   }
+  throw new Error(`no GB browser session in ${MAX_SESSIONS} tries: ${countries.join(', ')}`)
 }
 
 export interface Page {
@@ -99,18 +125,19 @@ export interface Page {
 
 /**
  * Text of a page, capped at maxChars. Plain fetch first unless the source needs a browser;
- * a failed or near-empty plain fetch falls back to Browser Run.
+ * a failed or short plain fetch also tries Browser Run, and the longer text is kept.
  */
 export async function fetchPage(browser: BrowserRun, url: string, useBrowser: boolean, maxChars: number): Promise<Page> {
-  let problem = 'source needs a browser'
+  let plain: { text: string; problem?: string } = { text: '', problem: 'source needs a browser' }
   if (!useBrowser) {
-    const plain = await plainFetch(url).catch((e: unknown) => ({ text: '', problem: String(e) }))
+    plain = await plainFetch(url).catch((e: unknown) => ({ text: '', problem: String(e) }))
     if (!plain.problem) return { text: plain.text.slice(0, maxChars), via: 'fetch' }
-    problem = plain.problem
   }
   const text = await browserFetch(browser, url).catch((e: unknown) => {
-    throw new Error(`${problem}; ${e instanceof Error ? e.message : String(e)}`)
+    throw new Error(`${plain.problem}; ${e instanceof Error ? e.message : String(e)}`)
   })
-  if (text.length < MIN_TEXT) throw new Error(`${problem}; browser got only ${text.length} chars of text`)
-  return { text: text.slice(0, maxChars), via: 'browser' }
+  if (!text && !plain.text) throw new Error(`${plain.problem}; browser got no text`)
+  return plain.text.length > text.length
+    ? { text: plain.text.slice(0, maxChars), via: 'fetch' }
+    : { text: text.slice(0, maxChars), via: 'browser' }
 }

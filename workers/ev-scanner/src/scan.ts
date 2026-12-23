@@ -66,13 +66,13 @@ async function scanSource(env: Env, source: Source): Promise<SourceResult> {
     }
     scored = [...byId.values()].map(score)
   }
-  // An empty extraction is never cached, and when the operator had live offers it is treated
-  // as a failed read, so a model miss or an over-strict check cannot retire real offers.
+  // An empty extraction is always an error, so a broken source shows in the scan row. It is never
+  // cached and never retires active offers, which a model miss would otherwise do.
   if (!scored.length) {
-    if ((await activeOffers(env.EV_DB, source.name)).length) {
-      throw new Error(`no valid offers extracted; kept the active ones${dropped.length ? `. Dropped: ${dropped.join(' ')}` : ''}`)
-    }
-    return { source: source.name, via: promo.via, offers: 0, dropped }
+    const parts = ['no valid offers extracted']
+    if ((await activeOffers(env.EV_DB, source.name)).length) parts.push('kept the active ones')
+    if (dropped.length) parts.push(`Dropped: ${dropped.join(' ')}`)
+    throw new Error(parts.join('; '))
   }
   await replaceOperatorOffers(env.EV_DB, source.name, scored, now)
   await saveHash(env.EV_DB, source.name, hash, now)
