@@ -7,6 +7,8 @@ export const EXTRACTOR_VERSION = 5
 
 /** What the offer pays. The model reports this and depositRequired separately; toOffer derives the offer's kind from them. */
 const REWARDS = ['match', 'spins', 'money', 'cashback'] as const
+/** Offers this site does not score. The model names the group rather than leaving the offer out, which it does unreliably. */
+const EXCLUDED = ['sports_betting', 'live_casino_table_or_bingo', 'tournament', 'random_prize', 'refer_a_friend', 'in_shop', 'existing_customers_without_deposit', 'outside_great_britain'] as const
 const BASES: WageringBase[] = ['bonus', 'deposit', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 const PRODUCTS: Offer['products'] = ['casino', 'betting', 'bingo', 'lottery', 'poker']
@@ -16,6 +18,7 @@ const ASSUMED_TERM_CONFIDENCE = 0.6
 /** One offer as the model returns it: flat, every key present, null when the text does not say. */
 export interface RawOffer {
   title: string | null
+  excludedAs: string | null
   depositRequired: boolean | null
   reward: string | null
   newCustomersOnly: boolean | null
@@ -50,6 +53,7 @@ const strList = { type: ['array', 'null'], items: { type: 'string' } }
 
 const OFFER_PROPERTIES = {
   title: str,
+  excludedAs: { type: ['string', 'null'], enum: [...EXCLUDED, null] },
   depositRequired: { type: ['boolean', 'null'] },
   reward: { type: ['string', 'null'], enum: [...REWARDS, null] },
   newCustomersOnly: { type: ['boolean', 'null'] },
@@ -96,11 +100,12 @@ const SYSTEM = `You read UK online casino promotion pages and their terms and re
 
 Rules:
 - Only report numbers written in the text. If a term is not stated, return null for it. Never guess, estimate or use typical values.
-- Money is GBP. 10p is 0.1, and so is 0.10p or £0.10p, a common misprint of £0.10, never 0.001. Skip offers priced in another currency or only for customers outside Great Britain.
+- Money is GBP. 10p is 0.1. Text such as 0.10p or £0.10p is a common misprint of £0.10, so it is also 0.1.
+- excludedAs: the group the offer belongs to, null when it is in none. sports_betting; live_casino_table_or_bingo (bonuses for live casino, table games or bingo rather than slots); tournament (poker or slot tournaments); random_prize (prize draws, and free games or wheels where chance decides whether the customer gets the reward or how much of it; a stated number of free spins every qualifying customer gets is not in this group); refer_a_friend (any reward that needs a referral, for the referrer or the friend); in_shop; existing_customers_without_deposit (offers for existing customers that need no deposit decision); outside_great_britain (priced in another currency, or scoped by the page to customers under a licence other than Great Britain's).
 - Spins given without a deposit and spins that need a deposit are separate offers, even when one promotion lists both.
 - depositRequired: true when the customer must deposit, or stake their own money, to receive the reward; false when the text gives the reward without either; null when the text does not say.
 - reward: match (a % of the deposit paid as bonus funds), spins (free spins), money (a fixed amount of bonus funds or cash), cashback (share of losses returned).
-- minDeposit is the smallest deposit that qualifies. It is null when none is given, when any deposit qualifies, and when depositRequired is false.
+- minDeposit is the smallest deposit that qualifies. It is null when none is given, when any deposit qualifies, and when depositRequired is false. A minimum the terms set for every deposit bonus applies to each offer that gives none of its own.
 - qualifyingStake is what the customer must stake to receive the reward, in GBP. "Deposit and wager £10 to get 50 spins" or "wager your £10 deposit 1x to receive the spins" is qualifyingStake 10 with no wagering multiplier: wageringMultiplier is only what must be wagered after receiving the reward, before the reward or its winnings can be withdrawn.
 - wageringMultiplier is the number before the x. wageringOn says what it multiplies: deposit (the deposit alone), bonus, deposit_plus_bonus (only when the text says both), winnings (spin winnings), or none for no wagering (multiplier 0). Staking the deposit to unlock the reward is a qualifying condition, not wagering on the reward: when the winnings then carry no wagering, it is 0 and none.
 - noWageringQuote: only when the text says the offer has no wagering or pays its winnings as cash; copy the few consecutive words that say so, character for character. Never join passages with an ellipsis, and never complete or reword them. Otherwise null.
@@ -113,7 +118,7 @@ Rules:
 - ukgcLicence is the Gambling Commission account number if printed.
 - rawTerms quotes verbatim the sentences the numbers came from, at most 1500 characters.
 - confidence is 0-1: how sure you are that every number is right.
-- Skip sports betting offers, bonuses for live casino, table games or bingo rather than slots, poker tournaments, prize draws, refer-a-friend rewards, in-shop offers, free games or wheels whose prize is random, offers for existing customers that need no deposit decision, and terms the page scopes to customers under a licence other than Great Britain's. Return {"offers": []} if there are none.`
+- Return {"offers": []} if there are none.`
 
 export function buildMessages(source: Source, promoText: string, termsText: string | undefined) {
   const parts = [`Operator: ${source.name}`, `Promotions page (${source.url}):`, promoText]
@@ -202,6 +207,7 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, 200) : ''
   if (!title) return { dropped: 'no title' }
   const drop = (reason: string): Validated => ({ dropped: [`${title}: ${reason}.`, ...warnings].join(' ') })
+  if (raw.excludedAs) return drop(`not scored (${raw.excludedAs})`)
   const reward = REWARDS.find((r) => r === raw.reward)
   if (!reward) return drop(`unknown reward ${String(raw.reward)}`)
 
