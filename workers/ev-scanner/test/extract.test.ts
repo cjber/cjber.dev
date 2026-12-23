@@ -131,6 +131,15 @@ test('a multiplier on the deposit unlocks the spins, so their winnings need thei
 
   const unstated = toOffer({ ...spins, noWageringQuote: null }, source, text, now)
   assert.ok('dropped' in unstated && unstated.dropped.includes('wagering not stated'), JSON.stringify(unstated))
+
+  // the stake is still reported when the model gives only the multiplier
+  const noStake = toOffer({ ...spins, minDeposit: 10, qualifyingStake: null, wageringMultiplier: 10 }, source, text, now)
+  assert.ok('offer' in noStake && noStake.offer.warnings.some((s) => s.includes('needs £100 staked first')), JSON.stringify(noStake))
+})
+
+test('a no-deposit offer cannot have its wagering on a deposit', () => {
+  const v = toOffer(raw({ kind: 'no_deposit', minDeposit: null, matchPercent: null, wageringOn: 'deposit' }), source, text, now)
+  assert.ok('dropped' in v && v.dropped.includes('wagering base not stated'), JSON.stringify(v))
 })
 
 test('a no-deposit offer with no reward is dropped', () => {

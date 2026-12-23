@@ -198,6 +198,11 @@ function turnoverFor(offer: Offer, deposit: number, bonus: number): number {
   return (multiplier * base * 100) / offer.slotWeightingPct
 }
 
+/** the deposit itself has to be wagered, so it is played with the reward instead of staying withdrawable */
+function wagersDeposit(offer: Offer): boolean {
+  return offer.wagering.on === 'deposit' || offer.wagering.on === 'deposit_plus_bonus'
+}
+
 function isSpinsOffer(offer: Offer): boolean {
   return offer.kind === 'free_spins' || offer.kind === 'no_wager_spins' || (offer.kind === 'no_deposit' && !!offer.freeSpins)
 }
@@ -235,7 +240,7 @@ function buildSim(offer: Offer, plan: Plan, spinSlot: Slot): Sim {
       let won = 0
       for (let i = 0; i < fs.count; i++) won += fs.valuePerSpin * spin(sp, rng())
       const T = noWager ? 0 : turnoverFor(offer, D, won)
-      const locksDeposit = offer.wagering.on === 'deposit_plus_bonus'
+      const locksDeposit = wagersDeposit(offer)
       reset(T === 0 ? 0 : locksDeposit ? D + won : won, T)
       run.spins = fs.count
       run.noise = won - fs.count * fs.valuePerSpin * sp.rtp
@@ -450,8 +455,10 @@ function stopRules(offer: Offer, plan: Plan, slotName: string, turnover: number,
     if (offer.kind !== 'no_deposit') rules.push(`Deposit ${gbp(D)} to unlock the spins.`)
     rules.push(`Play the ${fs.count} spins at ${gbp(fs.valuePerSpin)} on ${spinSlot === GENERIC_SLOT ? fs.game ?? 'the game they are credited on' : spinSlot.name}.`)
     if (turnoverFor(offer, D, 1) > 0 && offer.kind !== 'no_wager_spins') {
-      rules.push(`Play the winnings on ${how} until ${offer.wagering.multiplier}x the winnings is wagered, then withdraw${capText}.`)
-      rules.push('Stop if the bonus balance hits zero.')
+      const funds = wagersDeposit(offer) ? 'deposit and winnings' : 'winnings'
+      const base = offer.wagering.on === 'deposit' ? 'deposit' : funds
+      rules.push(`Play the ${funds} on ${how} until ${offer.wagering.multiplier}x the ${base} is wagered, then withdraw${capText}.`)
+      rules.push('Stop if the balance hits zero.')
     } else {
       rules.push(`Withdraw the winnings${capText}.`)
     }
@@ -520,7 +527,7 @@ export function evaluateOffer(offer: Offer, opts: EvOptions): EvResult {
   if (offer.kind === 'cashback' && offer.cashback?.max === undefined && opts.deposit === undefined) {
     notes.push(`Cashback has no cap: scored at deposits up to ${gbp(hi)}.`)
   }
-  if (isSpinsOffer(offer) && offer.kind !== 'no_deposit' && offer.wagering.on !== 'deposit_plus_bonus') {
+  if (isSpinsOffer(offer) && offer.kind !== 'no_deposit' && !wagersDeposit(offer)) {
     notes.push('Assumes the qualifying deposit stays withdrawable; terms that require it to be staked first cost about 4% of it on a 96% slot.')
   }
 

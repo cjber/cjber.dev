@@ -143,6 +143,15 @@ test('the deposit note only shows when the deposit stays withdrawable', () => {
   const note = (o: Offer) => evaluateOffer(o, { slots: SLOTS, seed: 4, sims: 200 }).notes.some((n) => n.includes('stays withdrawable'))
   assert.ok(note(spins))
   assert.ok(!note({ ...spins, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } }))
+  assert.ok(!note({ ...spins, wagering: { multiplier: 10, on: 'deposit' } }))
+})
+
+test('spins with wagering on the deposit put the deposit at risk', () => {
+  const spins: Offer = { ...base, kind: 'free_spins', minDeposit: 10, freeSpins: { count: 1, valuePerSpin: 0.1 }, wagering: { multiplier: 35, on: 'deposit' } }
+  const r = evaluateOffer(spins, { slots: SLOTS, seed: 4, sims: 500 })
+  assert.equal(r.turnover, 350)
+  assert.ok(r.ev < 0 && r.p10 === -10, JSON.stringify(r))
+  assert.ok(r.recommended.stopRules.some((s) => s.includes('until 35x the deposit is wagered')))
 })
 
 test('max bet is respected', () => {

@@ -214,11 +214,14 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const pageText = squash(sourceText)
   const on = BASES.find((b) => b === raw.wageringOn)
   const unlocksSpins = on === 'deposit' && (kind === 'free_spins' || kind === 'no_wager_spins')
-  const multiplier = raw.wageringMultiplier === 0 || unlocksSpins ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
+  const stated = raw.wageringMultiplier === 0 ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
+  const multiplier = unlocksSpins ? undefined : stated
+  const unlockStake = qualifyingStake ?? (unlocksSpins && stated !== undefined ? stated * minDeposit : undefined)
   let wagering: Offer['wagering']
   if (multiplier !== undefined) {
     if (kind === 'no_wager_spins') return drop(`no-wager spins but the page states ${multiplier}x wagering`)
-    if (!on || on === 'none') return drop('wagering base not stated')
+    // A no-deposit offer has no deposit to wager, so a multiplier on it would score as no wagering at all.
+    if (!on || on === 'none' || (on === 'deposit' && kind === 'no_deposit')) return drop('wagering base not stated')
     wagering = { multiplier, on }
   } else {
     // Case is ignored: a quote that starts mid-sentence is often given a new capital or loses one.
@@ -245,8 +248,8 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   if (kind === 'cashback' && !cashback) return drop('cashback percent not stated')
   if (kind === 'no_deposit' && !freeSpins && maxBonus === undefined) return drop('reward not stated')
 
-  if (qualifyingStake !== undefined) {
-    warnings.push(`The reward needs £${qualifyingStake} staked first; the EV leaves out the expected loss on that stake.`)
+  if (unlockStake) {
+    warnings.push(`The reward needs £${unlockStake} staked first; the EV leaves out the expected loss on that stake.`)
   }
 
   let bonusType = BONUS_TYPES.find((b) => b === raw.bonusType)

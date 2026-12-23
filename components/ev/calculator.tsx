@@ -73,6 +73,7 @@ const list = (value: string) => {
 }
 
 function toOffer(f: Form, base?: Offer): Offer {
+  if (f.kind === 'no_deposit' && f.wageringOn === 'deposit') throw new Error('A no-deposit offer has no deposit to wager: choose another wagering base')
   const spinCount = num(f.spinCount, 'Spin count')
   const cashbackPercent = num(f.cashbackPercent, 'Cashback %')
   return {

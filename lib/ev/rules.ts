@@ -41,7 +41,8 @@ export function complianceWarnings(offer: Offer): string[] {
   if (onBonus === null) {
     warnings.push(`Wagering is on deposit or deposit plus bonus with no match percent, so the 10x cap (${SR_CODE}) cannot be checked.`)
   } else if (onBonus > MAX_WAGERING_ON_BONUS) {
-    const how = offer.wagering.on === 'deposit_plus_bonus' ? ` (${offer.wagering.multiplier}x deposit plus bonus)` : ''
+    const { multiplier, on } = offer.wagering
+    const how = on === 'deposit_plus_bonus' ? ` (${multiplier}x deposit plus bonus)` : on === 'deposit' ? ` (${multiplier}x deposit)` : ''
     warnings.push(
       `Wagering of ${+onBonus.toFixed(1)}x the bonus funds${how} breaks the ${MAX_WAGERING_ON_BONUS}x cap (${SR_CODE}): the terms may be out of date or misread.`,
     )
