@@ -2,7 +2,8 @@ name = "ev-scanner"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Scan every 3 hours. The scheduled handler calls this Worker's own fetch handler
+# Scheduled scans are paused: the empty list removes the deployed trigger.
+# To resume, set crons = [] (every 3 hours). The scheduled handler calls this Worker's own fetch handler
 # through SELF so the scan runs under the placement hint below: placement does not
 # apply to scheduled handlers, and UK casino sites block non-UK traffic.
 [triggers]
