@@ -63,3 +63,12 @@ export async function replaceOperatorOffers(db: D1Database, operator: string, sc
   statements.push(db.prepare('UPDATE offers SET active = 0 WHERE operator = ? AND active = 1 AND last_seen < ?').bind(operator, now))
   for (let i = 0; i < statements.length; i += BATCH) await db.batch(statements.slice(i, i + BATCH))
 }
+
+/** Retires offers and hashes for operators no longer in the source list. */
+export async function retireUnlisted(db: D1Database, listed: string[]): Promise<void> {
+  const names = JSON.stringify(listed)
+  await db.batch([
+    db.prepare('UPDATE offers SET active = 0 WHERE active = 1 AND operator NOT IN (SELECT value FROM json_each(?))').bind(names),
+    db.prepare('DELETE FROM scan_sources WHERE name NOT IN (SELECT value FROM json_each(?))').bind(names),
+  ])
+}

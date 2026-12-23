@@ -107,7 +107,7 @@ test('no wagering needs a quote of the page saying so', () => {
 test('no-wager spins need a stated spin value and get no wagering', () => {
   const spins = raw({
     kind: 'no_wager_spins', matchPercent: null, maxBonus: null, freeSpinsCount: 50, freeSpinsValue: 0.1, freeSpinsGame: 'Big Bass Bonanza',
-    wageringMultiplier: null, wageringOn: null, noWageringQuote: 'Spin winnings are paid in cash  with no wagering requirements.',
+    wageringMultiplier: null, wageringOn: null, noWageringQuote: 'spin winnings are paid in cash  with no wagering requirements.',
   })
   const v = toOffer(spins, source, text, now)
   assert.ok('offer' in v)

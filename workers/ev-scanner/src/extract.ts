@@ -3,7 +3,7 @@ import type { Source } from './sources'
 
 export const MODEL = '@cf/openai/gpt-oss-120b'
 /** Bump when the prompt or validation changes, so unchanged pages are extracted again. */
-export const EXTRACTOR_VERSION = 2
+export const EXTRACTOR_VERSION = 3
 
 const KINDS: OfferKind[] = ['deposit_match', 'free_spins', 'no_deposit', 'cashback', 'no_wager_spins']
 const BASES: WageringBase[] = ['bonus', 'deposit_plus_bonus', 'winnings', 'none']
@@ -91,12 +91,14 @@ const SYSTEM = `You read UK online casino promotion pages and their terms and re
 
 Rules:
 - Only report numbers written in the text. If a term is not stated, return null for it. Never guess, estimate or use typical values.
-- Money is GBP. 10p is 0.1.
-- kind: deposit_match (a % match paid as bonus funds), free_spins (spins after a qualifying deposit, winnings wagered), no_deposit (no deposit needed), cashback (share of losses returned), no_wager_spins (spins whose winnings are paid as cash).
-- wageringMultiplier is the number before the x. wageringOn says what it multiplies: bonus, deposit_plus_bonus, winnings (spin winnings), or none for no wagering (multiplier 0).
-- noWageringQuote: only when the text says the offer has no wagering, quote verbatim the sentence that says so. Otherwise null.
+- Money is GBP. 10p is 0.1, and so is 0.10p, a common misprint of £0.10. Skip offers priced in another currency or only for customers outside Great Britain.
+- kind depends first on whether the customer must deposit. If not, it is no_deposit, whatever the reward: an operator can list no-deposit spins beside spins that need a deposit, and they are separate offers.
+- kind: deposit_match (a % match paid as bonus funds), free_spins (spins after a qualifying deposit, winnings wagered), no_deposit (no deposit needed), cashback (share of losses returned), no_wager_spins (spins after a qualifying deposit whose winnings are paid as cash).
+- minDeposit is the smallest deposit that qualifies. When a new customer must deposit and spend or stake an amount and no separate minimum deposit is given, it is that amount. It is null for no_deposit.
+- wageringMultiplier is the number before the x. wageringOn says what it multiplies: bonus, deposit_plus_bonus, winnings (spin winnings), or none for no wagering (multiplier 0). Staking the deposit to unlock the reward is a qualifying condition, not wagering on the reward.
+- noWageringQuote: only when the text says the offer has no wagering or pays its winnings as cash; copy the few consecutive words that say so, character for character. Never join passages with an ellipsis, and never complete or reword them. Otherwise null.
 - bonusType: sticky if the bonus can never be withdrawn, non_sticky if real money is played first and can be withdrawn before the bonus is used, cash if there is no restriction.
-- freeSpinsValue is the value of one spin in GBP. expiryDays is how long the bonus or spins last after being credited.
+- freeSpinsValue is the full value of one spin in GBP, not the coin size or stake per line. expiryDays is how long the bonus or spins last after being credited.
 - products lists every product the bonus or its wagering spans: casino, betting, bingo, lottery, poker. Return an empty list if the text does not say.
 - slotWeightingPct is the share of slot stakes that count towards wagering, 0-100.
 - ukgcLicence is the Gambling Commission account number if printed.
@@ -126,7 +128,7 @@ export async function extractRaw(ai: Ai, source: Source, promoText: string, term
   const res = await ai.run(MODEL, {
     messages: buildMessages(source, promoText, termsText),
     response_format: { type: 'json_schema', json_schema: { name: 'offers', schema: RESPONSE_SCHEMA, strict: true } },
-    reasoning_effort: 'low',
+    reasoning_effort: 'medium',
     max_tokens: 8000,
   })
   const parsed = parseAiJson(res) as { offers?: unknown }
@@ -209,8 +211,9 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
     if (!on || on === 'none') return drop('wagering base not stated')
     wagering = { multiplier, on }
   } else {
-    const quote = squash(raw.noWageringQuote ?? '')
-    if (!quote || !pageText.includes(quote)) return drop('wagering not stated')
+    // Case is ignored: a quote that starts mid-sentence is often given a new capital or loses one.
+    const quote = squash(raw.noWageringQuote ?? '').toLowerCase()
+    if (!quote || !pageText.toLowerCase().includes(quote)) return drop('wagering not stated')
     wagering = { multiplier: 0, on: 'none' }
   }
 
