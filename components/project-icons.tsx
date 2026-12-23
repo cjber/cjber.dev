@@ -35,32 +35,6 @@ export function ThirdwebIcon({ className }: IconProps) {
   )
 }
 
-export function HyprviewIcon({ className }: IconProps) {
-  // 2x2 grid of rounded squares, top-left active (matches the repo logo).
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <rect x="2" y="2" width="9" height="9" rx="1.5" />
-      <rect x="13" y="2" width="9" height="9" rx="1.5" opacity="0.35" />
-      <rect x="2" y="13" width="9" height="9" rx="1.5" opacity="0.35" />
-      <rect x="13" y="13" width="9" height="9" rx="1.5" opacity="0.35" />
-    </svg>
-  )
-}
-
-export function OxideIcon({ className }: IconProps) {
-  // Fanned colour-swatch cards (matches the repo logo).
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <g>
-        <rect x="3"  y="6"  width="11" height="11" rx="1.5" transform="rotate(-12 8.5 11.5)" opacity="0.25" />
-        <rect x="5"  y="6"  width="11" height="11" rx="1.5" transform="rotate(-4 10.5 11.5)" opacity="0.5" />
-        <rect x="7"  y="6"  width="11" height="11" rx="1.5" transform="rotate(4 12.5 11.5)"  opacity="0.75" />
-        <rect x="9"  y="6"  width="11" height="11" rx="1.5" transform="rotate(12 14.5 11.5)" />
-      </g>
-    </svg>
-  )
-}
-
 export function FastbrowseIcon({ className }: IconProps) {
   // Browser window with a pointer picking a control.
   return (
