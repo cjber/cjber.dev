@@ -8,7 +8,7 @@ export const EXTRACTOR_VERSION = 5
 /** What the offer pays. The model reports this and depositRequired separately; toOffer derives the offer's kind from them. */
 const REWARDS = ['match', 'spins', 'money', 'cashback'] as const
 /** Offers this site does not score. The model names the group rather than leaving the offer out, which it does unreliably. */
-const EXCLUDED = ['sports_betting', 'live_casino_table_or_bingo', 'tournament', 'random_prize', 'refer_a_friend', 'in_shop', 'existing_customers_without_deposit', 'outside_great_britain'] as const
+const EXCLUDED = ['sports_betting', 'live_casino_table_or_bingo', 'tournament', 'random_prize', 'refer_a_friend', 'in_shop', 'existing_customers_without_deposit'] as const
 const BASES: WageringBase[] = ['bonus', 'deposit', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 const PRODUCTS: Offer['products'] = ['casino', 'betting', 'bingo', 'lottery', 'poker']
@@ -19,6 +19,7 @@ const ASSUMED_TERM_CONFIDENCE = 0.6
 export interface RawOffer {
   title: string | null
   excludedAs: string | null
+  forGreatBritain: boolean | null
   depositRequired: boolean | null
   reward: string | null
   newCustomersOnly: boolean | null
@@ -54,6 +55,7 @@ const strList = { type: ['array', 'null'], items: { type: 'string' } }
 const OFFER_PROPERTIES = {
   title: str,
   excludedAs: { type: ['string', 'null'], enum: [...EXCLUDED, null] },
+  forGreatBritain: { type: ['boolean', 'null'] },
   depositRequired: { type: ['boolean', 'null'] },
   reward: { type: ['string', 'null'], enum: [...REWARDS, null] },
   newCustomersOnly: { type: ['boolean', 'null'] },
@@ -101,7 +103,8 @@ const SYSTEM = `You read UK online casino promotion pages and their terms and re
 Rules:
 - Only report numbers written in the text. If a term is not stated, return null for it. Never guess, estimate or use typical values.
 - Money is GBP. 10p is 0.1. Text such as 0.10p or £0.10p is a common misprint of £0.10, so it is also 0.1.
-- excludedAs: the group the offer belongs to, null when it is in none. sports_betting; live_casino_table_or_bingo (bonuses for live casino, table games or bingo rather than slots); tournament (poker or slot tournaments); random_prize (prize draws, and free games or wheels where chance decides whether the customer gets the reward or how much of it; a stated number of free spins every qualifying customer gets is not in this group); refer_a_friend (any reward that needs a referral, for the referrer or the friend); in_shop; existing_customers_without_deposit (offers for existing customers that need no deposit decision); outside_great_britain (priced in another currency, or scoped by the page to customers under a licence other than Great Britain's).
+- excludedAs: the group the offer belongs to, null when it is in none. sports_betting; live_casino_table_or_bingo (bonuses for live casino, table games or bingo rather than slots); tournament (poker or slot tournaments); random_prize (prize draws, and free games or wheels where chance decides whether the customer gets the reward or how much of it; a stated number of free spins every qualifying customer gets is not in this group); refer_a_friend (any reward that needs a referral, for the referrer or the friend); in_shop; existing_customers_without_deposit (offers for existing customers that need no deposit decision).
+- forGreatBritain: false when the terms this offer's numbers come from are for customers outside Great Britain: they sit under a heading such as "players under MGA license only", or are priced in another currency. True otherwise. Where a page gives one set of terms for Great Britain and another for the rest of the world, each set is its own offer.
 - Spins given without a deposit and spins that need a deposit are separate offers, even when one promotion lists both.
 - depositRequired: true when the customer must deposit, or stake their own money, to receive the reward; false when the text gives the reward without either; null when the text does not say.
 - reward: match (bonus funds worth a % of the deposit, such as 100% up to £25), spins (free spins), money (a fixed amount of bonus funds or cash that is not a % of the deposit), cashback (share of losses returned).
@@ -207,6 +210,7 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, 200) : ''
   if (!title) return { dropped: 'no title' }
   const drop = (reason: string): Validated => ({ dropped: [`${title}: ${reason}.`, ...warnings].join(' ') })
+  if (raw.forGreatBritain === false) return drop('for customers outside Great Britain')
   if (raw.excludedAs) return drop(`not scored (${raw.excludedAs})`)
   // Bonus funds worth a stated % of the deposit are a match, though the model at times reports them as money.
   const reward = raw.reward === 'money' && raw.matchPercent ? 'match' : REWARDS.find((r) => r === raw.reward)

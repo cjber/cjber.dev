@@ -13,7 +13,7 @@ const text =
 
 function raw(over: Partial<RawOffer> = {}): RawOffer {
   return {
-    title: '100% up to £50', excludedAs: null, depositRequired: true, reward: 'match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
+    title: '100% up to £50', excludedAs: null, forGreatBritain: true, depositRequired: true, reward: 'match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
     freeSpinsCount: null, freeSpinsValue: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
     wageringMultiplier: 10, wageringOn: 'bonus', noWageringQuote: null, bonusType: 'non_sticky', maxBet: 5, maxCashout: null, expiryDays: 30,
     eligibleGames: null, excludedGames: null, products: ['casino'], slotWeightingPct: 100, ukgcLicence: '39326',
@@ -157,9 +157,11 @@ test('spins that need no deposit are a no-deposit offer', () => {
   assert.ok('dropped' in toOffer({ ...spins, qualifyingStake: 10 }, source, text, now))
 })
 
-test('an offer in an excluded group is dropped', () => {
+test('an offer in an excluded group or for customers abroad is dropped', () => {
   const v = toOffer(raw({ excludedAs: 'refer_a_friend' }), source, text, now)
   assert.ok('dropped' in v && v.dropped.includes('not scored (refer_a_friend)'), JSON.stringify(v))
+  const abroad = toOffer(raw({ forGreatBritain: false }), source, text, now)
+  assert.ok('dropped' in abroad && abroad.dropped.includes('outside Great Britain'), JSON.stringify(abroad))
 })
 
 test('a fixed bonus for a deposit is dropped', () => {
