@@ -13,7 +13,7 @@ const text =
 
 function raw(over: Partial<RawOffer> = {}): RawOffer {
   return {
-    title: '100% up to £50', kind: 'deposit_match', newCustomersOnly: true, minDeposit: 10, matchPercent: 100, maxBonus: 50,
+    title: '100% up to £50', kind: 'deposit_match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
     freeSpinsCount: null, freeSpinsValue: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
     wageringMultiplier: 10, wageringOn: 'bonus', noWageringQuote: null, bonusType: 'non_sticky', maxBet: 5, maxCashout: null, expiryDays: 30,
     eligibleGames: null, excludedGames: null, products: ['casino'], slotWeightingPct: 100, ukgcLicence: '39326',
@@ -116,6 +116,26 @@ test('no-wager spins need a stated spin value and get no wagering', () => {
   assert.ok('dropped' in toOffer({ ...spins, freeSpinsValue: null }, source, text, now))
   assert.ok('dropped' in toOffer({ ...spins, noWageringQuote: null }, source, text, now))
   assert.ok('dropped' in toOffer({ ...spins, wageringMultiplier: 10, wageringOn: 'winnings' }, source, text, now))
+})
+
+test('a multiplier on the deposit unlocks the spins, so their winnings need their own wagering term', () => {
+  const spins = raw({
+    kind: 'free_spins', minDeposit: null, matchPercent: null, maxBonus: null, freeSpinsCount: 50, freeSpinsValue: 0.1, freeSpinsGame: 'Big Bass Bonanza',
+    qualifyingStake: 10, wageringMultiplier: 1, wageringOn: 'deposit', noWageringQuote: 'paid in cash with no wagering requirements',
+  })
+  const v = toOffer(spins, source, text, now)
+  assert.ok('offer' in v, JSON.stringify(v))
+  assert.deepEqual(v.offer.wagering, { multiplier: 0, on: 'none' })
+  assert.equal(v.offer.minDeposit, 10)
+  assert.ok(v.offer.warnings.includes('The reward needs £10 staked first; the EV leaves out the expected loss on that stake.'))
+
+  const unstated = toOffer({ ...spins, noWageringQuote: null }, source, text, now)
+  assert.ok('dropped' in unstated && unstated.dropped.includes('wagering not stated'), JSON.stringify(unstated))
+})
+
+test('a no-deposit offer with no reward is dropped', () => {
+  const v = toOffer(raw({ kind: 'no_deposit', minDeposit: null, matchPercent: null, maxBonus: null }), source, text, now)
+  assert.ok('dropped' in v && v.dropped.includes('reward not stated'), JSON.stringify(v))
 })
 
 test('readCapped stops reading at the byte cap', async () => {

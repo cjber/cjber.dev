@@ -9,7 +9,7 @@ import { ResultCard } from './result-card'
 import { Button, ErrorLine, Field, inputClass } from './ui'
 
 const KINDS: OfferKind[] = ['deposit_match', 'free_spins', 'no_deposit', 'cashback', 'no_wager_spins']
-const BASES: WageringBase[] = ['bonus', 'deposit_plus_bonus', 'winnings', 'none']
+const BASES: WageringBase[] = ['bonus', 'deposit', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 
 type Form = {

@@ -208,6 +208,19 @@ test('compliance flags wagering over the 10x cap', () => {
   assert.ok(dpb.some((w) => w.includes('20x the bonus funds')))
 })
 
+test('deposit wagering turnover and compliance use the deposit alone', () => {
+  const depositOnly = evaluateOffer({ ...base, wagering: { multiplier: 10, on: 'deposit' } }, { slots: SLOTS, deposit: 100, sims: 200 })
+  assert.equal(depositOnly.turnover, 1000)
+  const dpb = evaluateOffer({ ...base, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } }, { slots: SLOTS, deposit: 100, sims: 200 })
+  assert.equal(dpb.turnover, 2000)
+  // 10x deposit against a 100% match is 10x the bonus, at the cap; a 50% match makes it 20x
+  assert.deepEqual(complianceWarnings({ ...base, wagering: { multiplier: 10, on: 'deposit' } }), [])
+  const over = complianceWarnings({ ...base, matchPercent: 50, wagering: { multiplier: 10, on: 'deposit' } })
+  assert.ok(over.some((w) => w.includes('20x the bonus funds')))
+  const noMatch = complianceWarnings({ ...base, matchPercent: undefined, wagering: { multiplier: 10, on: 'deposit' } })
+  assert.ok(noMatch.some((w) => w.includes('deposit or deposit plus bonus') && w.includes('match percent')))
+})
+
 test('compliance flags mixed products, low confidence and missing terms', () => {
   const w = complianceWarnings({
     ...base,

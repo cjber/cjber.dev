@@ -8,7 +8,7 @@ export type OfferKind =
   | 'cashback' // a share of net losses returned
   | 'no_wager_spins' // spins whose winnings are paid as cash
 
-export type WageringBase = 'bonus' | 'deposit_plus_bonus' | 'winnings' | 'none'
+export type WageringBase = 'bonus' | 'deposit' | 'deposit_plus_bonus' | 'winnings' | 'none'
 
 /** sticky: bonus is never withdrawable. non_sticky: cash is played first and can be withdrawn before the bonus is touched. cash: no restriction. */
 export type BonusType = 'sticky' | 'non_sticky' | 'cash'

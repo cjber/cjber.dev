@@ -194,7 +194,7 @@ function turnoverFor(offer: Offer, deposit: number, bonus: number): number {
   const { multiplier, on } = offer.wagering
   if (on === 'none' || multiplier <= 0) return 0
   if (offer.slotWeightingPct <= 0) return Infinity
-  const base = on === 'deposit_plus_bonus' ? deposit + bonus : bonus
+  const base = on === 'deposit_plus_bonus' ? deposit + bonus : on === 'deposit' ? deposit : bonus
   return (multiplier * base * 100) / offer.slotWeightingPct
 }
 
