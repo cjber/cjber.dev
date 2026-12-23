@@ -48,7 +48,7 @@ export const SOURCES: Source[] = [
   { name: '32Red', url: 'https://www.32red.com/promotions', mode: 'browser', termsUrl: 'https://www.32red.com/welcome-offers/promotions' },
   { name: 'Hippodrome Online', url: 'https://www.hippodromeonline.com/promotions', mode: 'browser', termsUrl: 'https://www.hippodromeonline.com/promotions/promotions/welcome-bonus' },
   { name: 'bet365 Casino', url: 'https://casino.bet365.com/home/en', mode: 'browser' },
-  { name: 'William Hill Vegas', url: 'https://vegas.williamhill.com/en-gb/promotions', mode: 'browser', termsUrl: 'https://vegas.williamhill.com/promotions/acq-ds10g250fs-bbs' },
+  { name: 'William Hill Vegas', url: 'https://vegas.williamhill.com/en-gb/promotions', mode: 'browser' },
   { name: 'Ladbrokes', url: 'https://www.ladbrokes.com/en/promo/offers', mode: 'browser', termsUrl: 'https://www.ladbrokes.com/en/p/promotions/casino/300fswelcomegaming' },
   { name: 'Coral', url: 'https://www.coral.co.uk/en/promo/offers', mode: 'browser', termsUrl: 'https://www.coral.co.uk/en/p/promotions/gaming/welcomeoffer500fs' },
   { name: 'Grosvenor Casinos', url: 'https://www.grosvenorcasinos.com/promotions', mode: 'browser', termsUrl: 'https://www.grosvenorcasinos.com/promotions/welcome-offer' },

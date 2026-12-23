@@ -9,6 +9,7 @@ import {
   activeOffers,
   finishScan,
   replaceOperatorOffers,
+  retireUnlisted,
   saveHash,
   startScan,
   storedHash,
@@ -100,6 +101,7 @@ export async function runScan(env: Env, only?: string[]): Promise<{ scanId: numb
         ),
       )
     })
+    if (!only?.length) await retireUnlisted(env.EV_DB, SOURCES.map((s) => s.name))
   } finally {
     await finishScan(env.EV_DB, scanId, {
       finishedAt: new Date().toISOString(),

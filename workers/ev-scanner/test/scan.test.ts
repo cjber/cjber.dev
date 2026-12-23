@@ -59,8 +59,14 @@ class FakeDb {
       if (scan) Object.assign(scan, { finishedAt: a[0], errors: a[3] })
     } else if (sql.startsWith('INSERT INTO scan_sources')) this.hashes.set(a[0] as string, a[1] as string)
     else if (sql.startsWith('INSERT INTO offers')) this.offers.set(a[0] as string, { operator: a[1] as string, data: a[2] as string, active: 1, lastSeen: a[6] as string })
-    else if (sql.startsWith('UPDATE offers SET active = 0')) {
+    else if (sql.startsWith('UPDATE offers SET active = 0 WHERE active = 1 AND operator NOT IN')) {
+      const listed = JSON.parse(a[0] as string) as string[]
+      for (const o of this.offers.values()) if (o.active && !listed.includes(o.operator)) o.active = 0
+    } else if (sql.startsWith('UPDATE offers SET active = 0')) {
       for (const o of this.offers.values()) if (o.operator === a[0] && o.lastSeen < (a[1] as string)) o.active = 0
+    } else if (sql.startsWith('DELETE FROM scan_sources WHERE name NOT IN')) {
+      const listed = JSON.parse(a[0] as string) as string[]
+      for (const name of this.hashes.keys()) if (!listed.includes(name)) this.hashes.delete(name)
     } else throw new Error(`unexpected run: ${sql}`)
   }
 }
@@ -121,6 +127,20 @@ test('an empty extraction with no active offers is an error and is not hashed', 
   assert.match(results[0].error ?? '', /no valid offers extracted/)
   assert.equal(results[0].offers, 0)
   assert.equal(db.hashes.size, 0)
+})
+
+test('a full scan retires an unlisted operator, a limited scan does not', async () => {
+  const gone = 'Gone Operator'
+  db.offers.set('gone-1', { operator: gone, data: '{}', active: 1, lastSeen: '2026-01-01T00:00:00.000Z' })
+  db.hashes.set(gone, 'stale-hash')
+
+  await runScan(env(), [SOURCE])
+  assert.equal(db.offers.get('gone-1')?.active, 1)
+  assert.equal(db.hashes.get(gone), 'stale-hash')
+
+  await runScan(env())
+  assert.equal(db.offers.get('gone-1')?.active, 0)
+  assert.equal(db.hashes.has(gone), false)
 })
 
 test('a failed source still finishes the scan row with its error', async () => {

@@ -95,7 +95,7 @@ test('rawTerms keeps only sentences that appear in the page', () => {
 
 test('a stated multiplier is never overridden to no wagering', () => {
   assert.ok('dropped' in toOffer(raw({ wageringOn: 'none' }), source, text, now))
-  const quoted = raw({ wageringOn: 'none', noWageringQuote: 'spin winnings are paid in cash with no wagering requirements.' })
+  const quoted = raw({ wageringOn: 'none', noWageringQuote: 'Spin winnings are paid in cash with no wagering requirements.' })
   assert.ok('dropped' in toOffer(quoted, source, text, now))
 })
 
@@ -107,7 +107,7 @@ test('no wagering needs a quote of the page saying so', () => {
 test('no-wager spins need a stated spin value and get no wagering', () => {
   const spins = raw({
     kind: 'no_wager_spins', matchPercent: null, maxBonus: null, freeSpinsCount: 50, freeSpinsValue: 0.1, freeSpinsGame: 'Big Bass Bonanza',
-    wageringMultiplier: null, wageringOn: null, noWageringQuote: 'Spin winnings are paid in cash  with no wagering requirements.',
+    wageringMultiplier: null, wageringOn: null, noWageringQuote: 'spin winnings are paid in cash  with no wagering requirements.',
   })
   const v = toOffer(spins, source, text, now)
   assert.ok('offer' in v)
