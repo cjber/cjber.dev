@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
-import type { RawOffer } from '../src/extract'
+import { EXTRACTOR_VERSION, type RawOffer } from '../src/extract'
 import { runScan } from '../src/scan'
 
 const SOURCE = 'Sky Vegas'
@@ -10,7 +10,7 @@ const page = `<html><body><p>${terms}</p><p>${'Play responsibly. '.repeat(100)}<
 
 const offer: RawOffer = {
   title: '100% up to £50', excludedAs: null, forGreatBritain: true, depositRequired: true, reward: 'match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
-  freeSpinsCount: null, freeSpinsValue: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
+  freeSpinsCount: null, freeSpinsPerDay: null, freeSpinsDays: null, freeSpinsValue: null, freeSpinsCoinSize: null, freeSpinsLines: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
   wageringMultiplier: 10, wageringOn: 'bonus', noWageringQuote: null, bonusType: 'non_sticky', maxBet: 5, maxCashout: null,
   expiryDays: 30, eligibleGames: null, excludedGames: null, products: ['casino'], slotWeightingPct: 100, ukgcLicence: null,
   rawTerms: 'Deposit £10 and get a 100% bonus up to £50.', confidence: 0.9,
@@ -104,21 +104,31 @@ test('a good extraction is stored, hashed and reused while the page is unchanged
 
 test('an empty extraction keeps the active offers and is not hashed', async () => {
   await runScan(env(), [SOURCE])
-  db.hashes.clear()
+  const before = `${EXTRACTOR_VERSION}:other page`
+  db.hashes.set(SOURCE, before)
   aiOffers = []
   const { results } = await runScan(env(), [SOURCE])
   assert.match(results[0].error ?? '', /no valid offers/)
   assert.equal([...db.offers.values()].filter((o) => o.active).length, 1)
-  assert.equal(db.hashes.size, 0)
+  assert.equal(db.hashes.get(SOURCE), before)
 })
 
 test('offers that all fail validation count as an empty extraction', async () => {
   await runScan(env(), [SOURCE])
-  db.hashes.clear()
+  db.hashes.set(SOURCE, `${EXTRACTOR_VERSION}:other page`)
   aiOffers = [{ ...offer, wageringOn: 'none' }]
   const { results } = await runScan(env(), [SOURCE])
   assert.match(results[0].error ?? '', /no valid offers.*wagering base not stated/)
   assert.equal([...db.offers.values()].filter((o) => o.active).length, 1)
+})
+
+test('offers an older extractor read are retired when the page gives none now', async () => {
+  db.offers.set('old-1', { operator: SOURCE, data: '{}', active: 1, lastSeen: '2026-01-01T00:00:00.000Z' })
+  db.hashes.set(SOURCE, 'hash without a version')
+  aiOffers = [{ ...offer, excludedAs: 'in_shop' }]
+  const { results } = await runScan(env(), [SOURCE])
+  assert.match(results[0].error ?? '', /retired the ones an older extractor read.*in_shop/)
+  assert.equal(db.offers.get('old-1')?.active, 0)
 })
 
 test('an empty extraction with no active offers is an error and is not hashed', async () => {

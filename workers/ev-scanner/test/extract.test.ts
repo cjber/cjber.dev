@@ -14,7 +14,7 @@ const text =
 function raw(over: Partial<RawOffer> = {}): RawOffer {
   return {
     title: '100% up to £50', excludedAs: null, forGreatBritain: true, depositRequired: true, reward: 'match', newCustomersOnly: true, minDeposit: 10, qualifyingStake: null, matchPercent: 100, maxBonus: 50,
-    freeSpinsCount: null, freeSpinsValue: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
+    freeSpinsCount: null, freeSpinsPerDay: null, freeSpinsDays: null, freeSpinsValue: null, freeSpinsCoinSize: null, freeSpinsLines: null, freeSpinsGame: null, cashbackPercent: null, cashbackMax: null,
     wageringMultiplier: 10, wageringOn: 'bonus', noWageringQuote: null, bonusType: 'non_sticky', maxBet: 5, maxCashout: null, expiryDays: 30,
     eligibleGames: null, excludedGames: null, products: ['casino'], slotWeightingPct: 100, ukgcLicence: '39326',
     rawTerms: 'Deposit £10 and get a 100% bonus up to £50. 10x wagering on the bonus.', confidence: 0.9, ...over,
@@ -97,6 +97,7 @@ test('a stated multiplier is never overridden to no wagering', () => {
   assert.ok('dropped' in toOffer(raw({ wageringOn: 'none' }), source, text, now))
   const quoted = raw({ wageringOn: 'none', noWageringQuote: 'Spin winnings are paid in cash with no wagering requirements.' })
   assert.ok('dropped' in toOffer(quoted, source, text, now))
+  assert.ok('dropped' in toOffer({ ...quoted, wageringMultiplier: 35 }, source, text, now), 'nor when the page does not print it')
 })
 
 test('no wagering needs a quote of the page saying so', () => {
@@ -120,6 +121,18 @@ test('spins need a stated spin value and their wagering decides the kind', () =>
   assert.ok('offer' in wagered)
   assert.equal(wagered.offer.kind, 'free_spins')
   assert.deepEqual(wagered.offer.wagering, { multiplier: 10, on: 'winnings' })
+})
+
+test('daily spins and coin sizes are multiplied from parts the page prints', () => {
+  const daily = 'Deposit £10 and get 20 free spins a day for 5 days, 1p coin size on 10 lines. Winnings are paid as cash.'
+  const spins = raw({
+    reward: 'spins', matchPercent: null, maxBonus: null, freeSpinsPerDay: 20, freeSpinsDays: 5, freeSpinsCoinSize: 0.01, freeSpinsLines: 10,
+    wageringMultiplier: 0, wageringOn: 'none', noWageringQuote: 'Winnings are paid as cash',
+  })
+  const v = toOffer(spins, source, daily, now)
+  assert.ok('offer' in v, JSON.stringify(v))
+  assert.deepEqual(v.offer.freeSpins, { count: 100, valuePerSpin: 0.1 })
+  assert.ok('dropped' in toOffer({ ...spins, freeSpinsDays: 7 }, source, daily, now), 'a part the page does not print is not multiplied')
 })
 
 test('a multiplier on the deposit unlocks the spins, so their winnings need their own wagering term', () => {
@@ -155,6 +168,7 @@ test('spins that need no deposit are a no-deposit offer', () => {
   assert.ok('dropped' in toOffer({ ...spins, depositRequired: null }, source, text, now))
   assert.ok('dropped' in toOffer({ ...spins, minDeposit: 10 }, source, text, now))
   assert.ok('dropped' in toOffer({ ...spins, qualifyingStake: 10 }, source, text, now))
+  assert.ok('dropped' in toOffer({ ...spins, minDeposit: 15 }, source, text, now), 'even when the page does not print that number')
 })
 
 test('an offer in an excluded group or for customers abroad is dropped', () => {
