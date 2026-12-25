@@ -82,6 +82,8 @@ async function plainFetch(url: string): Promise<{ text: string; problem?: string
  * in GB is discarded before it visits the operator.
  */
 async function browserFetch(browser: BrowserRun, url: string): Promise<string> {
+  // A #fragment names the offer's section so the maxChars cut starts at that element, not the page top.
+  const fragment = decodeURIComponent(new URL(url).hash.slice(1))
   const code = `async ({ page }) => {
     const trace = await page.goto('https://www.cloudflare.com/cdn-cgi/trace', { timeout: 10000 })
     const country = (await trace.text()).match(/^loc=(.*)$/m)?.[1]
@@ -94,7 +96,19 @@ async function browserFetch(browser: BrowserRun, url: string): Promise<string> {
     const deadline = changed + 20000
     while (Date.now() < deadline && (!text || Date.now() - changed < 3000)) {
       await new Promise((resolve) => setTimeout(resolve, 500))
-      const next = await page.evaluate(() => document.body?.innerText ?? '')
+      const next = await page.evaluate((id) => {
+        const el = id ? document.getElementById(id) : null
+        if (!el) return document.body?.innerText ?? ''
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        range.setEnd(document.body, document.body.childNodes.length)
+        const selection = getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        const text = selection.toString()
+        selection.removeAllRanges()
+        return text
+      }, ${JSON.stringify(fragment)})
       if (next !== text) {
         text = next
         changed = Date.now()
@@ -124,12 +138,12 @@ export interface Page {
 }
 
 /**
- * Text of a page, capped at maxChars. Plain fetch first unless the source needs a browser;
+ * Text of a page, capped at maxChars. Plain fetch first unless the source needs a browser or the URL has a #id;
  * a failed or short plain fetch also tries Browser Run, and the longer text is kept.
  */
 export async function fetchPage(browser: BrowserRun, url: string, useBrowser: boolean, maxChars: number): Promise<Page> {
   let plain: { text: string; problem?: string } = { text: '', problem: 'source needs a browser' }
-  if (!useBrowser) {
+  if (!useBrowser && !new URL(url).hash) {
     plain = await plainFetch(url).catch((e: unknown) => ({ text: '', problem: String(e) }))
     if (!plain.problem) return { text: plain.text.slice(0, maxChars), via: 'fetch' }
   }

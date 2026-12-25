@@ -73,6 +73,20 @@ test('the longer of the plain and browser texts is kept', async () => {
   assert.equal(kept.via, 'fetch')
 })
 
+test('a URL with a #id is read in the browser from that element', async () => {
+  globalThis.fetch = async () => {
+    throw new Error('a plain fetch cannot start at an element')
+  }
+  let code = ''
+  const { browser } = fakeBrowser(async (c) => {
+    code = c
+    return browserResponse({ country: 'GB', text: 'Welcome offer rules' }, 's1')
+  })
+  const page = await fetchPage(browser, 'https://www.example.test/terms#welcome', false, 1000)
+  assert.deepEqual(page, { text: 'Welcome offer rules', via: 'browser' })
+  assert.ok(code.includes('}, "welcome")'))
+})
+
 test('every browser session is closed even when the script fails', async () => {
   const { browser, closed } = fakeBrowser(
     async () =>

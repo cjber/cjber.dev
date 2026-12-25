@@ -1,7 +1,8 @@
 // UKGC-licensed online casinos with a UK promotions page. Every URL was checked with a
 // real request from a UK address. mode 'browser' marks pages that render their offers
 // with JavaScript or refuse plain requests. termsUrl is set only where the operator
-// publishes terms specific to its welcome or bonus offers.
+// publishes terms specific to its welcome or bonus offers, and may end in #id to start
+// reading at that element so the character cap does not cut off the offer's section.
 
 export interface Source {
   name: string
@@ -29,17 +30,17 @@ export const SOURCES: Source[] = [
   { name: 'NetBet', url: 'https://casino.netbet.co.uk/promotions', mode: 'fetch', termsUrl: 'https://casino.netbet.co.uk/welcome-bonus-100' },
   { name: 'BetUK', url: 'https://www.betuk.com/promotions', mode: 'fetch', termsUrl: 'https://www.betuk.com/promotional-terms' },
   { name: 'Slingo', url: 'https://www.slingo.com/casino-promotions/', mode: 'fetch', termsUrl: 'https://www.slingo.com/bonus-policy/' },
-  { name: 'Pink Casino', url: 'https://www.pinkcasino.co.uk/', mode: 'fetch' },
+  { name: 'Pink Casino', url: 'https://www.pinkcasino.co.uk/', mode: 'fetch', termsUrl: 'https://www.pinkcasino.co.uk/promotions/welcome-deposit-offer' },
   { name: 'Dream Vegas', url: 'https://www.dreamvegas.com/en-gb/promotions', mode: 'fetch', termsUrl: 'https://www.dreamvegas.com/en-gb/promotions/welcome-offer' },
   { name: 'Genting Casino', url: 'https://www.gentingcasino.com/promotions/', mode: 'fetch', termsUrl: 'https://www.gentingcasino.com/promotions/welcome-bonus/' },
   { name: 'Lottoland', url: 'https://www.lottoland.co.uk/', mode: 'fetch' },
-  { name: 'Bally Casino', url: 'https://www.ballycasino.co.uk/', mode: 'fetch' },
+  { name: 'Bally Casino', url: 'https://www.ballycasino.co.uk/', mode: 'fetch', termsUrl: 'https://www.ballycasino.co.uk/terms#welcomebonus' },
   { name: 'Spin and Win', url: 'https://www.spinandwin.com/promotions', mode: 'fetch', termsUrl: 'https://www.spinandwin.com/promotions/saw-newwelcomeoffer20-lo' },
   { name: 'HeySpin', url: 'https://www.heyspin.com/promotions', mode: 'fetch', termsUrl: 'https://www.heyspin.com/promotions/welcome-offer' },
   { name: 'Highbet', url: 'https://www.highbet.co.uk/promotions', mode: 'fetch', termsUrl: 'https://www.highbet.co.uk/promotions/casino-welcome-offer' },
   { name: 'Casushi', url: 'https://www.casushi.com/promotions', mode: 'fetch', termsUrl: 'https://www.casushi.com/promotions/p-583/' },
   { name: 'Bet442', url: 'https://www.bet442.co.uk/promotions/', mode: 'fetch', termsUrl: 'https://www.bet442.co.uk/promotions/welcome-offer-deposit-match-up-to-50/' },
-  { name: 'Slots Magic', url: 'https://www.slotsmagic.com/promotions/', mode: 'fetch', termsUrl: 'https://www.slotsmagic.com/promotions/welcome-offer/' },
+  { name: 'Slots Magic', url: 'https://www.slotsmagic.com/promotions/welcome-offer/', mode: 'fetch', termsUrl: 'https://www.slotsmagic.com/bonus-policy/' },
   { name: 'Spin Genie', url: 'https://www.spingenie.com/promotions/', mode: 'fetch', termsUrl: 'https://www.spingenie.com/promotions/free-spins/' },
   { name: 'Mega Casino', url: 'https://www.megacasino.co.uk/promotions/welcome-bonus/', mode: 'browser', termsUrl: 'https://www.megacasino.co.uk/bonus-policy/' },
   { name: 'Casimba', url: 'https://www.casimba.com/en-gb/promotions', mode: 'fetch', termsUrl: 'https://www.casimba.com/en-gb/promotions/welcome-offer' },

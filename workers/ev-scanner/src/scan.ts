@@ -49,9 +49,11 @@ async function scanSource(env: Env, source: Source): Promise<SourceResult> {
   const promo = await fetchPage(env.BROWSER, source.url, source.mode === 'browser', PROMO_CHARS)
   const terms = source.termsUrl ? await fetchPage(env.BROWSER, source.termsUrl, false, TERMS_CHARS) : undefined
   const now = new Date().toISOString()
-  const hash = await sha256(`${EXTRACTOR_VERSION}\n${promo.text}\n${terms?.text ?? ''}`)
+  const reader = `${EXTRACTOR_VERSION}:`
+  const hash = reader + (await sha256(`${promo.text}\n${terms?.text ?? ''}`))
 
-  const unchanged = (await storedHash(env.EV_DB, source.name)) === hash
+  const stored = await storedHash(env.EV_DB, source.name)
+  const unchanged = stored === hash
   const dropped: string[] = []
   let scored: ScoredOffer[]
   if (unchanged) {
@@ -68,10 +70,15 @@ async function scanSource(env: Env, source: Source): Promise<SourceResult> {
     scored = [...byId.values()].map(score)
   }
   // An empty extraction is always an error, so a broken source shows in the scan row. It is never
-  // cached and never retires active offers, which a model miss would otherwise do.
+  // cached and never retires active offers, which a model miss would otherwise do, unless an older
+  // extractor read them: its misreadings are why the version changed, so they are not kept as terms.
   if (!scored.length) {
     const parts = ['no valid offers extracted']
-    if ((await activeOffers(env.EV_DB, source.name)).length) parts.push('kept the active ones')
+    if ((await activeOffers(env.EV_DB, source.name)).length) {
+      const current = stored?.startsWith(reader)
+      if (!current) await replaceOperatorOffers(env.EV_DB, source.name, [], now)
+      parts.push(current ? 'kept the active ones' : 'retired the ones an older extractor read')
+    }
     if (dropped.length) parts.push(`Dropped: ${dropped.join(' ')}`)
     throw new Error(parts.join('; '))
   }

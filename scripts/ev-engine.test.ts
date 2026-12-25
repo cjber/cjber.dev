@@ -143,6 +143,15 @@ test('the deposit note only shows when the deposit stays withdrawable', () => {
   const note = (o: Offer) => evaluateOffer(o, { slots: SLOTS, seed: 4, sims: 200 }).notes.some((n) => n.includes('stays withdrawable'))
   assert.ok(note(spins))
   assert.ok(!note({ ...spins, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } }))
+  assert.ok(!note({ ...spins, wagering: { multiplier: 10, on: 'deposit' } }))
+})
+
+test('spins with wagering on the deposit put the deposit at risk', () => {
+  const spins: Offer = { ...base, kind: 'free_spins', minDeposit: 10, freeSpins: { count: 1, valuePerSpin: 0.1 }, wagering: { multiplier: 35, on: 'deposit' } }
+  const r = evaluateOffer(spins, { slots: SLOTS, seed: 4, sims: 500 })
+  assert.equal(r.turnover, 350)
+  assert.ok(r.ev < 0 && r.p10 === -10, JSON.stringify(r))
+  assert.ok(r.recommended.stopRules.some((s) => s.includes('until 35x the deposit is wagered')))
 })
 
 test('max bet is respected', () => {
@@ -206,6 +215,19 @@ test('compliance flags wagering over the 10x cap', () => {
   // 10x on deposit plus a 100% bonus is 20x the bonus funds
   const dpb = complianceWarnings({ ...base, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } })
   assert.ok(dpb.some((w) => w.includes('20x the bonus funds')))
+})
+
+test('deposit wagering turnover and compliance use the deposit alone', () => {
+  const depositOnly = evaluateOffer({ ...base, wagering: { multiplier: 10, on: 'deposit' } }, { slots: SLOTS, deposit: 100, sims: 200 })
+  assert.equal(depositOnly.turnover, 1000)
+  const dpb = evaluateOffer({ ...base, wagering: { multiplier: 10, on: 'deposit_plus_bonus' } }, { slots: SLOTS, deposit: 100, sims: 200 })
+  assert.equal(dpb.turnover, 2000)
+  // 10x deposit against a 100% match is 10x the bonus, at the cap; a 50% match makes it 20x
+  assert.deepEqual(complianceWarnings({ ...base, wagering: { multiplier: 10, on: 'deposit' } }), [])
+  const over = complianceWarnings({ ...base, matchPercent: 50, wagering: { multiplier: 10, on: 'deposit' } })
+  assert.ok(over.some((w) => w.includes('20x the bonus funds')))
+  const noMatch = complianceWarnings({ ...base, matchPercent: undefined, wagering: { multiplier: 10, on: 'deposit' } })
+  assert.ok(noMatch.some((w) => w.includes('deposit or deposit plus bonus') && w.includes('match percent')))
 })
 
 test('compliance flags mixed products, low confidence and missing terms', () => {

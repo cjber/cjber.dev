@@ -3,10 +3,13 @@ import type { Source } from './sources'
 
 export const MODEL = '@cf/openai/gpt-oss-120b'
 /** Bump when the prompt or validation changes, so unchanged pages are extracted again. */
-export const EXTRACTOR_VERSION = 3
+export const EXTRACTOR_VERSION = 7
 
-const KINDS: OfferKind[] = ['deposit_match', 'free_spins', 'no_deposit', 'cashback', 'no_wager_spins']
-const BASES: WageringBase[] = ['bonus', 'deposit_plus_bonus', 'winnings', 'none']
+/** What the offer pays. The model reports this and depositRequired separately; toOffer derives the offer's kind from them. */
+const REWARDS = ['match', 'spins', 'money', 'cashback'] as const
+/** Offers this site does not score. The model names the group rather than leaving the offer out, which it does unreliably. */
+const EXCLUDED = ['sports_betting', 'live_casino_table_or_bingo', 'tournament', 'random_prize', 'refer_a_friend', 'in_shop', 'existing_customers_without_deposit'] as const
+const BASES: WageringBase[] = ['bonus', 'deposit', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 const PRODUCTS: Offer['products'] = ['casino', 'betting', 'bingo', 'lottery', 'poker']
 /** Confidence ceiling for an offer scored on an assumed term; the UI flags offers below 0.7. */
@@ -15,13 +18,21 @@ const ASSUMED_TERM_CONFIDENCE = 0.6
 /** One offer as the model returns it: flat, every key present, null when the text does not say. */
 export interface RawOffer {
   title: string | null
-  kind: string | null
+  excludedAs: string | null
+  forGreatBritain: boolean | null
+  depositRequired: boolean | null
+  reward: string | null
   newCustomersOnly: boolean | null
   minDeposit: number | null
+  qualifyingStake: number | null
   matchPercent: number | null
   maxBonus: number | null
   freeSpinsCount: number | null
+  freeSpinsPerDay: number | null
+  freeSpinsDays: number | null
   freeSpinsValue: number | null
+  freeSpinsCoinSize: number | null
+  freeSpinsLines: number | null
   freeSpinsGame: string | null
   cashbackPercent: number | null
   cashbackMax: number | null
@@ -47,13 +58,21 @@ const strList = { type: ['array', 'null'], items: { type: 'string' } }
 
 const OFFER_PROPERTIES = {
   title: str,
-  kind: { type: ['string', 'null'], enum: [...KINDS, null] },
+  excludedAs: { type: ['string', 'null'], enum: [...EXCLUDED, null] },
+  forGreatBritain: { type: ['boolean', 'null'] },
+  depositRequired: { type: ['boolean', 'null'] },
+  reward: { type: ['string', 'null'], enum: [...REWARDS, null] },
   newCustomersOnly: { type: ['boolean', 'null'] },
   minDeposit: num,
+  qualifyingStake: num,
   matchPercent: num,
   maxBonus: num,
   freeSpinsCount: num,
+  freeSpinsPerDay: num,
+  freeSpinsDays: num,
   freeSpinsValue: num,
+  freeSpinsCoinSize: num,
+  freeSpinsLines: num,
   freeSpinsGame: str,
   cashbackPercent: num,
   cashbackMax: num,
@@ -91,20 +110,29 @@ const SYSTEM = `You read UK online casino promotion pages and their terms and re
 
 Rules:
 - Only report numbers written in the text. If a term is not stated, return null for it. Never guess, estimate or use typical values.
-- Money is GBP. 10p is 0.1, and so is 0.10p, a common misprint of £0.10. Skip offers priced in another currency or only for customers outside Great Britain.
-- kind depends first on whether the customer must deposit. If not, it is no_deposit, whatever the reward: an operator can list no-deposit spins beside spins that need a deposit, and they are separate offers.
-- kind: deposit_match (a % match paid as bonus funds), free_spins (spins after a qualifying deposit, winnings wagered), no_deposit (no deposit needed), cashback (share of losses returned), no_wager_spins (spins after a qualifying deposit whose winnings are paid as cash).
-- minDeposit is the smallest deposit that qualifies. When a new customer must deposit and spend or stake an amount and no separate minimum deposit is given, it is that amount. It is null for no_deposit.
-- wageringMultiplier is the number before the x. wageringOn says what it multiplies: bonus, deposit_plus_bonus, winnings (spin winnings), or none for no wagering (multiplier 0). Staking the deposit to unlock the reward is a qualifying condition, not wagering on the reward.
-- noWageringQuote: only when the text says the offer has no wagering or pays its winnings as cash; copy the few consecutive words that say so, character for character. Never join passages with an ellipsis, and never complete or reword them. Otherwise null.
-- bonusType: sticky if the bonus can never be withdrawn, non_sticky if real money is played first and can be withdrawn before the bonus is used, cash if there is no restriction.
-- freeSpinsValue is the full value of one spin in GBP, not the coin size or stake per line. expiryDays is how long the bonus or spins last after being credited.
+- Each offer takes only terms the text gives for that offer or for every offer. A spin value, multiplier or cap printed for one offer is not evidence for another: return null there. One offer's terms are often split between its description and its small print, so read both before returning null.
+- Money is GBP. 10p is 0.1. Text such as 0.10p or £0.10p is a common misprint of £0.10, so it is also 0.1.
+- excludedAs: the group the offer belongs to, null when it is in none. sports_betting; live_casino_table_or_bingo (bonuses for live casino, table games or bingo rather than slots); tournament (poker or slot tournaments); random_prize (prize draws, and free games or wheels where chance decides whether the customer gets the reward or how much of it; a stated number of free spins every qualifying customer gets is not in this group); refer_a_friend (any reward that needs a referral, for the referrer or the friend); in_shop (every reward of a promotion for signing up, depositing or betting in a betting shop, or for a card or account opened there, including its online spins); existing_customers_without_deposit (offers for existing customers that need no deposit decision).
+- forGreatBritain: false when the terms this offer's numbers come from are for customers outside Great Britain: they sit under a heading such as "players under MGA license only", or are priced in another currency. True otherwise. Where a page gives one set of terms for Great Britain and another for the rest of the world, each set is its own offer.
+- Spins given without a deposit and spins that need a deposit are separate offers, even when one promotion lists both.
+- When one promotion gives both bonus funds and free spins, return two offers, one with reward match or money and one with reward spins, each with its own wagering.
+- depositRequired: true when the customer must deposit, or stake their own money, to receive the reward; false when the text gives the reward without either; null when the text does not say.
+- reward: match (bonus funds worth a % of the deposit, such as 100% up to £25), spins (free spins), money (a fixed amount of bonus funds or cash that is not a % of the deposit), cashback (share of losses returned).
+- minDeposit is the smallest deposit that qualifies. It is null when none is given, when any deposit qualifies, and when depositRequired is false. A minimum the terms set for every deposit bonus applies to each offer that gives none of its own.
+- qualifyingStake is what the customer must stake to receive the reward, in GBP. "Deposit and wager £10 to get 50 spins" or "wager your £10 deposit 1x to receive the spins" is qualifyingStake 10 with no wagering multiplier: wageringMultiplier is only what must be wagered after receiving the reward, before the reward or its winnings can be withdrawn.
+- wageringMultiplier is the number before the x. wageringOn says what it multiplies: deposit (the deposit alone), bonus, deposit_plus_bonus (only when the text says both), winnings (spin winnings), or none for no wagering (multiplier 0). Staking the deposit to unlock the reward is a qualifying condition, not wagering on the reward: when the winnings then carry no wagering, it is 0 and none.
+- noWageringQuote: only when the text says the offer has no wagering, or that its winnings are paid as cash, into the cash balance or withdrawable at once; copy the fewest consecutive words that say so, character for character, from one place in the text. Never join passages with an ellipsis, and never complete or reword them. Null when the text is silent about wagering: silence is not a statement that there is none.
+- bonusType: sticky if the bonus can never be withdrawn, non_sticky if real money is played first and can be withdrawn before the bonus is used, cash if there is no restriction. Return null unless the text says whether the bonus itself can be withdrawn or real money is played first.
+- freeSpinsCount is every spin the customer receives for depositing and staking once at the minimum. Spins that need another deposit or stake do not count, nor do extra spins for a larger deposit. The title must describe the same.
+- freeSpinsPerDay and freeSpinsDays are for spins released day by day after that one deposit and stake: 20 a day for 5 days is freeSpinsPerDay 20 and freeSpinsDays 5, and freeSpinsCount is the total if the text prints it, otherwise null. Both are null when the spins arrive all at once or a later day needs another deposit or stake.
+- freeSpinsValue is the full value of one spin in GBP: 10p, £0.10 and the misprint 0.10p are all 0.1. It is not the coin size or the stake per line. When the text gives those, fill freeSpinsCoinSize and freeSpinsLines as well: 1p coin size on 10 lines is 0.01 and 10. expiryDays is how long the bonus or spins last after being credited.
+- maxBet is the highest stake per spin allowed while wagering, in GBP. It is null when the limit is a percentage of the bonus or winnings, even if a minimum or a cap in pounds is printed with it. maxCashout is the most a customer who qualifies for this offer can win or withdraw from the reward, such as "winnings capped at £100"; ignore a cap that covers only customers who never deposited, unless depositRequired is false.
 - products lists every product the bonus or its wagering spans: casino, betting, bingo, lottery, poker. Return an empty list if the text does not say.
 - slotWeightingPct is the share of slot stakes that count towards wagering, 0-100.
 - ukgcLicence is the Gambling Commission account number if printed.
 - rawTerms quotes verbatim the sentences the numbers came from, at most 1500 characters.
 - confidence is 0-1: how sure you are that every number is right.
-- Skip sports betting offers, poker tournaments, prize draws and offers for existing customers that need no deposit decision. Return {"offers": []} if there are none.`
+- Return {"offers": []} if there are none.`
 
 export function buildMessages(source: Source, promoText: string, termsText: string | undefined) {
   const parts = [`Operator: ${source.name}`, `Promotions page (${source.url}):`, promoText]
@@ -192,23 +220,38 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
 
   const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, 200) : ''
   if (!title) return { dropped: 'no title' }
-  const kind = KINDS.find((k) => k === raw.kind)
   const drop = (reason: string): Validated => ({ dropped: [`${title}: ${reason}.`, ...warnings].join(' ') })
-  if (!kind) return drop(`unknown kind ${String(raw.kind)}`)
+  if (raw.forGreatBritain === false) return drop('for customers outside Great Britain')
+  if (raw.excludedAs) return drop(`not scored (${raw.excludedAs})`)
+  // Bonus funds worth a stated % of the deposit are a match, though the model at times reports them as money.
+  const reward = raw.reward === 'money' && raw.matchPercent ? 'match' : REWARDS.find((r) => r === raw.reward)
+  if (!reward) return drop(`unknown reward ${String(raw.reward)}`)
 
   let minDeposit = field('minDeposit', raw.minDeposit, 0, 1000)
-  if (minDeposit === undefined && kind === 'no_deposit') minDeposit = 0
+  const qualifyingStake = field('qualifyingStake', raw.qualifyingStake, 0.01, 1000)
+  const noDeposit = raw.depositRequired === false && (reward === 'spins' || reward === 'money')
+  if (noDeposit) {
+    if (raw.minDeposit || raw.qualifyingStake) return drop('said to need no deposit, but a deposit or stake is given')
+    minDeposit = 0
+  }
+  // A new customer has no balance, so the stake that unlocks the reward has to be deposited first.
+  if (minDeposit === undefined && raw.newCustomersOnly) minDeposit = qualifyingStake
   if (minDeposit === undefined) return drop('minimum deposit not stated')
 
-  // A stated multiplier always wins over a 'none' base or a no-wager kind; no wagering at all
+  // A stated multiplier always wins over a 'none' base; no wagering at all
   // needs the page's own sentence saying so, as a wrong 'none' turns a wagered bonus into cash.
+  // Spins have no wagering on the deposit: a multiplier on it is the stake that unlocks them.
   const pageText = squash(sourceText)
   const on = BASES.find((b) => b === raw.wageringOn)
-  const multiplier = raw.wageringMultiplier === 0 ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
+  const unlocksSpins = on === 'deposit' && reward === 'spins' && !noDeposit
+  const stated = raw.wageringMultiplier === 0 ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
+  if (raw.wageringMultiplier && stated === undefined && !(unlocksSpins && qualifyingStake !== undefined)) return drop('wagering multiplier not found in the text')
+  const multiplier = unlocksSpins ? undefined : stated
+  const unlockStake = qualifyingStake ?? (unlocksSpins && stated !== undefined ? stated * minDeposit : undefined)
   let wagering: Offer['wagering']
   if (multiplier !== undefined) {
-    if (kind === 'no_wager_spins') return drop(`no-wager spins but the page states ${multiplier}x wagering`)
-    if (!on || on === 'none') return drop('wagering base not stated')
+    // A no-deposit offer has no deposit to wager, so a multiplier on it would score as no wagering at all.
+    if (!on || on === 'none' || (on === 'deposit' && noDeposit)) return drop('wagering base not stated')
     wagering = { multiplier, on }
   } else {
     // Case is ignored: a quote that starts mid-sentence is often given a new capital or loses one.
@@ -219,8 +262,21 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
 
   const matchPercent = field('matchPercent', raw.matchPercent, 1, 1000)
   const maxBonus = field('maxBonus', raw.maxBonus, 0, 10000)
-  const count = field('freeSpinsCount', raw.freeSpinsCount, 1, 2000)
-  const value = field('freeSpinsValue', raw.freeSpinsValue, 0.01, 10)
+  // The page may print only the parts of a total, so each part is checked against it and multiplied here.
+  // A total equal to its first part is that part (one day's spins, the coin size), not a second figure.
+  const total = (name: string, v: number | null, a: number | undefined, b: number | undefined, min: number, max: number) => {
+    if (a === undefined || b === undefined) return field(name, v, min, max)
+    const product = Math.round(a * b * 10000) / 10000
+    if (product >= min && product <= max && (v === null || v === a || v === product)) return product
+    warn(`${name} ${String(v)} does not match ${a} x ${b}; ignored.`)
+    return undefined
+  }
+  const perDay = field('freeSpinsPerDay', raw.freeSpinsPerDay, 1, 2000)
+  const days = field('freeSpinsDays', raw.freeSpinsDays, 1, 365)
+  const count = total('freeSpinsCount', raw.freeSpinsCount, perDay, days, 1, 2000)
+  const coinSize = field('freeSpinsCoinSize', raw.freeSpinsCoinSize, 0.01, 10)
+  const lines = field('freeSpinsLines', raw.freeSpinsLines, 1, 1000)
+  const value = total('freeSpinsValue', raw.freeSpinsValue, coinSize, lines, 0.01, 10)
   const freeSpins =
     count !== undefined && value !== undefined
       ? { count, valuePerSpin: value, ...(raw.freeSpinsGame?.trim() ? { game: raw.freeSpinsGame.trim().slice(0, 80) } : {}) }
@@ -230,9 +286,16 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const cbMax = field('cashbackMax', raw.cashbackMax, 0, 10000)
   const cashback = cbPercent !== undefined ? { percent: cbPercent, ...(cbMax !== undefined ? { max: cbMax } : {}) } : undefined
 
-  if (kind === 'deposit_match' && matchPercent === undefined) return drop('match percent not stated')
-  if ((kind === 'free_spins' || kind === 'no_wager_spins') && !freeSpins) return drop('spin count or value not stated')
-  if (kind === 'cashback' && !cashback) return drop('cashback percent not stated')
+  if (reward === 'match' && matchPercent === undefined) return drop('match percent not stated')
+  if (reward === 'spins' && !freeSpins) return drop('spin count or value not stated')
+  if (reward === 'cashback' && !cashback) return drop('cashback percent not stated')
+  if (reward === 'money' && maxBonus === undefined) return drop('reward not stated')
+  const kind = offerKind(reward, noDeposit, wagering.multiplier === 0)
+  if (!kind) return drop('a fixed bonus for a deposit is not scored')
+
+  if (unlockStake) {
+    warnings.push(`The reward needs £${unlockStake} staked first; the EV leaves out the expected loss on that stake.`)
+  }
 
   let bonusType = BONUS_TYPES.find((b) => b === raw.bonusType)
   if (!bonusType) {
@@ -301,6 +364,13 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   }
   offer.confidence = Math.max(0, +Math.min(confidenceCap, modelConfidence - penalty).toFixed(2))
   return { offer }
+}
+
+function offerKind(reward: (typeof REWARDS)[number], noDeposit: boolean, noWagering: boolean): OfferKind | undefined {
+  if (noDeposit) return 'no_deposit'
+  if (reward === 'spins') return noWagering ? 'no_wager_spins' : 'free_spins'
+  if (reward === 'match') return 'deposit_match'
+  return reward === 'cashback' ? 'cashback' : undefined
 }
 
 /** Whitespace collapsed to single spaces, so a quote matches across the page's line breaks. */

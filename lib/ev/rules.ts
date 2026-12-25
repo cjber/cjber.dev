@@ -11,11 +11,11 @@ const LOW_CONFIDENCE = 0.7
 function wageringOnBonus(offer: Offer): number | null {
   const { multiplier, on } = offer.wagering
   if (on === 'none' || multiplier <= 0) return 0
-  if (on !== 'deposit_plus_bonus') return multiplier
+  if (on !== 'deposit_plus_bonus' && on !== 'deposit') return multiplier
   const pct = offer.matchPercent
   if (!pct) return null
   // per pound of bonus there are 100 / pct pounds of deposit to wager as well
-  return multiplier * (1 + 100 / pct)
+  return on === 'deposit' ? (multiplier * 100) / pct : multiplier * (1 + 100 / pct)
 }
 
 function missingTerms(offer: Offer): string[] {
@@ -39,9 +39,10 @@ export function complianceWarnings(offer: Offer): string[] {
   const warnings: string[] = []
   const onBonus = wageringOnBonus(offer)
   if (onBonus === null) {
-    warnings.push(`Wagering is on deposit plus bonus with no match percent, so the 10x cap (${SR_CODE}) cannot be checked.`)
+    warnings.push(`Wagering is on deposit or deposit plus bonus with no match percent, so the 10x cap (${SR_CODE}) cannot be checked.`)
   } else if (onBonus > MAX_WAGERING_ON_BONUS) {
-    const how = offer.wagering.on === 'deposit_plus_bonus' ? ` (${offer.wagering.multiplier}x deposit plus bonus)` : ''
+    const { multiplier, on } = offer.wagering
+    const how = on === 'deposit_plus_bonus' ? ` (${multiplier}x deposit plus bonus)` : on === 'deposit' ? ` (${multiplier}x deposit)` : ''
     warnings.push(
       `Wagering of ${+onBonus.toFixed(1)}x the bonus funds${how} breaks the ${MAX_WAGERING_ON_BONUS}x cap (${SR_CODE}): the terms may be out of date or misread.`,
     )

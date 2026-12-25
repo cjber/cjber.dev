@@ -9,7 +9,7 @@ import { ResultCard } from './result-card'
 import { Button, ErrorLine, Field, inputClass } from './ui'
 
 const KINDS: OfferKind[] = ['deposit_match', 'free_spins', 'no_deposit', 'cashback', 'no_wager_spins']
-const BASES: WageringBase[] = ['bonus', 'deposit_plus_bonus', 'winnings', 'none']
+const BASES: WageringBase[] = ['bonus', 'deposit', 'deposit_plus_bonus', 'winnings', 'none']
 const BONUS_TYPES: BonusType[] = ['sticky', 'non_sticky', 'cash']
 
 type Form = {
@@ -73,6 +73,7 @@ const list = (value: string) => {
 }
 
 function toOffer(f: Form, base?: Offer): Offer {
+  if (f.kind === 'no_deposit' && f.wageringOn === 'deposit') throw new Error('A no-deposit offer has no deposit to wager: choose another wagering base')
   const spinCount = num(f.spinCount, 'Spin count')
   const cashbackPercent = num(f.cashbackPercent, 'Cashback %')
   return {
