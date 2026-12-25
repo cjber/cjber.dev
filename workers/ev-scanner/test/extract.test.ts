@@ -133,6 +133,7 @@ test('daily spins and coin sizes are multiplied from parts the page prints', () 
   assert.ok('offer' in v, JSON.stringify(v))
   assert.deepEqual(v.offer.freeSpins, { count: 100, valuePerSpin: 0.1 })
   assert.ok('dropped' in toOffer({ ...spins, freeSpinsDays: 7 }, source, daily, now), 'a part the page does not print is not multiplied')
+  assert.ok('dropped' in toOffer({ ...spins, freeSpinsCount: 150 }, source, daily, now), 'a total that disagrees with its parts is not scored')
 })
 
 test('a multiplier on the deposit unlocks the spins, so their winnings need their own wagering term', () => {
@@ -148,6 +149,9 @@ test('a multiplier on the deposit unlocks the spins, so their winnings need thei
 
   const unstated = toOffer({ ...spins, noWageringQuote: null }, source, text, now)
   assert.ok('dropped' in unstated && unstated.dropped.includes('wagering not stated'), JSON.stringify(unstated))
+
+  const unread = toOffer({ ...spins, minDeposit: 10, qualifyingStake: null, wageringMultiplier: 35 }, source, text, now)
+  assert.ok('dropped' in unread, 'a multiplier the page does not print is not taken for an unlocking stake')
 
   // the stake is still reported when the model gives only the multiplier
   const noStake = toOffer({ ...spins, minDeposit: 10, qualifyingStake: null, wageringMultiplier: 10 }, source, text, now)

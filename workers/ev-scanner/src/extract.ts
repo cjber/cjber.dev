@@ -245,7 +245,7 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const on = BASES.find((b) => b === raw.wageringOn)
   const unlocksSpins = on === 'deposit' && reward === 'spins' && !noDeposit
   const stated = raw.wageringMultiplier === 0 ? undefined : field('wageringMultiplier', raw.wageringMultiplier, 1, 200)
-  if (raw.wageringMultiplier && stated === undefined && !unlocksSpins) return drop('wagering multiplier not found in the text')
+  if (raw.wageringMultiplier && stated === undefined && !(unlocksSpins && qualifyingStake !== undefined)) return drop('wagering multiplier not found in the text')
   const multiplier = unlocksSpins ? undefined : stated
   const unlockStake = qualifyingStake ?? (unlocksSpins && stated !== undefined ? stated * minDeposit : undefined)
   let wagering: Offer['wagering']
@@ -263,14 +263,20 @@ export function toOffer(raw: RawOffer, source: Source, sourceText: string, now: 
   const matchPercent = field('matchPercent', raw.matchPercent, 1, 1000)
   const maxBonus = field('maxBonus', raw.maxBonus, 0, 10000)
   // The page may print only the parts of a total, so each part is checked against it and multiplied here.
-  const product = (a: number | undefined, b: number | undefined) =>
-    a !== undefined && b !== undefined ? Math.round(a * b * 10000) / 10000 : undefined
-  const count =
-    product(field('freeSpinsPerDay', raw.freeSpinsPerDay, 1, 500), field('freeSpinsDays', raw.freeSpinsDays, 1, 60)) ??
-    field('freeSpinsCount', raw.freeSpinsCount, 1, 2000)
-  const value =
-    product(field('freeSpinsCoinSize', raw.freeSpinsCoinSize, 0.01, 1), field('freeSpinsLines', raw.freeSpinsLines, 1, 100)) ??
-    field('freeSpinsValue', raw.freeSpinsValue, 0.01, 10)
+  // A total equal to its first part is that part (one day's spins, the coin size), not a second figure.
+  const total = (name: string, v: number | null, a: number | undefined, b: number | undefined, min: number, max: number) => {
+    if (a === undefined || b === undefined) return field(name, v, min, max)
+    const product = Math.round(a * b * 10000) / 10000
+    if (product >= min && product <= max && (v === null || v === a || v === product)) return product
+    warn(`${name} ${String(v)} does not match ${a} x ${b}; ignored.`)
+    return undefined
+  }
+  const perDay = field('freeSpinsPerDay', raw.freeSpinsPerDay, 1, 2000)
+  const days = field('freeSpinsDays', raw.freeSpinsDays, 1, 365)
+  const count = total('freeSpinsCount', raw.freeSpinsCount, perDay, days, 1, 2000)
+  const coinSize = field('freeSpinsCoinSize', raw.freeSpinsCoinSize, 0.01, 10)
+  const lines = field('freeSpinsLines', raw.freeSpinsLines, 1, 1000)
+  const value = total('freeSpinsValue', raw.freeSpinsValue, coinSize, lines, 0.01, 10)
   const freeSpins =
     count !== undefined && value !== undefined
       ? { count, valuePerSpin: value, ...(raw.freeSpinsGame?.trim() ? { game: raw.freeSpinsGame.trim().slice(0, 80) } : {}) }
