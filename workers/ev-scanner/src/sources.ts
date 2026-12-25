@@ -2,8 +2,7 @@
 // real request from a UK address. mode 'browser' marks pages that render their offers
 // with JavaScript or refuse plain requests. termsUrl is set only where the operator
 // publishes terms specific to its welcome or bonus offers, and may end in #id to start
-// reading at that element so the character cap does not cut off the offer's section. An
-// operator that refuses automated requests is left out, not worked around.
+// reading at that element so the character cap does not cut off the offer's section.
 
 export interface Source {
   name: string
