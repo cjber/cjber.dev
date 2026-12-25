@@ -19,7 +19,7 @@ export const SOURCES: Source[] = [
   { name: '888casino', url: 'https://www.888casino.com/promotions/', mode: 'fetch', termsUrl: 'https://www.888casino.com/promotions/deposit-welcome-uk/' },
   { name: 'Casumo', url: 'https://www.casumo.com/en-gb/promotions/', mode: 'fetch', termsUrl: 'https://www.casumo.com/en-gb/promotions/welcomeoffer-new/' },
   { name: 'Unibet', url: 'https://www.unibet.co.uk/casino', mode: 'fetch', termsUrl: 'https://www.unibet.co.uk/promotions/casino-promotions/free-spins-welcome-offer' },
-  { name: 'LeoVegas', url: 'https://www.leovegas.co.uk/promotions', mode: 'fetch' },
+  { name: 'LeoVegas', url: 'https://www.leovegas.co.uk/promotions', mode: 'fetch', termsUrl: 'https://www.leovegas.co.uk/promotions/welcome-offer-casino' },
   { name: 'Virgin Games', url: 'https://www.virgingames.com/', mode: 'fetch', termsUrl: 'https://www.virgingames.com/uk/casino-welcome-bonus' },
   { name: 'Jackpotjoy', url: 'https://www.jackpotjoy.com/', mode: 'fetch', termsUrl: 'https://www.jackpotjoy.com/uk/terms' },
   { name: 'Mecca Bingo', url: 'https://www.meccabingo.com/promotions', mode: 'fetch', termsUrl: 'https://www.meccabingo.com/promotions/mb-welcomeoffer-lo' },
@@ -33,9 +33,11 @@ export const SOURCES: Source[] = [
   { name: 'Pink Casino', url: 'https://www.pinkcasino.co.uk/', mode: 'fetch', termsUrl: 'https://www.pinkcasino.co.uk/promotions/welcome-deposit-offer' },
   { name: 'Dream Vegas', url: 'https://www.dreamvegas.com/en-gb/promotions', mode: 'fetch', termsUrl: 'https://www.dreamvegas.com/en-gb/promotions/welcome-offer' },
   { name: 'Genting Casino', url: 'https://www.gentingcasino.com/promotions/', mode: 'fetch', termsUrl: 'https://www.gentingcasino.com/promotions/welcome-bonus/' },
+  // No offers yet: no public page found that states the welcome spins' value and wagering.
   { name: 'Lottoland', url: 'https://www.lottoland.co.uk/', mode: 'fetch' },
   { name: 'Bally Casino', url: 'https://www.ballycasino.co.uk/', mode: 'fetch', termsUrl: 'https://www.ballycasino.co.uk/terms#welcomebonus' },
   { name: 'Spin and Win', url: 'https://www.spinandwin.com/promotions', mode: 'fetch', termsUrl: 'https://www.spinandwin.com/promotions/saw-newwelcomeoffer20-lo' },
+  // No offers yet: neither the offer page nor the bonus policy states the spin value.
   { name: 'HeySpin', url: 'https://www.heyspin.com/promotions', mode: 'fetch', termsUrl: 'https://www.heyspin.com/promotions/welcome-offer' },
   { name: 'Highbet', url: 'https://www.highbet.co.uk/promotions', mode: 'fetch', termsUrl: 'https://www.highbet.co.uk/promotions/casino-welcome-offer' },
   { name: 'Casushi', url: 'https://www.casushi.com/promotions', mode: 'fetch', termsUrl: 'https://www.casushi.com/promotions/p-583/' },
@@ -48,7 +50,6 @@ export const SOURCES: Source[] = [
   { name: 'Peachy Games', url: 'https://www.peachygames.com/promotions', mode: 'fetch', termsUrl: 'https://www.peachygames.com/promotions/p-577/' },
   { name: '32Red', url: 'https://www.32red.com/promotions', mode: 'browser', termsUrl: 'https://www.32red.com/welcome-offers/promotions' },
   { name: 'Hippodrome Online', url: 'https://www.hippodromeonline.com/promotions', mode: 'browser', termsUrl: 'https://www.hippodromeonline.com/promotions/promotions/welcome-bonus' },
-  { name: 'bet365 Casino', url: 'https://casino.bet365.com/home/en', mode: 'browser' },
   { name: 'William Hill Vegas', url: 'https://vegas.williamhill.com/en-gb/promotions', mode: 'browser' },
   { name: 'Ladbrokes', url: 'https://www.ladbrokes.com/en/promo/offers', mode: 'browser', termsUrl: 'https://www.ladbrokes.com/en/p/promotions/casino/300fswelcomegaming' },
   { name: 'Coral', url: 'https://www.coral.co.uk/en/promo/offers', mode: 'browser', termsUrl: 'https://www.coral.co.uk/en/p/promotions/gaming/welcomeoffer500fs' },
@@ -59,8 +60,10 @@ export const SOURCES: Source[] = [
   { name: 'Videoslots', url: 'https://www.videoslots.com/welcome-bonus/', mode: 'browser' },
   { name: 'Duelz', url: 'https://www.duelz.com/en-gb/', mode: 'browser' },
   { name: 'Mr Vegas', url: 'https://www.mrvegas.com/welcome-bonus/', mode: 'browser' },
+  // No offers yet: the offer and promo pages do not state the spin value.
   { name: 'Admiral Casino', url: 'https://www.admiralcasino.co.uk/en/promotions/free-spins', mode: 'browser' },
   { name: 'Foxy Bingo', url: 'https://www.foxybingo.com/en/promo/offers', mode: 'browser', termsUrl: 'https://www.foxybingo.com/en/p/promotions/welcome-offer-slots' },
+  // No offers yet (also Virgin Bet, below): the page gives the spin value but no page found states the wagering.
   { name: 'LiveScore Bet', url: 'https://www.livescorebet.com/uk/pages/promotions?type=welcome', mode: 'browser' },
   { name: 'Virgin Bet', url: 'https://www.virginbet.com/pages/promotions?type=welcome', mode: 'browser' },
   { name: 'All British Casino', url: 'https://www.allbritishcasino.com/en/bonus', mode: 'browser' },
