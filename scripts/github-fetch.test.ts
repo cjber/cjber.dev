@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { githubJson } from './github-fetch'
+import { githubJson, shrinkingPage } from './github-fetch'
 
 const quiet = { sleep: async () => {} }
 const respond = (status: number) => new Response(String(status), { status })
@@ -149,4 +149,31 @@ test('githubJson does not retry a 4xx', async () => {
   const { fetchImpl, calls } = sequence(respond(401))
   await assert.rejects(githubJson('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1] }), /GitHub 401/)
   assert.equal(calls.length, 1)
+})
+
+test('halves a history page that GitHub answers with 502 until it fits', async () => {
+  const sizes: number[] = []
+  const fetchImpl = (async (_url: unknown, init?: RequestInit) => {
+    const size = Number(init?.body)
+    sizes.push(size)
+    return size > 25 ? respond(502) : ok()
+  }) as typeof fetch
+  const result = await shrinkingPage(100, (size) =>
+    githubJson('https://x', { body: String(size) }, { ...quiet, fetchImpl, delays: [1] }),
+  )
+  assert.equal(result.size, 25)
+  assert.deepEqual(sizes, [100, 100, 50, 50, 25])
+})
+
+test('gives up on a 502 at one item a page, and does not shrink for other errors', async () => {
+  const sizes: number[] = []
+  const fail = (message: string) => async (size: number) => {
+    sizes.push(size)
+    throw new Error(message)
+  }
+  await assert.rejects(shrinkingPage(4, fail('GitHub 502 for https://x')), /GitHub 502/)
+  assert.deepEqual(sizes, [4, 2, 1])
+  sizes.length = 0
+  await assert.rejects(shrinkingPage(4, fail('GraphQL errors: nope')), /nope/)
+  assert.deepEqual(sizes, [4])
 })

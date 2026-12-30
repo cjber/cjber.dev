@@ -1,6 +1,6 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { githubJson } from './github-fetch'
+import { githubJson, shrinkingPage } from './github-fetch'
 import { config as loadEnv } from 'dotenv'
 
 loadEnv({ path: '.env.local' })
@@ -81,23 +81,23 @@ function parseNext(link: string): string | null {
   return null
 }
 
-async function graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+async function graphql<T>(query: string, variables: Record<string, unknown>, delays?: readonly number[]): Promise<T> {
   const { data: json } = await githubJson<{ data?: T; errors?: Array<{ message: string }> }>('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...baseHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
-  })
+  }, { delays })
   if (json.errors?.length) throw new Error(`GraphQL errors: ${json.errors.map((e) => e.message).join('; ')}`)
   return json.data as T
 }
 
 const HISTORY_QUERY = `
-  query($owner: String!, $name: String!, $author: CommitAuthor!, $since: GitTimestamp!, $cursor: String) {
+  query($owner: String!, $name: String!, $author: CommitAuthor!, $since: GitTimestamp!, $first: Int!, $cursor: String) {
     repository(owner: $owner, name: $name) {
       defaultBranchRef {
         target {
           ... on Commit {
-            history(first: 100, author: $author, since: $since, after: $cursor) {
+            history(first: $first, author: $author, since: $since, after: $cursor) {
               pageInfo { hasNextPage endCursor }
               nodes { oid committedDate additions deletions parents { totalCount } }
             }
@@ -136,22 +136,19 @@ async function fetchAuthoredCommits(
     }
     const all: Commit[] = []
     let cursor: string | null = null
-    let page = 0
+    let size = 100
     while (true) {
-      const data: HistoryResp = await graphql<HistoryResp>(HISTORY_QUERY, {
-        owner,
-        name,
-        author,
-        since: sinceIso,
-        cursor,
-      })
+      const next: { page: HistoryResp; size: number } = await shrinkingPage(size, (first, delays) =>
+        graphql<HistoryResp>(HISTORY_QUERY, { owner, name, author, since: sinceIso, first, cursor }, delays),
+      )
+      size = next.size
+      const data = next.page
       const history = data.repository?.defaultBranchRef?.target?.history
       if (!history) return all
       all.push(...history.nodes)
       if (!history.pageInfo.hasNextPage) return all
       cursor = history.pageInfo.endCursor
-      page++
-      if (page > 100) {
+      if (all.length > 10_000) {
         console.warn(`[stats] ${owner}/${name} pagination > 10k commits — stopping`)
         return all
       }

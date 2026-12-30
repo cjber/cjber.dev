@@ -151,3 +151,23 @@ function fetchOnce<T>(
     deps,
   )
 }
+
+// GitHub ends a GraphQL query that runs for about 10 seconds with a 502, and a
+// page of commit history with diff sizes can take that long. Asking again for
+// the same page fails the same way, so halve the page until it fits. `load` is
+// given short delays while the page can still shrink, and the full backoff only
+// at one item, where a 502 can no longer be the page's size.
+export async function shrinkingPage<T>(
+  size: number,
+  load: (size: number, delays: readonly number[]) => Promise<T>,
+): Promise<{ page: T; size: number }> {
+  for (;;) {
+    try {
+      return { page: await load(size, size > 1 ? RETRY_DELAYS_MS.slice(0, 1) : RETRY_DELAYS_MS), size }
+    } catch (error) {
+      if (size <= 1 || !/^GitHub 50[24] for /.test((error as Error).message)) throw error
+      size = Math.ceil(size / 2)
+      console.warn(`${(error as Error).message}, retrying with ${size} a page`)
+    }
+  }
+}
