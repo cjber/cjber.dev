@@ -25,6 +25,9 @@ type Deps = {
   fetchImpl?: typeof fetch
   sleep?: (ms: number) => Promise<void>
   delays?: readonly number[]
+  // How many times a 502 or 504 is retried before it is thrown, for a caller
+  // that can ask for less instead. Other failures keep every delay.
+  gatewayRetries?: number
   now?: () => number
   // Epoch ms after which waiting for a reset is pointless. Defaults to
   // FETCH_DEADLINE_EPOCH (seconds), which the refresh workflow sets so the
@@ -122,7 +125,8 @@ function fetchOnce<T>(
   init: RequestInit | undefined,
   deps: Deps,
 ): Promise<{ data: T; headers: Headers }> {
-  const { fetchImpl = fetch, now = Date.now } = deps
+  const { fetchImpl = fetch, now = Date.now, gatewayRetries = Infinity } = deps
+  let gatewayFailures = 0
   const exhausted = (reason: string) => () => {
     throw new Error(`${reason} for ${url}`)
   }
@@ -132,6 +136,9 @@ function fetchOnce<T>(
       const response = await fetchImpl(url, init)
       if (isRateLimitStatus(response)) {
         throw new RateLimited(`GitHub rate limit (${response.status}) for ${url}`, resetWaitMs(response.headers, now()))
+      }
+      if ((response.status === 502 || response.status === 504) && gatewayFailures++ >= gatewayRetries) {
+        throw new NonRetryable(`GitHub ${response.status} for ${url}`)
       }
       if (response.status >= 500) return { retry: `GitHub ${response.status}`, last: exhausted(`GitHub ${response.status}`) }
       if (!response.ok) throw new NonRetryable(`GitHub ${response.status} ${url}: ${await response.text()}`)
@@ -150,4 +157,48 @@ function fetchOnce<T>(
     },
     deps,
   )
+}
+
+// GitHub ends a GraphQL query that runs for about 10 seconds with a 502, and a
+// page of commit history with diff sizes can take that long. Asking again for
+// the same page fails the same way, so halve the page until it fits. `load` is
+// allowed one gateway retry while the page can still shrink, and every retry at
+// one item, where a 502 can no longer be the page's size.
+export async function shrinkingPage<T>(
+  size: number,
+  load: (size: number, gatewayRetries: number) => Promise<T>,
+): Promise<{ page: T; size: number }> {
+  for (;;) {
+    try {
+      return { page: await load(size, size > 1 ? 1 : Infinity), size }
+    } catch (error) {
+      if (size <= 1 || !/^GitHub 50[24] for /.test((error as Error).message)) throw error
+      size = Math.ceil(size / 2)
+      console.warn(`${(error as Error).message}, retrying with ${size} a page`)
+    }
+  }
+}
+
+// Pages through one list with shrinkingPage. After a shrink the size grows back
+// in steps, because most 502s pass and a page left small spends the rate limit on
+// many more requests. Each further shrink asks for one more successful page
+// before the next step, so a list that really is too slow at the larger size is
+// not asked for it again and again.
+export function shrinkingPager(max: number) {
+  let size = max
+  let shrinks = 0
+  let successes = 0
+  return async <T>(load: (size: number, gatewayRetries: number) => Promise<T>): Promise<T> => {
+    const next = await shrinkingPage(size, load)
+    if (next.size < size) {
+      shrinks++
+      successes = 0
+    }
+    size = next.size
+    if (++successes >= shrinks) {
+      size = Math.min(max, size + 10)
+      successes = 0
+    }
+    return next.page
+  }
 }
