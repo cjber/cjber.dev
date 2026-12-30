@@ -10,7 +10,7 @@ export type WeekStats = {
 }
 
 export type CalendarDay = { date: string; count: number; level: number }
-export type CalendarWeek = { firstDay: string; days: CalendarDay[] }
+export type CalendarWeek = { days: CalendarDay[] }
 
 export type GitHubSnapshot = {
   generatedAt: string

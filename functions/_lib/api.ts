@@ -4,8 +4,6 @@ import type { Claim, EvResult, Offer } from '../../lib/ev/types'
 export interface OfferRow {
   offer: Offer
   ev: EvResult | null
-  firstSeen: string
-  lastSeen: string
 }
 
 export interface ScanError {
