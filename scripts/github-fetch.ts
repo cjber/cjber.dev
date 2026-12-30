@@ -25,6 +25,9 @@ type Deps = {
   fetchImpl?: typeof fetch
   sleep?: (ms: number) => Promise<void>
   delays?: readonly number[]
+  // How many times a 502 or 504 is retried before it is thrown, for a caller
+  // that can ask for less instead. Other failures keep every delay.
+  gatewayRetries?: number
   now?: () => number
   // Epoch ms after which waiting for a reset is pointless. Defaults to
   // FETCH_DEADLINE_EPOCH (seconds), which the refresh workflow sets so the
@@ -122,7 +125,8 @@ function fetchOnce<T>(
   init: RequestInit | undefined,
   deps: Deps,
 ): Promise<{ data: T; headers: Headers }> {
-  const { fetchImpl = fetch, now = Date.now } = deps
+  const { fetchImpl = fetch, now = Date.now, gatewayRetries = Infinity } = deps
+  let gatewayFailures = 0
   const exhausted = (reason: string) => () => {
     throw new Error(`${reason} for ${url}`)
   }
@@ -132,6 +136,9 @@ function fetchOnce<T>(
       const response = await fetchImpl(url, init)
       if (isRateLimitStatus(response)) {
         throw new RateLimited(`GitHub rate limit (${response.status}) for ${url}`, resetWaitMs(response.headers, now()))
+      }
+      if ((response.status === 502 || response.status === 504) && gatewayFailures++ >= gatewayRetries) {
+        throw new NonRetryable(`GitHub ${response.status} for ${url}`)
       }
       if (response.status >= 500) return { retry: `GitHub ${response.status}`, last: exhausted(`GitHub ${response.status}`) }
       if (!response.ok) throw new NonRetryable(`GitHub ${response.status} ${url}: ${await response.text()}`)
@@ -155,15 +162,15 @@ function fetchOnce<T>(
 // GitHub ends a GraphQL query that runs for about 10 seconds with a 502, and a
 // page of commit history with diff sizes can take that long. Asking again for
 // the same page fails the same way, so halve the page until it fits. `load` is
-// given short delays while the page can still shrink, and the full backoff only
-// at one item, where a 502 can no longer be the page's size.
+// allowed one gateway retry while the page can still shrink, and every retry at
+// one item, where a 502 can no longer be the page's size.
 export async function shrinkingPage<T>(
   size: number,
-  load: (size: number, delays: readonly number[]) => Promise<T>,
+  load: (size: number, gatewayRetries: number) => Promise<T>,
 ): Promise<{ page: T; size: number }> {
   for (;;) {
     try {
-      return { page: await load(size, size > 1 ? RETRY_DELAYS_MS.slice(0, 1) : RETRY_DELAYS_MS), size }
+      return { page: await load(size, size > 1 ? 1 : Infinity), size }
     } catch (error) {
       if (size <= 1 || !/^GitHub 50[24] for /.test((error as Error).message)) throw error
       size = Math.ceil(size / 2)

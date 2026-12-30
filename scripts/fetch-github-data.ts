@@ -81,12 +81,12 @@ function parseNext(link: string): string | null {
   return null
 }
 
-async function graphql<T>(query: string, variables: Record<string, unknown>, delays?: readonly number[]): Promise<T> {
+async function graphql<T>(query: string, variables: Record<string, unknown>, gatewayRetries?: number): Promise<T> {
   const { data: json } = await githubJson<{ data?: T; errors?: Array<{ message: string }> }>('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...baseHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
-  }, { delays })
+  }, { gatewayRetries })
   if (json.errors?.length) throw new Error(`GraphQL errors: ${json.errors.map((e) => e.message).join('; ')}`)
   return json.data as T
 }
@@ -138,19 +138,21 @@ async function fetchAuthoredCommits(
     let cursor: string | null = null
     let size = 100
     while (true) {
-      const next: { page: HistoryResp; size: number } = await shrinkingPage(size, (first, delays) =>
-        graphql<HistoryResp>(HISTORY_QUERY, { owner, name, author, since: sinceIso, first, cursor }, delays),
+      const next: { page: HistoryResp; size: number } = await shrinkingPage(size, (first, gatewayRetries) =>
+        graphql<HistoryResp>(HISTORY_QUERY, { owner, name, author, since: sinceIso, first, cursor }, gatewayRetries),
       )
-      size = next.size
+      // Grow back after a success: most 502s pass, and a page left small spends
+      // the rate limit on many more requests.
+      size = Math.min(100, next.size + 10)
       const data = next.page
       const history = data.repository?.defaultBranchRef?.target?.history
       if (!history) return all
       all.push(...history.nodes)
       if (!history.pageInfo.hasNextPage) return all
       cursor = history.pageInfo.endCursor
-      if (all.length > 10_000) {
+      if (all.length >= 10_100) {
         console.warn(`[stats] ${owner}/${name} pagination > 10k commits — stopping`)
-        return all
+        return all.slice(0, 10_100)
       }
     }
   } catch (err) {

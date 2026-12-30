@@ -158,11 +158,21 @@ test('halves a history page that GitHub answers with 502 until it fits', async (
     sizes.push(size)
     return size > 25 ? respond(502) : ok()
   }) as typeof fetch
-  const result = await shrinkingPage(100, (size) =>
-    githubJson('https://x', { body: String(size) }, { ...quiet, fetchImpl, delays: [1] }),
+  const result = await shrinkingPage(100, (size, gatewayRetries) =>
+    githubJson('https://x', { body: String(size) }, { ...quiet, fetchImpl, delays: [1, 1, 1], gatewayRetries }),
   )
   assert.equal(result.size, 25)
   assert.deepEqual(sizes, [100, 100, 50, 50, 25])
+})
+
+test('a limit on gateway retries leaves other failures every delay', async () => {
+  const statuses = [503, 503, 503, 200]
+  const fetchImpl = (async () => {
+    const status = statuses.shift()!
+    return status === 200 ? ok() : respond(status)
+  }) as typeof fetch
+  await githubJson('https://x', undefined, { ...quiet, fetchImpl, delays: [1, 1, 1], gatewayRetries: 1 })
+  assert.deepEqual(statuses, [])
 })
 
 test('gives up on a 502 at one item a page, and does not shrink for other errors', async () => {
