@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T13:54:12.967Z",
+  "generatedAt": "2026-12-30T14:17:35.686Z",
   "weeks": [
     {
       "date": "2019-08-04",
@@ -1114,8 +1114,8 @@
       "additions": 10836,
       "deletions": 15550,
       "net": -4714,
-      "reddit-connectivity": -10007,
-      "reddit-model": 5293
+      "reddit-model": 5293,
+      "reddit-connectivity": -10007
     },
     {
       "date": "2023-11-12",
@@ -1329,8 +1329,8 @@
       "net": 1741,
       "dotfiles": 37,
       "ukcrawl": 62,
-      "ukroutes": 1576,
       "overture-uk": 43,
+      "ukroutes": 1576,
       "ingestion-checks": 23
     },
     {
@@ -1413,9 +1413,9 @@
       "additions": 518,
       "deletions": 1403,
       "net": -885,
+      "overture-uk": 1,
       "ukpoi": -592,
       "ukroutes": 4,
-      "overture-uk": 1,
       "access-to-everything": -298
     },
     {
@@ -1444,8 +1444,8 @@
       "additions": 1379,
       "deletions": 1618,
       "net": -239,
-      "ukroutes": -805,
       "overture-uk": 0,
+      "ukroutes": -805,
       "access-to-everything": 566
     },
     {
@@ -2081,9 +2081,9 @@
       "additions": 43744,
       "deletions": 52396,
       "net": -8652,
+      "berragan.co.uk": 6379,
       "nebula-web": 1339,
       "nebula": -16491,
-      "berragan.co.uk": 6379,
       "nebula-docs": 121
     },
     {
@@ -2111,9 +2111,9 @@
       "additions": 22359,
       "deletions": 9232,
       "net": 13127,
+      "berragan.co.uk": 23,
       "nebula-web": 797,
       "nebula": 11937,
-      "berragan.co.uk": 23,
       "dotfiles": 370
     },
     {
@@ -2173,10 +2173,10 @@
       "additions": 51131,
       "deletions": 85515,
       "net": -34384,
-      "oxide": 1616,
       "cjber.dev": -2009,
       "nebula-web": 668,
       "nebula": -41754,
+      "oxide": 1616,
       "nebula-mobile": 876,
       "hyprview": 558,
       "footprint-explorer": 5661
@@ -2228,7 +2228,7 @@
       "nebula-desktop": 4002,
       "nebula-mobile": 6216,
       "nebula-metabase": 201,
-      "parallax-old": 41911
+      "fastbrowse-evals": 41911
     },
     {
       "date": "2026-06-21",
@@ -2240,9 +2240,9 @@
       "nebula": 10684,
       "nebula-desktop": 27325,
       "dotfiles": -258,
-      "wowaddon": 252,
       "nebula-mobile": 7765,
-      "parallax-old": 1098
+      "wowaddon": 252,
+      "fastbrowse-evals": 1098
     },
     {
       "date": "2026-06-28",
@@ -2254,7 +2254,7 @@
       "nebula": 10172,
       "nebula-desktop": 1705,
       "nebula-mobile": 1499,
-      "parallax-old": 25033
+      "fastbrowse-evals": 25033
     },
     {
       "date": "2026-07-05",
@@ -2262,13 +2262,13 @@
       "additions": 56333,
       "deletions": 37958,
       "net": 18375,
-      "oxide": 0,
       "nebula-web": 14,
       "nebula": -5594,
+      "oxide": 0,
       "nebula-desktop": -327,
       "dotfiles": 1371,
       "nebula-mobile": -14,
-      "parallax-old": 22925
+      "fastbrowse-evals": 22925
     },
     {
       "date": "2026-07-12",
@@ -2281,7 +2281,7 @@
       "nebula-desktop": 12630,
       "dotfiles": 1362,
       "nebula-mobile": 7413,
-      "parallax-old": 2187
+      "fastbrowse-evals": 2187
     },
     {
       "date": "2026-07-19",
@@ -2296,7 +2296,7 @@
       "nebula-mobile": 1274,
       "nebula-metabase": 241,
       "nebula-ai-skill": 383,
-      "parallax-old": 7038
+      "fastbrowse-evals": 7038
     },
     {
       "date": "2026-07-26",
@@ -2309,7 +2309,7 @@
       "nebula-desktop": 7265,
       "dotfiles": 368,
       "nebula-mobile": 7552,
-      "parallax-old": -7073
+      "fastbrowse-evals": -7073
     },
     {
       "date": "2026-08-02",
@@ -2323,7 +2323,7 @@
       "dotfiles": 55,
       "nebula-mobile": 21323,
       "nebula-metabase": 821,
-      "parallax-old": 6100
+      "fastbrowse-evals": 6100
     },
     {
       "date": "2026-08-09",
@@ -2336,7 +2336,7 @@
       "nebula-desktop": 66,
       "dotfiles": 403,
       "nebula-mobile": -506,
-      "parallax-old": -7725
+      "fastbrowse-evals": -7725
     },
     {
       "date": "2026-08-16",
@@ -2349,7 +2349,7 @@
       "nebula-desktop": 14183,
       "dotfiles": 189,
       "nebula-mobile": 1092,
-      "parallax-old": 5664
+      "fastbrowse-evals": 5664
     },
     {
       "date": "2026-08-23",
@@ -2359,7 +2359,7 @@
       "net": 37640,
       "nebula": 17447,
       "dotfiles": 220,
-      "parallax-old": 19973
+      "fastbrowse-evals": 19973
     },
     {
       "date": "2026-08-30",
@@ -2372,7 +2372,7 @@
       "nebula-desktop": 140,
       "dotfiles": 5,
       "nebula-mobile": -10,
-      "parallax-old": 928
+      "fastbrowse-evals": 928
     },
     {
       "date": "2026-09-06",
@@ -2385,7 +2385,7 @@
       "nebula-desktop": 9577,
       "dotfiles": 399,
       "nebula-mobile": 9838,
-      "parallax-old": 846,
+      "fastbrowse-evals": 846,
       "wow-raid-spectacle": 60036
     },
     {
@@ -2397,13 +2397,13 @@
       "cjber.dev": 7251,
       "nebula-web": 1035,
       "nebula": 33877,
+      "fastbrowse": 19815,
       "nebula-desktop": 4777,
       "dotfiles": 269,
-      "fastbrowse": 19815,
       "fastbrowse-site": 888,
       "nebula-mobile": 1065,
       "nebula-metabase": 1172,
-      "parallax-old": 7082,
+      "fastbrowse-evals": 7082,
       "jev-ultrafast": 373
     },
     {
@@ -2414,22 +2414,22 @@
       "net": 309482,
       "cjber.dev": -4247,
       "nebula": 37878,
-      "nebula-desktop": 5225,
-      "dotfiles": 245,
       "fastbrowse": 22088,
-      "fastbrowse-site": 2737,
       "tweaks-forever": 19853,
-      "wowaddon": 7529,
-      "shortest-path-forever": 55576,
-      "nebula-docs": 124,
       "skillup-forever": 24178,
+      "shortest-path-forever": 55576,
       "legacy-forever": 28854,
       "adventure-guide-forever": 49631,
+      "nebula-desktop": 5225,
+      "dotfiles": 245,
+      "fastbrowse-site": 2737,
+      "nebula-docs": 124,
+      "wowaddon": 7529,
       "cjber": 13,
       "nebula-metabase": 398,
       ".github": 225,
       "nebula-ai-skill": 2384,
-      "parallax-old": 3018,
+      "fastbrowse-evals": 3018,
       "open-poker-bot": 14198,
       "sift": 26213,
       "work-orders-forever": 13362
@@ -2443,27 +2443,27 @@
       "cjber.dev": 700,
       "nebula-web": 141,
       "nebula": 56335,
-      "nebula-desktop": 10848,
-      "dotfiles": 67,
       "fastbrowse": 20164,
-      "fastbrowse-site": 79,
       "tweaks-forever": 13783,
-      "skills": 5826,
-      "kiln": 14126,
-      "fastbrowse-hosted": 0,
-      "wowaddon": 3,
-      "nebula-mobile": 4408,
-      "shortest-path-forever": 14770,
-      "nebula-docs": 10,
       "skillup-forever": 11576,
+      "shortest-path-forever": 14770,
+      "kiln": 14126,
       "legacy-forever": 10231,
       "adventure-guide-forever": 26542,
+      "nebula-desktop": 10848,
+      "dotfiles": 67,
+      "fastbrowse-hosted": 0,
+      "fastbrowse-site": 79,
+      "skills": 5826,
+      "nebula-mobile": 4408,
+      "nebula-docs": 10,
+      "wowaddon": 3,
       "gantry": -22,
       "bugpatrol": 3250,
       "cjber": 11,
       "nebula-metabase": 555,
       ".github": 6,
-      "parallax-old": 35825,
+      "fastbrowse-evals": 35825,
       "open-poker-bot": 3094,
       "sift": 1035,
       "work-orders-forever": 16980
@@ -2474,30 +2474,30 @@
       "additions": 349158,
       "deletions": 130931,
       "net": 218227,
+      "berragan.co.uk": 1758,
       "cjber.dev": 444,
       "nebula-web": 10,
       "nebula": 81818,
-      "berragan.co.uk": 1758,
-      "nebula-desktop": 18520,
-      "dotfiles": 823,
       "fastbrowse": 13799,
-      "fastbrowse-site": 12995,
       "tweaks-forever": 5627,
-      "skills": 2692,
-      "kiln": 300,
-      "fastbrowse-hosted": 3395,
-      "wowaddon": -5,
-      "nebula-mobile": 7331,
-      "shortest-path-forever": 11318,
-      "nebula-docs": 1879,
       "skillup-forever": 11847,
+      "shortest-path-forever": 11318,
+      "kiln": 300,
       "legacy-forever": 2671,
       "adventure-guide-forever": 12509,
+      "nebula-desktop": 18520,
+      "dotfiles": 823,
+      "fastbrowse-hosted": 3395,
+      "fastbrowse-site": 12995,
+      "skills": 2692,
+      "nebula-mobile": 7331,
+      "nebula-docs": 1879,
+      "wowaddon": -5,
       "gantry": 0,
       "bugpatrol": 9,
       "nebula-metabase": -2,
       "nebula-ai-skill": 400,
-      "parallax-old": 27388,
+      "fastbrowse-evals": 27388,
       "jev-ultrafast": 1,
       "sift": 700,
       "work-orders-forever": 0
@@ -2510,18 +2510,18 @@
       "net": 84810,
       "nebula": 3781,
       "fastbrowse": 11868,
-      "fastbrowse-site": 1099,
       "tweaks-forever": 11520,
-      "skills": 2552,
-      "fastbrowse-hosted": 4154,
-      "wowaddon": 151,
-      "nebula-mobile": 124,
-      "shortest-path-forever": 16468,
       "skillup-forever": 12839,
+      "shortest-path-forever": 16468,
       "legacy-forever": 6600,
       "adventure-guide-forever": 9017,
+      "fastbrowse-hosted": 4154,
+      "fastbrowse-site": 1099,
+      "skills": 2552,
+      "nebula-mobile": 124,
+      "wowaddon": 151,
       "cjber": 0,
-      "parallax-old": 3262,
+      "fastbrowse-evals": 3262,
       "sift": 1375
     },
     {
@@ -2532,19 +2532,19 @@
       "net": 107554,
       "nebula": 66,
       "fastbrowse": 11917,
-      "field-guide-forever": 41120,
-      "fastbrowse-site": 11412,
       "tweaks-forever": 2102,
-      "skills": -5315,
-      "fastbrowse-hosted": 858,
-      "nebula-mobile": 331,
-      "shortest-path-forever": 2704,
-      "forever-core": 27899,
       "skillup-forever": 3509,
+      "shortest-path-forever": 2704,
       "legacy-forever": 2335,
+      "forever-core": 27899,
+      "field-guide-forever": 41120,
       "adventure-guide-forever": 2656,
+      "fastbrowse-hosted": 858,
+      "fastbrowse-site": 11412,
+      "skills": -5315,
+      "nebula-mobile": 331,
       "hoard-forever": 3297,
-      "parallax-old": 137,
+      "fastbrowse-evals": 137,
       "atlas-forever": 2526
     },
     {
@@ -2553,31 +2553,31 @@
       "additions": 194255,
       "deletions": 1095986,
       "net": -901731,
-      "oxide": 9,
       "cjber.dev": 35,
       "nebula-web": 150,
       "nebula": -940937,
+      "fastbrowse": -66932,
+      "tweaks-forever": 864,
+      "skillup-forever": 802,
+      "shortest-path-forever": 804,
+      "legacy-forever": 750,
+      "forever-core": 6251,
+      "commissions-forever": 22867,
+      "field-guide-forever": -449,
+      "adventure-guide-forever": 1489,
+      "oxide": 9,
       "nebula-desktop": 3620,
       "dotfiles": -1719,
-      "fastbrowse": -66932,
-      "field-guide-forever": -449,
-      "fastbrowse-site": 18872,
-      "tweaks-forever": 864,
-      "skills": 151,
       "fastbrowse-hosted": 7141,
-      "wowaddon": 0,
+      "fastbrowse-site": 18872,
+      "skills": 151,
       "nebula-mobile": 6239,
-      "shortest-path-forever": 804,
-      "forever-core": 6251,
-      "skillup-forever": 802,
-      "legacy-forever": 750,
-      "commissions-forever": 22867,
-      "adventure-guide-forever": 1489,
+      "wowaddon": 0,
       "gantry": 199,
       "mayhem-fm": 21025,
       ".github": 4,
       "hoard-forever": 6340,
-      "parallax-old": 3502,
+      "fastbrowse-evals": 3502,
       "atlas-forever": 6874,
       "sift": 318
     },
@@ -2587,52 +2587,52 @@
       "additions": 1029181,
       "deletions": 619923,
       "net": 409258,
-      "oxide": 11,
+      "berragan.co.uk": -117,
       "cjber.dev": 355,
       "nebula-web": 197,
       "nebula": 21374,
-      "berragan.co.uk": -117,
+      "warden-web": 0,
+      "fastbrowse": -10257,
+      "tweaks-forever": 19093,
+      "skillup-forever": 20302,
+      "shortest-path-forever": 14890,
+      "kiln": 13356,
+      "legacy-forever": 12031,
+      "forever-core": 25518,
+      "commissions-forever": 30139,
+      "field-guide-forever": 38967,
+      "adventure-guide-forever": 20008,
+      "oxide": 11,
       "nebula-desktop": 132057,
       "dotfiles": -609,
-      "fastbrowse": -10257,
-      "field-guide-forever": 38967,
-      "fastbrowse-site": 4487,
-      "tweaks-forever": 19093,
-      "warden-web": 0,
       "cursebreaker": 112,
-      "skills": 1803,
-      "kiln": 13356,
       "fastbrowse-hosted": 7402,
-      "wowaddon": 5949,
+      "fastbrowse-site": 4487,
+      "skills": 1803,
       "nebula-mobile": 3211,
-      "shortest-path-forever": 14890,
       "wow.cjber.dev": 1028,
-      "forever-core": 25518,
-      "skillup-forever": 20302,
-      "legacy-forever": 12031,
+      "wowaddon": 5949,
       "sloppatrol": 1166,
       "mergeloop": 326,
-      "commissions-forever": 30139,
-      "adventure-guide-forever": 20008,
       "gantry": 0,
-      "nebula-blog": 0,
-      "peon.gg": 8,
       "speedpatrol": 964,
+      "nebula-blog": 0,
       "bugpatrol": 15950,
-      "tally": 6081,
-      "forever-dev": 456,
-      "keeper": 10166,
+      "peon.gg": 8,
       "zerosprey42-binds": 12131,
+      "tally": 6081,
+      "keeper": 10166,
+      "forever-dev": 456,
       "dogfood-bun-cli": 308,
       "shrike": 24085,
       "mayhem-fm": 9385,
       "nebula-ai-skill": -370,
       "dogfood-review-cc-pyreview": 57,
-      "hoard-forever": 2348,
       "parallax-private": 54339,
-      "parallax-old": -89306,
-      "atlas-forever": 0,
+      "hoard-forever": 2348,
+      "fastbrowse-evals": -89306,
       "wow-raid-spectacle": 53,
+      "atlas-forever": 0,
       "sift": -196
     },
     {
@@ -2641,44 +2641,44 @@
       "additions": 928795,
       "deletions": 315167,
       "net": 613628,
-      "oxide": 62,
       "cjber.dev": 165,
       "nebula-web": 39,
       "nebula": 12549,
+      "fastbrowse": 16768,
+      "macro-assist-forever": 143735,
+      "tweaks-forever": 33711,
+      "skillup-forever": 40419,
+      "shortest-path-forever": 44605,
+      "kiln": 3886,
+      "legacy-forever": 23524,
+      "forever-core": 75200,
+      "commissions-forever": 10593,
+      "field-guide-forever": 28287,
+      "adventure-guide-forever": 26697,
+      "oxide": 62,
       "nebula-desktop": 13098,
       "dotfiles": 321,
-      "fastbrowse": 16768,
-      "field-guide-forever": 28287,
-      "fastbrowse-site": 18834,
-      "tweaks-forever": 33711,
       "parallax": 61526,
-      "skills": 5385,
-      "kiln": 3886,
       "fastbrowse-hosted": 11783,
-      "wowaddon": 1914,
+      "fastbrowse-site": 18834,
+      "skills": 5385,
       "nebula-mobile": -739,
-      "shortest-path-forever": 44605,
       "wow.cjber.dev": 1606,
-      "forever-core": 75200,
-      "skillup-forever": 40419,
-      "legacy-forever": 23524,
+      "wowaddon": 1914,
       "mergeloop": 31,
-      "commissions-forever": 10593,
-      "macro-assist-forever": 143735,
-      "adventure-guide-forever": 26697,
       "gantry": 68,
-      "peon.gg": 100,
       "speedpatrol": 32,
       "bugpatrol": 54,
+      "peon.gg": 100,
+      "zerosprey42-binds": 103,
       "tally": 1516,
+      "keeper": 511,
       "forever-dev": 12801,
       "deskpilot": 17264,
-      "keeper": 511,
-      "zerosprey42-binds": 103,
-      "cjber": 9,
-      "shrike": -5,
       "mergepatrol-fork-lab": 45,
+      "cjber": 9,
       "nebula-metabase": -40,
+      "shrike": -5,
       "kiln-forever": 1336,
       "nebula-ai-skill": 486,
       "parallax-private": 5349
@@ -2689,56 +2689,56 @@
       "additions": 1031039,
       "deletions": 239724,
       "net": 791315,
-      "oxide": 34,
+      "berragan.co.uk": -176,
       "cjber.dev": 241,
       "nebula-web": 990,
       "nebula": 32467,
-      "berragan.co.uk": -176,
+      "fastbrowse": 20146,
+      "tradewind-forever": 79948,
+      "gathering-guide-forever": 67376,
+      "macro-assist-forever": 10425,
+      "tweaks-forever": 10120,
+      "skillup-forever": 36351,
+      "shortest-path-forever": 70240,
+      "ledger-forever": 71968,
+      "kiln": 12254,
+      "legacy-forever": 8646,
+      "forever-core": 20815,
+      "commissions-forever": 8723,
+      "field-guide-forever": 9312,
+      "adventure-guide-forever": 14361,
+      "oxide": 34,
       "nebula-desktop": -1169,
       "dotfiles": 1225,
-      "fastbrowse": 20146,
-      "field-guide-forever": 9312,
-      "fastbrowse-site": 16876,
-      "tweaks-forever": 10120,
       "parallax": 8599,
-      "skills": 4911,
-      "kiln": 12254,
       "fastbrowse-hosted": 11222,
-      "wowaddon": 634,
+      "fastbrowse-site": 16876,
+      "skills": 4911,
       "nebula-mobile": 1560,
-      "shortest-path-forever": 70240,
       "wow.cjber.dev": 46,
       "nebula-docs": -822,
-      "ledger-forever": 71968,
-      "tradewind-forever": 79948,
-      "forever-core": 20815,
-      "skillup-forever": 36351,
-      "legacy-forever": 8646,
+      "wowaddon": 634,
       "sloppatrol": 891,
       "mergeloop": 1250,
-      "commissions-forever": 8723,
-      "macro-assist-forever": 10425,
-      "adventure-guide-forever": 14361,
-      "peon.gg": 28,
       "speedpatrol": 3467,
       "bugpatrol": 2319,
-      "gathering-guide-forever": 67376,
-      "tally": 579,
+      "peon.gg": 28,
       "homebrew-nebula": 17,
+      "zerosprey42-binds": 114,
+      "tally": 579,
+      "keeper": 550,
       "forever-dev": 25682,
       "deskpilot": 9747,
-      "keeper": 550,
-      "zerosprey42-binds": 114,
+      "nebula-metabase": 136,
       "dogfood-bun-cli": 2,
       "shrike": 33,
-      "nebula-metabase": 136,
+      "mayhem-fm": 124,
       "kindlewood": 194815,
       "kiln-forever": 200,
-      "mayhem-fm": 124,
       ".github": 206,
+      "pick-dont-generate": 33764,
       "paas": -28,
-      "nebula-ai-skill": 96,
-      "pick-dont-generate": 33764
+      "nebula-ai-skill": 96
     },
     {
       "date": "2026-11-22",
@@ -2749,40 +2749,40 @@
       "cjber.dev": 152,
       "nebula-web": 875,
       "nebula": 23038,
+      "fastbrowse": -17740,
+      "tradewind-forever": 1915,
+      "gathering-guide-forever": 8269,
+      "macro-assist-forever": 1801,
+      "tweaks-forever": 2144,
+      "skillup-forever": -6875,
+      "shortest-path-forever": 21742,
+      "ledger-forever": 2086,
+      "kiln": 3326,
+      "legacy-forever": 2954,
+      "forever-core": -593,
+      "commissions-forever": 1510,
+      "field-guide-forever": 2019,
+      "adventure-guide-forever": 8853,
       "nebula-desktop": -67804,
       "dotfiles": 256,
-      "fastbrowse": -17740,
-      "field-guide-forever": 2019,
-      "fastbrowse-site": 1163,
-      "tweaks-forever": 2144,
       "parallax": 7410,
-      "skills": 2680,
-      "kiln": 3326,
       "fastbrowse-hosted": 4549,
-      "wowaddon": 379,
+      "fastbrowse-site": 1163,
+      "skills": 2680,
       "nebula-mobile": -4151,
-      "shortest-path-forever": 21742,
       "wow.cjber.dev": 179,
       "nebula-docs": 105,
-      "ledger-forever": 2086,
-      "tradewind-forever": 1915,
-      "forever-core": -593,
-      "skillup-forever": -6875,
-      "legacy-forever": 2954,
+      "wowaddon": 379,
       "mergeloop": 455,
-      "commissions-forever": 1510,
-      "macro-assist-forever": 1801,
-      "adventure-guide-forever": 8853,
       "bugpatrol": 378,
-      "gathering-guide-forever": 8269,
       "tally": 10,
+      "keeper": 964,
       "forever-dev": 4991,
       "deskpilot": 601,
-      "keeper": 964,
       "shrike": 4,
       "kiln-forever": -134,
-      "nebula-ai-skill": 126,
-      "pick-dont-generate": 201
+      "pick-dont-generate": 201,
+      "nebula-ai-skill": 126
     },
     {
       "date": "2026-11-29",
@@ -2793,39 +2793,39 @@
       "cjber.dev": -29,
       "nebula-web": -12160,
       "nebula": -157907,
+      "fastbrowse": -2494,
+      "tradewind-forever": 148,
+      "gathering-guide-forever": 31176,
+      "macro-assist-forever": 624,
+      "tweaks-forever": 291,
+      "skillup-forever": 6424,
+      "shortest-path-forever": 6721,
+      "ledger-forever": 166,
+      "kiln": 3479,
+      "legacy-forever": 1182,
+      "forever-core": 2444,
+      "commissions-forever": 190,
+      "field-guide-forever": 229,
+      "adventure-guide-forever": 1490,
       "nebula-desktop": 32513,
       "dotfiles": 1115,
-      "fastbrowse": -2494,
-      "field-guide-forever": 229,
-      "fastbrowse-site": 160,
-      "tweaks-forever": 291,
       "parallax": 2270,
-      "skills": 2234,
-      "kiln": 3479,
       "fastbrowse-hosted": 226,
-      "wowaddon": 26,
+      "fastbrowse-site": 160,
+      "skills": 2234,
       "nebula-mobile": 2656,
-      "shortest-path-forever": 6721,
       "wow.cjber.dev": 35,
       "nebula-docs": 4,
-      "ledger-forever": 166,
-      "tradewind-forever": 148,
-      "forever-core": 2444,
-      "skillup-forever": 6424,
-      "legacy-forever": 1182,
+      "wowaddon": 26,
       "sloppatrol": 0,
       "mergeloop": 4515,
-      "commissions-forever": 190,
-      "macro-assist-forever": 624,
-      "adventure-guide-forever": 1490,
       "gantry": 294,
       "speedpatrol": 0,
       "bugpatrol": 136,
-      "gathering-guide-forever": 31176,
       "tally": 244,
+      "keeper": 1278,
       "forever-dev": 1366,
       "deskpilot": 74,
-      "keeper": 1278,
       "nebula-metabase": 203,
       "kindlewood": -1791,
       "kiln-forever": 29,
@@ -2834,44 +2834,44 @@
     {
       "date": "2026-12-06",
       "weekTimestamp": 1796515200,
-      "additions": 494387,
+      "additions": 494351,
       "deletions": 350186,
-      "net": 144201,
+      "net": 144165,
       "cjber.dev": 32,
       "nebula-web": -495,
       "nebula": -25584,
+      "sweep-state": -39417,
+      "fastbrowse": -221,
+      "hud-forever": 71133,
+      "tradewind-forever": 860,
+      "natter-forever": 74264,
+      "gathering-guide-forever": 1108,
+      "macro-assist-forever": 2271,
+      "tweaks-forever": 1447,
+      "skillup-forever": 2699,
+      "shortest-path-forever": 9229,
+      "ledger-forever": 969,
+      "kiln": 1947,
+      "legacy-forever": 1047,
+      "forever-core": 2895,
+      "commissions-forever": 955,
+      "field-guide-forever": 1300,
+      "adventure-guide-forever": 2264,
       "nebula-desktop": 13712,
       "dotfiles": 5,
-      "fastbrowse": -221,
-      "sweep-state": -39381,
-      "field-guide-forever": 1300,
-      "tweaks-forever": 1447,
       "parallax": 928,
-      "skills": 4698,
-      "kiln": 1947,
       "fastbrowse-hosted": 155,
-      "wowaddon": 151,
+      "skills": 4698,
       "nebula-mobile": 8947,
-      "shortest-path-forever": 9229,
       "wow.cjber.dev": 5,
-      "ledger-forever": 969,
-      "tradewind-forever": 860,
-      "forever-core": 2895,
-      "skillup-forever": 2699,
-      "legacy-forever": 1047,
-      "hud-forever": 71133,
+      "wowaddon": 151,
       "mergeloop": 786,
-      "natter-forever": 74264,
-      "commissions-forever": 955,
-      "macro-assist-forever": 2271,
-      "adventure-guide-forever": 2264,
       "zero-python": -45,
       "gantry": -116,
       "nebula-blog": -3,
       "bugpatrol": 1519,
-      "gathering-guide-forever": 1108,
-      "forever-dev": 3153,
       "keeper": 1510,
+      "forever-dev": 3153,
       "kiln-forever": 57
     },
     {
@@ -2883,74 +2883,74 @@
       "cjber.dev": 24077,
       "nebula-web": -157,
       "nebula": 51047,
+      "sweep-state": -26621,
+      "eyeball-bosses": 6075,
+      "enemy-pathfinding": 4888,
+      "duskward": 8956,
+      "sporeline": 20932,
+      "fastbrowse": 14107,
+      "hud-forever": 3858,
+      "tradewind-forever": 1099,
+      "natter-forever": 1049,
+      "gathering-guide-forever": 13573,
+      "macro-assist-forever": 34113,
+      "tweaks-forever": 14229,
+      "skillup-forever": 6375,
+      "shortest-path-forever": 45487,
+      "ledger-forever": 1024,
+      "kiln": 1907,
+      "legacy-forever": 816,
+      "forever-core": 3531,
+      "commissions-forever": 2812,
+      "field-guide-forever": 644,
+      "adventure-guide-forever": 3067,
+      "boss-practice-modded": 6374,
+      "hearth-and-comfort": 4231,
       "enemy-minion-conversion": 6670,
       "nebula-desktop": 35148,
       "dotfiles": 562,
-      "fastbrowse": 14107,
-      "sweep-state": -26621,
-      "enemy-pathfinding": 4888,
-      "eyeball-bosses": 6075,
-      "boss-practice-modded": 6374,
-      "hearth-and-comfort": 4231,
-      "field-guide-forever": 644,
-      "fastbrowse-site": 467,
-      "tweaks-forever": 14229,
-      "sporeline": 20932,
       "parallax": 785,
-      "skills": 2151,
-      "kiln": 1907,
       "fastbrowse-hosted": 341,
-      "minecraft-tweaks": 14211,
-      "wowaddon": 20,
-      "stillborough": 11824,
+      "fastbrowse-site": 467,
+      "skills": 2151,
       "nebula-mobile": 9781,
-      "shortest-path-forever": 45487,
-      "mineheim": 13334,
       "wow.cjber.dev": 7684,
+      "stillborough": 11824,
       "nebula-docs": -40,
-      "ledger-forever": 1024,
-      "tradewind-forever": 1099,
-      "duskward": 8956,
-      "forever-core": 3531,
+      "minecraft-tweaks": 14211,
+      "mineheim": 13334,
+      "wowaddon": 20,
+      "stardew-qol": 15092,
       "legacy-console-interface": 6074,
       "terraria-builders-kit": 9214,
+      "terraria-tweaks": 9176,
+      "terraria-qol": 7262,
+      "gravekeeper-npc": 4041,
       "industrial-farm-buildings": 4935,
       "stardew-tweaks": 5100,
-      "stardew-qol": 15092,
-      "terraria-qol": 7262,
-      "terraria-tweaks": 9176,
-      "skillup-forever": 6375,
-      "gravekeeper-npc": 4041,
-      "before-day-one": 5630,
-      "phaseghost": 3669,
       "retrostructures": 1801,
-      "npc-meetup": 4558,
-      "zombie-golems": 4432,
       "regional-resources": 4443,
-      "legacy-forever": 816,
+      "zombie-golems": 4432,
+      "phaseghost": 3669,
+      "npc-meetup": 4558,
       "mythic-villages": 3613,
       "classic-structure-swap": 3709,
-      "hud-forever": 3858,
-      "rude-dialogue-choices": 5237,
+      "before-day-one": 5630,
       "walnut-room-missions": 3295,
-      "mergeloop": -10,
-      "natter-forever": 1049,
       "overworld-odds": 36016,
-      "mods": 804,
+      "rude-dialogue-choices": 5237,
+      "mergeloop": -10,
       "carrionwake": 9724,
-      "commissions-forever": 2812,
-      "macro-assist-forever": 34113,
-      "adventure-guide-forever": 3067,
       "zero-python": 48,
       "holdfasts": 2123,
-      "peon.gg": 18954,
       "bugpatrol": 962,
-      "gathering-guide-forever": 13573,
-      "tally": 50,
+      "mods": 804,
+      "peon.gg": 18954,
       "crochet.gg": 2935,
-      "forever-dev": 1852,
-      "keeper": 78,
       "zerosprey42-binds": 0,
+      "tally": 50,
+      "keeper": 78,
+      "forever-dev": 1852,
       "kiln-forever": -86
     },
     {
@@ -2959,317 +2959,316 @@
       "additions": 695332,
       "deletions": 401448,
       "net": 293884,
-      "hq": 7523,
-      "oxide": -240,
+      "berragan.co.uk": -1475,
       "cjber.dev": 269,
       "nebula-web": -289,
       "nebula": 59782,
-      "enemy-minion-conversion": 300,
-      "berragan.co.uk": -1475,
+      "sweep-state": -13672,
+      "eyeball-bosses": 246,
+      "enemy-pathfinding": 444,
+      "duskward": 3047,
+      "sporeline": 21444,
+      "fastbrowse": 20458,
+      "hud-forever": 991,
+      "tradewind-forever": 859,
+      "natter-forever": 1127,
+      "gathering-guide-forever": 968,
+      "macro-assist-forever": 768,
+      "tweaks-forever": 902,
+      "skillup-forever": 3970,
+      "shortest-path-forever": 4306,
+      "walktheplan": 19960,
+      "ledger-forever": 730,
+      "kiln": 10260,
+      "legacy-forever": 737,
+      "forever-core": 4844,
+      "commissions-forever": 1383,
+      "field-guide-forever": 1071,
+      "adventure-guide-forever": 1123,
+      "boss-practice-modded": 216,
+      "oxide": -240,
+      "hq": 7523,
+      "hearth-and-comfort": 370,
       "shutters": 43249,
+      "enemy-minion-conversion": 300,
       "nebula-desktop": 21080,
       "dotfiles": 932,
-      "fastbrowse": 20458,
-      "sweep-state": -13672,
-      "enemy-pathfinding": 444,
-      "eyeball-bosses": 246,
-      "boss-practice-modded": 216,
-      "hearth-and-comfort": 370,
-      "field-guide-forever": 1071,
-      "fastbrowse-site": -67836,
-      "tweaks-forever": 902,
       "cursebreaker": -8,
-      "walktheplan": 19960,
-      "sporeline": 21444,
-      "parallax": 325,
-      "skills": 7045,
-      "kiln": 10260,
-      "fastbrowse-hosted": -761,
-      "minecraft-tweaks": 1035,
       "sixmax": 31988,
-      "stillborough": 5364,
+      "parallax": 325,
+      "fastbrowse-hosted": -761,
+      "fastbrowse-site": -67836,
+      "skills": 7045,
       "nebula-mobile": 1021,
-      "shortest-path-forever": 4306,
       "mineheim-series": 2048,
-      "mineheim": 30456,
       "wow.cjber.dev": -4795,
+      "stillborough": 5364,
       "nebula-docs": 547,
-      "ledger-forever": 730,
-      "tradewind-forever": 859,
-      "duskward": 3047,
-      "forever-core": 4844,
+      "minecraft-tweaks": 1035,
+      "mineheim": 30456,
+      "stardew-qol": 386,
       "legacy-console-interface": 218,
       "terraria-builders-kit": 380,
+      "terraria-tweaks": 129,
+      "terraria-qol": 21,
+      "gravekeeper-npc": 17,
       "industrial-farm-buildings": 72,
       "stardew-tweaks": 174,
-      "stardew-qol": 386,
-      "terraria-qol": 21,
-      "terraria-tweaks": 129,
-      "skillup-forever": 3970,
-      "gravekeeper-npc": 17,
-      "before-day-one": 3926,
       "retrostructures": -6,
       "npc-meetup": 96,
-      "legacy-forever": 737,
       "mythic-villages": 2,
       "classic-structure-swap": 2673,
-      "hud-forever": 991,
-      "rude-dialogue-choices": 39,
+      "before-day-one": 3926,
       "walnut-room-missions": 455,
-      "mergeloop": 589,
-      "natter-forever": 1127,
       "overworld-odds": 4502,
-      "mods": 106,
+      "rude-dialogue-choices": 39,
+      "mergeloop": 589,
       "carrionwake": 718,
-      "commissions-forever": 1383,
-      "macro-assist-forever": 768,
-      "adventure-guide-forever": 1123,
-      "peon.gg": 162,
       "speedpatrol": 0,
-      "gathering-guide-forever": 968,
-      "tally": -14,
+      "mods": 106,
+      "peon.gg": 162,
       "38-circus-drive": 3606,
-      "forever-dev": 3172,
+      "tally": -14,
       "keeper": 80,
+      "forever-dev": 3172,
       "posts": 950,
-      "shrike": -15,
       "nebula-metabase": 206,
       "3-banks-terrace": 46517,
+      "shrike": -15,
       "agentlabs-ltd": 611,
       "kiln-forever": 0
     },
     {
       "date": "2026-12-27",
       "weekTimestamp": 1798329600,
-      "additions": 424423,
-      "deletions": 635813,
-      "net": -211390,
-      "hq": -1,
-      "oxide": -8,
-      "cjber.dev": 172,
+      "additions": 429207,
+      "deletions": 643401,
+      "net": -214194,
+      "berragan.co.uk": -2,
+      "cjber.dev": 167,
       "nebula-web": -63962,
-      "nebula": -310747,
-      "enemy-minion-conversion": 1167,
-      "berragan.co.uk": 0,
+      "nebula": -310745,
+      "sweep-state": -2110,
+      "eyeball-bosses": 1320,
+      "enemy-pathfinding": 519,
+      "duskward": 4302,
+      "sporeline": 2429,
+      "fastbrowse": 3724,
+      "hud-forever": 1478,
+      "tradewind-forever": 361,
+      "natter-forever": 1521,
+      "gathering-guide-forever": 364,
+      "macro-assist-forever": 73990,
+      "tweaks-forever": 4941,
+      "skillup-forever": 1708,
+      "shortest-path-forever": 3351,
+      "walktheplan": 1,
+      "ledger-forever": 361,
+      "kiln": 652,
+      "legacy-forever": 361,
+      "forever-core": 989,
+      "commissions-forever": 419,
+      "field-guide-forever": 361,
+      "adventure-guide-forever": 952,
+      "boss-practice-modded": 1333,
+      "oxide": -8,
+      "hq": -1,
+      "hearth-and-comfort": -62,
       "shutters": 2875,
+      "enemy-minion-conversion": 1167,
       "nebula-desktop": 8418,
       "dotfiles": -107,
-      "fastbrowse": 3724,
-      "sweep-state": 686,
-      "enemy-pathfinding": 519,
-      "eyeball-bosses": 1320,
-      "boss-practice-modded": 1333,
-      "hearth-and-comfort": -62,
-      "field-guide-forever": 361,
-      "fastbrowse-site": 27714,
-      "tweaks-forever": 4941,
-      "walktheplan": 1,
-      "sporeline": 2438,
-      "parallax": -37839,
-      "skills": 78,
-      "kiln": 652,
-      "fastbrowse-hosted": 253,
-      "minecraft-tweaks": -188,
-      "apex": 9384,
       "sixmax": 6713,
-      "stillborough": -141,
+      "parallax": -37839,
+      "fastbrowse-hosted": 253,
+      "fastbrowse-site": 27714,
+      "skills": 78,
       "nebula-mobile": 4164,
-      "shortest-path-forever": 3351,
-      "mineheim": 5257,
       "wow.cjber.dev": 1,
+      "apex": 9384,
+      "stillborough": -141,
       "nebula-docs": -11,
-      "ledger-forever": 361,
-      "tradewind-forever": 361,
-      "duskward": 4302,
-      "forever-core": 989,
+      "minecraft-tweaks": -188,
+      "mineheim": 5257,
+      "stardew-qol": 3707,
       "legacy-console-interface": 1458,
       "terraria-builders-kit": 1356,
+      "terraria-tweaks": 2341,
+      "terraria-qol": 2248,
+      "gravekeeper-npc": 923,
       "industrial-farm-buildings": 829,
       "stardew-tweaks": 1177,
-      "stardew-qol": 3707,
-      "terraria-qol": 2248,
-      "terraria-tweaks": 2341,
-      "skillup-forever": 1708,
-      "gravekeeper-npc": 923,
-      "before-day-one": -179,
-      "phaseghost": -13,
       "retrostructures": -14,
-      "npc-meetup": 1561,
-      "zombie-golems": -13,
       "regional-resources": -13,
-      "legacy-forever": 361,
+      "zombie-golems": -13,
+      "phaseghost": -13,
+      "npc-meetup": 1561,
       "mythic-villages": -13,
       "classic-structure-swap": -162,
-      "hud-forever": 1475,
-      "rude-dialogue-choices": 11007,
+      "before-day-one": -179,
       "walnut-room-missions": 1314,
-      "mergeloop": 1113,
       "nebula-gtm": 354,
-      "natter-forever": 1521,
       "overworld-odds": -160,
-      "mods": -3,
+      "rude-dialogue-choices": 11007,
+      "mergeloop": 1113,
       "carrionwake": -153,
-      "commissions-forever": 419,
-      "macro-assist-forever": 73990,
-      "adventure-guide-forever": 952,
       "holdfasts": -12,
       "nebula-blog": 701,
-      "gathering-guide-forever": 361
+      "mods": -3
     }
   ],
   "repoNames": [
-    "hq",
-    "oxide",
+    "berragan.co.uk",
     "cjber.dev",
     "nebula-web",
     "nebula",
-    "enemy-minion-conversion",
-    "berragan.co.uk",
+    "sweep-state",
+    "eyeball-bosses",
+    "warden-web",
+    "enemy-pathfinding",
+    "duskward",
+    "sporeline",
+    "fastbrowse",
+    "hud-forever",
+    "tradewind-forever",
+    "natter-forever",
+    "gathering-guide-forever",
+    "macro-assist-forever",
+    "tweaks-forever",
+    "skillup-forever",
+    "shortest-path-forever",
+    "walktheplan",
+    "ledger-forever",
+    "kiln",
+    "legacy-forever",
+    "forever-core",
+    "commissions-forever",
+    "field-guide-forever",
+    "adventure-guide-forever",
+    "boss-practice-modded",
+    "oxide",
+    "hq",
+    "hearth-and-comfort",
     "shutters",
+    "enemy-minion-conversion",
     "nebula-desktop",
     "dotfiles",
-    "fastbrowse",
-    "sweep-state",
-    "enemy-pathfinding",
-    "eyeball-bosses",
-    "boss-practice-modded",
-    "hearth-and-comfort",
-    "field-guide-forever",
-    "fastbrowse-site",
-    "tweaks-forever",
-    "warden-web",
     "cursebreaker",
-    "walktheplan",
-    "sporeline",
-    "parallax",
-    "skills",
-    "kiln",
-    "fastbrowse-hosted",
-    "minecraft-tweaks",
-    "apex",
-    "wowaddon",
     "sixmax",
-    "stillborough",
+    "parallax",
+    "fastbrowse-hosted",
+    "fastbrowse-site",
+    "skills",
     "nebula-mobile",
-    "shortest-path-forever",
     "mineheim-series",
-    "mineheim",
     "wow.cjber.dev",
+    "apex",
+    "stillborough",
     "nebula-docs",
-    "ledger-forever",
-    "tradewind-forever",
-    "duskward",
-    "forever-core",
+    "minecraft-tweaks",
+    "mineheim",
+    "wowaddon",
+    "stardew-qol",
     "legacy-console-interface",
     "terraria-builders-kit",
+    "terraria-tweaks",
+    "terraria-qol",
+    "gravekeeper-npc",
     "industrial-farm-buildings",
     "stardew-tweaks",
-    "stardew-qol",
-    "terraria-qol",
-    "terraria-tweaks",
-    "skillup-forever",
-    "gravekeeper-npc",
-    "before-day-one",
-    "phaseghost",
     "retrostructures",
-    "npc-meetup",
-    "zombie-golems",
     "regional-resources",
-    "legacy-forever",
+    "zombie-golems",
+    "phaseghost",
+    "npc-meetup",
     "mythic-villages",
-    "sloppatrol",
     "classic-structure-swap",
-    "hud-forever",
-    "rude-dialogue-choices",
+    "before-day-one",
     "walnut-room-missions",
-    "mergeloop",
     "nebula-gtm",
-    "natter-forever",
+    "sloppatrol",
     "overworld-odds",
-    "mods",
+    "rude-dialogue-choices",
+    "mergeloop",
     "carrionwake",
-    "commissions-forever",
-    "macro-assist-forever",
-    "adventure-guide-forever",
     "zero-python",
     "gantry",
     "holdfasts",
-    "nebula-blog",
-    "peon.gg",
     "speedpatrol",
+    "nebula-blog",
     "bugpatrol",
-    "gathering-guide-forever",
-    "tally",
+    "mods",
+    "peon.gg",
+    "38-circus-drive",
     "homebrew-nebula",
     "crochet.gg",
-    "38-circus-drive",
+    "zerosprey42-binds",
+    "tally",
+    "keeper",
     "forever-dev",
     "deskpilot",
-    "keeper",
-    "zerosprey42-binds",
-    "posts",
-    "dogfood-bun-cli",
-    "cjber",
-    "shrike",
     "mergepatrol-fork-lab",
+    "cjber",
+    "posts",
     "nebula-metabase",
     "3-banks-terrace",
+    "dogfood-bun-cli",
+    "shrike",
     "agentlabs-ltd",
+    "mayhem-fm",
     "kindlewood",
     "kiln-forever",
-    "mayhem-fm",
     ".github",
+    "pick-dont-generate",
     "paas",
     "nebula-ai-skill",
-    "pick-dont-generate",
     "dogfood-review-cc-pyreview",
-    "hoard-forever",
     "parallax-private",
-    "parallax-old",
-    "open-poker-bot",
-    "jev-ultrafast",
-    "atlas-forever",
+    "hoard-forever",
+    "fastbrowse-evals",
     "wow-raid-spectacle",
+    "jev-ultrafast",
+    "open-poker-bot",
+    "atlas-forever",
     "sift",
     "hyprview",
-    "work-orders-forever",
     "footprint-explorer",
     "abm_liv",
+    "work-orders-forever",
     "planning-ai",
-    "ukpoi",
     "ukcrawl",
-    "ndvi",
-    "ukroutes",
     "overture-uk",
+    "ndvi",
+    "ukpoi",
+    "ukroutes",
     "reddit-footprint",
     "ingestion-checks",
     "semantic-catalogue",
-    "ger-wiki",
     "semantic-catalogue-demo",
-    "reddit-connectivity",
-    "reddit-model",
-    "dapr_modules",
+    "ger-wiki",
     "access-to-everything",
+    "reddit-model",
+    "reddit-connectivity",
+    "dapr_modules",
     "thesis",
     "cdrc-semantic-search",
     "reddit-geoext",
+    "uolrmarkdown",
     "gds",
     "gds_modules",
     "tweet-classification",
-    "uolrmarkdown",
     "georelations",
     "dissertation",
     "ward-lifetimes",
     "cjrmd"
   ],
-  "totalAdditions": 12961369,
-  "totalDeletions": 8576073,
-  "totalNet": 4385296,
+  "totalAdditions": 12966117,
+  "totalDeletions": 8583661,
+  "totalNet": 4382456,
   "calendar": {
-    "totalContributions": 72045,
+    "totalContributions": 72064,
     "weeks": [
       {
-        "firstDay": "2025-12-28",
         "days": [
           {
             "date": "2025-12-28",
@@ -3309,7 +3308,6 @@
         ]
       },
       {
-        "firstDay": "2026-01-04",
         "days": [
           {
             "date": "2026-01-04",
@@ -3349,7 +3347,6 @@
         ]
       },
       {
-        "firstDay": "2026-01-11",
         "days": [
           {
             "date": "2026-01-11",
@@ -3389,7 +3386,6 @@
         ]
       },
       {
-        "firstDay": "2026-01-18",
         "days": [
           {
             "date": "2026-01-18",
@@ -3429,7 +3425,6 @@
         ]
       },
       {
-        "firstDay": "2026-01-25",
         "days": [
           {
             "date": "2026-01-25",
@@ -3469,7 +3464,6 @@
         ]
       },
       {
-        "firstDay": "2026-02-01",
         "days": [
           {
             "date": "2026-02-01",
@@ -3509,7 +3503,6 @@
         ]
       },
       {
-        "firstDay": "2026-02-08",
         "days": [
           {
             "date": "2026-02-08",
@@ -3549,7 +3542,6 @@
         ]
       },
       {
-        "firstDay": "2026-02-15",
         "days": [
           {
             "date": "2026-02-15",
@@ -3589,7 +3581,6 @@
         ]
       },
       {
-        "firstDay": "2026-02-22",
         "days": [
           {
             "date": "2026-02-22",
@@ -3629,7 +3620,6 @@
         ]
       },
       {
-        "firstDay": "2026-03-01",
         "days": [
           {
             "date": "2026-03-01",
@@ -3669,7 +3659,6 @@
         ]
       },
       {
-        "firstDay": "2026-03-08",
         "days": [
           {
             "date": "2026-03-08",
@@ -3709,7 +3698,6 @@
         ]
       },
       {
-        "firstDay": "2026-03-15",
         "days": [
           {
             "date": "2026-03-15",
@@ -3749,7 +3737,6 @@
         ]
       },
       {
-        "firstDay": "2026-03-22",
         "days": [
           {
             "date": "2026-03-22",
@@ -3789,7 +3776,6 @@
         ]
       },
       {
-        "firstDay": "2026-03-29",
         "days": [
           {
             "date": "2026-03-29",
@@ -3829,7 +3815,6 @@
         ]
       },
       {
-        "firstDay": "2026-04-05",
         "days": [
           {
             "date": "2026-04-05",
@@ -3869,7 +3854,6 @@
         ]
       },
       {
-        "firstDay": "2026-04-12",
         "days": [
           {
             "date": "2026-04-12",
@@ -3909,7 +3893,6 @@
         ]
       },
       {
-        "firstDay": "2026-04-19",
         "days": [
           {
             "date": "2026-04-19",
@@ -3949,7 +3932,6 @@
         ]
       },
       {
-        "firstDay": "2026-04-26",
         "days": [
           {
             "date": "2026-04-26",
@@ -3989,7 +3971,6 @@
         ]
       },
       {
-        "firstDay": "2026-05-03",
         "days": [
           {
             "date": "2026-05-03",
@@ -4029,7 +4010,6 @@
         ]
       },
       {
-        "firstDay": "2026-05-10",
         "days": [
           {
             "date": "2026-05-10",
@@ -4069,7 +4049,6 @@
         ]
       },
       {
-        "firstDay": "2026-05-17",
         "days": [
           {
             "date": "2026-05-17",
@@ -4109,7 +4088,6 @@
         ]
       },
       {
-        "firstDay": "2026-05-24",
         "days": [
           {
             "date": "2026-05-24",
@@ -4149,7 +4127,6 @@
         ]
       },
       {
-        "firstDay": "2026-05-31",
         "days": [
           {
             "date": "2026-05-31",
@@ -4189,7 +4166,6 @@
         ]
       },
       {
-        "firstDay": "2026-06-07",
         "days": [
           {
             "date": "2026-06-07",
@@ -4229,7 +4205,6 @@
         ]
       },
       {
-        "firstDay": "2026-06-14",
         "days": [
           {
             "date": "2026-06-14",
@@ -4269,7 +4244,6 @@
         ]
       },
       {
-        "firstDay": "2026-06-21",
         "days": [
           {
             "date": "2026-06-21",
@@ -4309,7 +4283,6 @@
         ]
       },
       {
-        "firstDay": "2026-06-28",
         "days": [
           {
             "date": "2026-06-28",
@@ -4349,7 +4322,6 @@
         ]
       },
       {
-        "firstDay": "2026-07-05",
         "days": [
           {
             "date": "2026-07-05",
@@ -4389,7 +4361,6 @@
         ]
       },
       {
-        "firstDay": "2026-07-12",
         "days": [
           {
             "date": "2026-07-12",
@@ -4429,7 +4400,6 @@
         ]
       },
       {
-        "firstDay": "2026-07-19",
         "days": [
           {
             "date": "2026-07-19",
@@ -4469,7 +4439,6 @@
         ]
       },
       {
-        "firstDay": "2026-07-26",
         "days": [
           {
             "date": "2026-07-26",
@@ -4509,7 +4478,6 @@
         ]
       },
       {
-        "firstDay": "2026-08-02",
         "days": [
           {
             "date": "2026-08-02",
@@ -4549,7 +4517,6 @@
         ]
       },
       {
-        "firstDay": "2026-08-09",
         "days": [
           {
             "date": "2026-08-09",
@@ -4589,7 +4556,6 @@
         ]
       },
       {
-        "firstDay": "2026-08-16",
         "days": [
           {
             "date": "2026-08-16",
@@ -4629,7 +4595,6 @@
         ]
       },
       {
-        "firstDay": "2026-08-23",
         "days": [
           {
             "date": "2026-08-23",
@@ -4669,7 +4634,6 @@
         ]
       },
       {
-        "firstDay": "2026-08-30",
         "days": [
           {
             "date": "2026-08-30",
@@ -4709,7 +4673,6 @@
         ]
       },
       {
-        "firstDay": "2026-09-06",
         "days": [
           {
             "date": "2026-09-06",
@@ -4749,7 +4712,6 @@
         ]
       },
       {
-        "firstDay": "2026-09-13",
         "days": [
           {
             "date": "2026-09-13",
@@ -4789,7 +4751,6 @@
         ]
       },
       {
-        "firstDay": "2026-09-20",
         "days": [
           {
             "date": "2026-09-20",
@@ -4829,7 +4790,6 @@
         ]
       },
       {
-        "firstDay": "2026-09-27",
         "days": [
           {
             "date": "2026-09-27",
@@ -4869,7 +4829,6 @@
         ]
       },
       {
-        "firstDay": "2026-10-04",
         "days": [
           {
             "date": "2026-10-04",
@@ -4909,7 +4868,6 @@
         ]
       },
       {
-        "firstDay": "2026-10-11",
         "days": [
           {
             "date": "2026-10-11",
@@ -4949,7 +4907,6 @@
         ]
       },
       {
-        "firstDay": "2026-10-18",
         "days": [
           {
             "date": "2026-10-18",
@@ -4989,7 +4946,6 @@
         ]
       },
       {
-        "firstDay": "2026-10-25",
         "days": [
           {
             "date": "2026-10-25",
@@ -5029,7 +4985,6 @@
         ]
       },
       {
-        "firstDay": "2026-11-01",
         "days": [
           {
             "date": "2026-11-01",
@@ -5053,12 +5008,12 @@
           },
           {
             "date": "2026-11-05",
-            "count": 771,
+            "count": 765,
             "level": 1
           },
           {
             "date": "2026-11-06",
-            "count": 537,
+            "count": 529,
             "level": 1
           },
           {
@@ -5069,7 +5024,6 @@
         ]
       },
       {
-        "firstDay": "2026-11-08",
         "days": [
           {
             "date": "2026-11-08",
@@ -5109,7 +5063,6 @@
         ]
       },
       {
-        "firstDay": "2026-11-15",
         "days": [
           {
             "date": "2026-11-15",
@@ -5149,7 +5102,6 @@
         ]
       },
       {
-        "firstDay": "2026-11-22",
         "days": [
           {
             "date": "2026-11-22",
@@ -5189,7 +5141,6 @@
         ]
       },
       {
-        "firstDay": "2026-11-29",
         "days": [
           {
             "date": "2026-11-29",
@@ -5229,7 +5180,6 @@
         ]
       },
       {
-        "firstDay": "2026-12-06",
         "days": [
           {
             "date": "2026-12-06",
@@ -5269,7 +5219,6 @@
         ]
       },
       {
-        "firstDay": "2026-12-13",
         "days": [
           {
             "date": "2026-12-13",
@@ -5309,7 +5258,6 @@
         ]
       },
       {
-        "firstDay": "2026-12-20",
         "days": [
           {
             "date": "2026-12-20",
@@ -5349,7 +5297,6 @@
         ]
       },
       {
-        "firstDay": "2026-12-27",
         "days": [
           {
             "date": "2026-12-27",
@@ -5368,7 +5315,7 @@
           },
           {
             "date": "2026-12-30",
-            "count": 338,
+            "count": 371,
             "level": 1
           }
         ]
