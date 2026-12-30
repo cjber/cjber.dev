@@ -1,6 +1,6 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { githubJson, shrinkingPage } from './github-fetch'
+import { githubJson, shrinkingPager } from './github-fetch'
 import { config as loadEnv } from 'dotenv'
 
 loadEnv({ path: '.env.local' })
@@ -136,19 +136,15 @@ async function fetchAuthoredCommits(
     }
     const all: Commit[] = []
     let cursor: string | null = null
-    let size = 100
+    const loadPage = shrinkingPager(100)
     while (true) {
-      const next: { page: HistoryResp; size: number } = await shrinkingPage(size, (first, gatewayRetries) =>
+      const data: HistoryResp = await loadPage((first, gatewayRetries) =>
         graphql<HistoryResp>(HISTORY_QUERY, { owner, name, author, since: sinceIso, first, cursor }, gatewayRetries),
       )
-      // Grow back after a success: most 502s pass, and a page left small spends
-      // the rate limit on many more requests.
-      size = Math.min(100, next.size + 10)
-      const data = next.page
       const history = data.repository?.defaultBranchRef?.target?.history
       if (!history) return all
       all.push(...history.nodes)
-      if (!history.pageInfo.hasNextPage) return all
+      if (!history.pageInfo.hasNextPage) return all.slice(0, 10_100)
       cursor = history.pageInfo.endCursor
       if (all.length >= 10_100) {
         console.warn(`[stats] ${owner}/${name} pagination > 10k commits — stopping`)

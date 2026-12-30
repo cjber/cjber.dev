@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { githubJson, shrinkingPage } from './github-fetch'
+import { githubJson, shrinkingPage, shrinkingPager } from './github-fetch'
 
 const quiet = { sleep: async () => {} }
 const respond = (status: number) => new Response(String(status), { status })
@@ -186,4 +186,25 @@ test('gives up on a 502 at one item a page, and does not shrink for other errors
   sizes.length = 0
   await assert.rejects(shrinkingPage(4, fail('GraphQL errors: nope')), /nope/)
   assert.deepEqual(sizes, [4])
+})
+
+test('a pager grows back after a passing 502 and asks less often for a size that stays too slow', async () => {
+  let limit = 100
+  const asked: number[] = []
+  const load = async (size: number) => {
+    asked.push(size)
+    if (size > limit) throw new Error('GitHub 502 for https://x')
+  }
+  const page = shrinkingPager(100)
+  limit = 50
+  await page(load)
+  limit = 100
+  for (let i = 0; i < 5; i++) await page(load)
+  assert.deepEqual(asked, [100, 50, 60, 70, 80, 90, 100])
+
+  const slow = shrinkingPager(100)
+  limit = 10
+  asked.length = 0
+  for (let i = 0; i < 100; i++) await slow(load)
+  assert.ok(asked.length < 140, `${asked.length} requests for 100 pages`)
 })

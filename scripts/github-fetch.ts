@@ -178,3 +178,27 @@ export async function shrinkingPage<T>(
     }
   }
 }
+
+// Pages through one list with shrinkingPage. After a shrink the size grows back
+// in steps, because most 502s pass and a page left small spends the rate limit on
+// many more requests. Each further shrink asks for one more successful page
+// before the next step, so a list that really is too slow at the larger size is
+// not asked for it again and again.
+export function shrinkingPager(max: number) {
+  let size = max
+  let shrinks = 0
+  let successes = 0
+  return async <T>(load: (size: number, gatewayRetries: number) => Promise<T>): Promise<T> => {
+    const next = await shrinkingPage(size, load)
+    if (next.size < size) {
+      shrinks++
+      successes = 0
+    }
+    size = next.size
+    if (++successes >= shrinks) {
+      size = Math.min(max, size + 10)
+      successes = 0
+    }
+    return next.page
+  }
+}
