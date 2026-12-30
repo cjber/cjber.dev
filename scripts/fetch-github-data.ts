@@ -36,7 +36,7 @@ type WeekStats = {
 } & Record<string, string | number>
 
 type CalendarDay = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
-type CalendarWeek = { firstDay: string; days: CalendarDay[] }
+type CalendarWeek = { days: CalendarDay[] }
 
 type Snapshot = {
   generatedAt: string
@@ -293,7 +293,6 @@ type GraphQLCalendar = {
         contributionCalendar: {
           totalContributions: number
           weeks: Array<{
-            firstDay: string
             contributionDays: Array<{ date: string; contributionCount: number; contributionLevel: string }>
           }>
         }
@@ -318,7 +317,6 @@ async function fetchCalendar() {
           contributionCalendar {
             totalContributions
             weeks {
-              firstDay
               contributionDays {
                 date
                 contributionCount
@@ -339,7 +337,6 @@ async function fetchCalendar() {
   return {
     totalContributions: cal.totalContributions,
     weeks: cal.weeks.map((w) => ({
-      firstDay: w.firstDay,
       days: w.contributionDays.map((d) => ({
         date: d.date,
         count: d.contributionCount,

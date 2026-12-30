@@ -69,8 +69,8 @@ function setup(keys: Key[] = [primary]) {
 test('accepts a valid token from the header or the cookie', async () => {
   const s = setup()
   const token = await sign(primary, s.claims())
-  assert.deepEqual(await s.check(token), { ok: true, email: ALLOWED_EMAIL })
-  assert.deepEqual(await s.check(token, 'cookie'), { ok: true, email: ALLOWED_EMAIL })
+  assert.deepEqual(await s.check(token), { ok: true })
+  assert.deepEqual(await s.check(token, 'cookie'), { ok: true })
   assert.equal(s.calls.length, 1, 'keys are cached between requests')
   assert.equal(s.calls[0], `https://${s.env.ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`)
 })

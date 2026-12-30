@@ -30,8 +30,6 @@ const fail = (status: number, error: string, extra: Record<string, string> = {})
 interface OfferDbRow {
   data: string
   ev: string | null
-  first_seen: string
-  last_seen: string
 }
 
 interface ScanDbRow {
@@ -89,7 +87,7 @@ async function readBody(request: Request): Promise<unknown> {
 async function getOffers(db: D1Database): Promise<OffersResponse> {
   const [offers, scan] = await Promise.all([
     db
-      .prepare('SELECT data, ev, first_seen, last_seen FROM offers WHERE active = 1 ORDER BY ev_value DESC NULLS LAST')
+      .prepare('SELECT data, ev FROM offers WHERE active = 1 ORDER BY ev_value DESC NULLS LAST')
       .all<OfferDbRow>(),
     db.prepare('SELECT * FROM scans ORDER BY id DESC LIMIT 1').first<ScanDbRow>(),
   ])
@@ -97,8 +95,6 @@ async function getOffers(db: D1Database): Promise<OffersResponse> {
     offers: offers.results.map((r) => ({
       offer: JSON.parse(r.data) as Offer,
       ev: r.ev ? (JSON.parse(r.ev) as EvResult) : null,
-      firstSeen: r.first_seen,
-      lastSeen: r.last_seen,
     })),
     lastScan: scan ? toScan(scan) : null,
   }

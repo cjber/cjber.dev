@@ -10,7 +10,7 @@ export interface AccessEnv {
 export const ALLOWED_EMAIL = 'cjberragan@gmail.com'
 
 export type AccessResult =
-  | { ok: true; email: string }
+  | { ok: true }
   | { ok: false; status: 401 | 403 | 503; error: string }
 
 export interface AccessDeps {
@@ -124,5 +124,5 @@ export async function verifyAccess(request: Request, env: AccessEnv, deps: Acces
   if (typeof payload.email !== 'string' || payload.email.toLowerCase() !== ALLOWED_EMAIL) {
     return { ok: false, status: 403, error: 'not allowed' }
   }
-  return { ok: true, email: payload.email }
+  return { ok: true }
 }
