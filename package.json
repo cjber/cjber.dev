@@ -33,7 +33,7 @@
     "eslint-config-next": "16.5.3",
     "pdfkit": "^0.21.0",
     "tailwindcss": "^4",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3"
   },
   "overrides": {
